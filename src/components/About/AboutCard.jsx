@@ -1,6 +1,7 @@
 import { ImPointRight } from 'react-icons/im';
-import { ABOUT_INTRO, ACTIVITIES, QUOTE, WINS } from '../../data/profile.js';
+import { ABOUT_INTRO, ACTIVITIES, HOW_I_WORK, WINS } from '../../data/profile.js';
 import RichText from '../RichText.jsx';
+import RandomQuote from './RandomQuote.jsx';
 import styles from './About.module.css';
 
 export default function AboutCard() {
@@ -13,7 +14,16 @@ export default function AboutCard() {
           </p>
         ))}
 
-        <p className={styles.quoteText}>Recent wins:</p>
+        <p className={styles.quoteText}>How I work:</p>
+        <ul className={styles.activities}>
+          {HOW_I_WORK.map((w) => (
+            <li key={w}>
+              <ImPointRight aria-hidden="true" /> <RichText text={w} accentClass={styles.accent} />
+            </li>
+          ))}
+        </ul>
+
+        <p className={styles.quoteText}>Selected highlights:</p>
         <ul className={styles.activities}>
           {WINS.map((w) => (
             <li key={w}>
@@ -22,7 +32,7 @@ export default function AboutCard() {
           ))}
         </ul>
 
-        <p>Apart from code, some things I love:</p>
+        <p>Outside of work:</p>
         <ul className={styles.activities}>
           {ACTIVITIES.map((a) => (
             <li key={a}>
@@ -30,10 +40,8 @@ export default function AboutCard() {
             </li>
           ))}
         </ul>
-
-        <p className={styles.quoteText}>&quot;{QUOTE.text}&quot;</p>
-        <footer className={styles.cite}>— {QUOTE.author}</footer>
       </blockquote>
+      <RandomQuote />
     </article>
   );
 }

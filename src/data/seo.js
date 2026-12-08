@@ -10,14 +10,14 @@ export const SITE_NAME = 'Dawūd Vermeulen';
 /** @type {Record<string, { title: string, description: string }>} */
 export const ROUTE_META = {
   '/': {
-    title: 'Dawūd Vermeulen — Full-Stack Developer & Technical Product Builder, Cape Town',
+    title: 'Dawūd Vermeulen — Software Builder, Product & Delivery Lead, QA · Cape Town',
     description:
-      'Cape Town full-stack developer and technical product builder. TypeScript, Next.js, tRPC, Zod, PostgreSQL and Playwright. Promoted from QA to developer in 7 months; co-founder of GO2TECH Africa.',
+      'Cape Town software builder, technical product & delivery lead and QA-minded engineer. TypeScript, Next.js, Python, SQL/PostgreSQL and Playwright. Open to mid-level and senior roles.',
   },
   '/about': {
-    title: 'About Dawūd Vermeulen — Career, Tech Stack & Credentials',
+    title: 'About Dawūd Vermeulen — Experience, Tech Stack & Credentials',
     description:
-      'From QA, IT support and operations to full-stack development: career timeline, tech stack and tools, recent wins and credentials of Dawūd Vermeulen, Cape Town.',
+      'How Dawūd Vermeulen works, selected highlights, tech stack and experience: from operations, IT support and QA to full-stack engineering and product delivery in Cape Town.',
   },
   '/project': {
     title: 'Projects — Dawūd Vermeulen',

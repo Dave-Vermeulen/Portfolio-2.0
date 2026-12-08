@@ -1,21 +1,33 @@
 import { TIMELINE } from '../../data/profile.js';
+import RichText from '../RichText.jsx';
 import styles from './About.module.css';
 
 export default function Timeline() {
   return (
     <div className={styles.timelineWrap}>
       <h2 className={styles.heading}>
-        Career <strong className={styles.accent}>Timeline</strong>
+        Experience &amp; <strong className={styles.accent}>Selected Work</strong>
       </h2>
       <ol className={styles.timeline}>
         {TIMELINE.map((entry) => (
-          <li key={entry.year + entry.title} className={styles.timelineItem}>
+          <li key={entry.title} className={styles.timelineItem}>
             <div className={styles.timelineDot} aria-hidden="true" />
             <div className={styles.timelineBody}>
-              <div className={styles.timelineYear}>{entry.year}</div>
+              {entry.year && <div className={styles.timelineYear}>{entry.year}</div>}
               <div className={styles.timelineTitle}>{entry.title}</div>
               <div className={styles.timelineOrg}>{entry.org}</div>
-              <p className={styles.timelineDescription}>{entry.description}</p>
+              {entry.description && (
+                <p className={styles.timelineDescription}>{entry.description}</p>
+              )}
+              {entry.items && (
+                <ul className={styles.timelineItems}>
+                  {entry.items.map((item) => (
+                    <li key={item}>
+                      <RichText text={item} accentClass={styles.timelineStrong} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </li>
         ))}

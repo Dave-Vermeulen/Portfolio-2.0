@@ -2,6 +2,14 @@ import { DiPython, DiReact } from 'react-icons/di';
 import { FaAws } from 'react-icons/fa';
 import {
   SiApachecouchdb,
+  SiClaude,
+  SiFastapi,
+  SiGithubactions,
+  SiGooglecloud,
+  SiGooglegemini,
+  SiNodedotjs,
+  SiRedis,
+  SiTerraform,
   SiClojure,
   SiDocker,
   SiDrizzle,
@@ -28,13 +36,18 @@ import {
   SiZod,
 } from 'react-icons/si';
 import {
+  TbAlertTriangle,
   TbApi,
   TbBrandVscode,
   TbChecklist,
   TbCode,
   TbDatabase,
+  TbListCheck,
+  TbMap2,
+  TbSearch,
   TbSql,
   TbTerminal2,
+  TbTargetArrow,
   TbTestPipe,
 } from 'react-icons/tb';
 import { TECH_STACK } from '../../data/profile.js';
@@ -77,6 +90,19 @@ const ICONS = {
   linux: SiLinux,
   vscode: TbBrandVscode,
   emacs: SiGnuemacs,
+  discovery: TbSearch,
+  roadmap: TbMap2,
+  stories: TbListCheck,
+  risk: TbAlertTriangle,
+  strategy: TbTargetArrow,
+  node: SiNodedotjs,
+  fastapi: SiFastapi,
+  redis: SiRedis,
+  gcp: SiGooglecloud,
+  terraform: SiTerraform,
+  cicd: SiGithubactions,
+  claude: SiClaude,
+  gemini: SiGooglegemini,
 };
 
 /** "Tech Stack & Tools" — grouped, from src/data/profile.js. */

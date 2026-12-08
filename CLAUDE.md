@@ -149,6 +149,8 @@ When a route/page is added: update `App.jsx`, `Navbar`, `public/sitemap.xml`, an
 
 - 🎨 **Retheme:** edit `src/styles/tokens.css` (both dark and light blocks).
 - 📄 **Add/swap a role resume:** drop the PDF in `src/Assets/resumes/<slug>.pdf`, run `npm run generate:resume-previews` (needs `pdftoppm`), and add/edit its entry in `RESUMES` (`src/data/resumes.js`) incl. `pages` + `preview`. First entry = default. A test checks page counts.
+- 💬 **Add an About quote:** append to `QUOTES` in `src/data/quotes.js` — every quote needs a checkable `source` (test-enforced). One is picked at random per page load.
+- ✍️ **Profile copy** (Home/About intros, highlights, stack, experience): `src/data/profile.js`. Banned references are listed in `src/data/profile.test.js` (test-enforced).
 - 🔍 **Per-page SEO:** titles/descriptions in `src/data/seo.js` (applied by `RouteMeta.jsx`); a test keeps it in step with routes + sitemap.
 - 🔒 **Edited the inline script in `index.html`?** Update its sha256 in the `vercel.json` CSP — `npm test` prints the new hash.
 - 📝 **Architecture brief for engineers:** `docs/ARCHITECTURE-REPORT.md` (temporary).
