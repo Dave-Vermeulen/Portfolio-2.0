@@ -23,7 +23,7 @@
   margin: 0.4rem 0 0.9rem;
   font-size: clamp(1.05rem, 2.2vw, 1.3rem);
   font-weight: 600;
-  color: var(--color-mid);
+  color: var(--color-accent-text);
 }
 
 .meta {
@@ -144,7 +144,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-mid);
+  color: var(--color-accent-text);
 }
 
 .capabilities {
@@ -208,7 +208,7 @@
 }
 
 .bullets li::marker {
-  color: var(--color-mid);
+  color: var(--color-accent-text);
 }
 
 .references {
@@ -403,5 +403,5 @@
 }
 
 .orgLink:hover {
-  color: var(--color-mid);
+  color: var(--color-accent-text);
 }

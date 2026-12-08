@@ -86,6 +86,7 @@ All tokens live in **`src/styles/tokens.css`**: `:root` / `[data-theme='dark']` 
 | `--color-muted`          | `#acadbc` | dividers, citations              |
 | `--color-text`           | `#f3f4f6` | headings, body                   |
 | `--color-text-muted`     | `#9ca3af` | meta, subtext                    |
+| `--color-accent-text`    | `#8584f0` | accent-coloured text (AA both)   |
 | `--color-danger*`        | `#f87171` | form errors (`-bg`, `-border`)   |
 
 - ⚠️ **Contrast:** `--color-text-muted` and `--color-secondary` are for body-size text on `--color-bg`/`--color-surface` only — never on `--color-primary`. Check AA when adding pairings.
@@ -179,6 +180,7 @@ npm run test:e2e # Playwright: every page × 320/375/1280 × both themes + key f
 npm run build    # Vite build — must succeed with zero warnings
 ```
 
+- Accessibility: `e2e/a11y.spec.js` runs axe (WCAG 2.2 AA) on every page × both themes × 3 viewports. Purple text uses `--color-accent-text`, never `--color-mid`.
 - New page or flow → add a spec in `e2e/` (use `e2e/fixtures.js`: offline, fails on console errors). First run: `npx playwright install chromium`.
 - For UI changes: run `npm run dev` and check the affected page at **375px** and desktop, both themes.
 - Husky runs lint-staged on commit (eslint --fix + prettier) — don't bypass it.

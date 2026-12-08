@@ -12,6 +12,8 @@
   --color-on-primary: #ffffff; /* text on --color-primary buttons */
   --color-primary-strong: #2f24c7;
   --color-mid: #6665dd;
+  /* Accent-coloured TEXT: AA (≥4.5:1) on bg, surface-solid and surface-2. */
+  --color-accent-text: #8584f0;
   --color-secondary: #9b9ece;
   --color-muted: #acadbc;
 
@@ -86,6 +88,7 @@
   --color-on-primary: #ffffff;
   --color-primary-strong: #1e178a;
   --color-mid: #473bf0;
+  --color-accent-text: #473bf0;
   --color-secondary: #473bf0;
   --color-muted: #6665dd;
 
