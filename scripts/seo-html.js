@@ -4,7 +4,7 @@
  * site. Wired in vite.config.js (`seoHtml` plugin). RouteMeta.jsx updates
  * the same tags per route at runtime.
  */
-import { EMPLOYERS, CERTIFICATIONS } from '../src/data/experience.js';
+import { CERTIFICATIONS, EMPLOYERS, ORG_LINKS } from '../src/data/experience.js';
 import { CONTACT, IDENTITY, PROFILES, SITE_URL } from '../src/data/identity.js';
 import { TECH_STACK } from '../src/data/profile.js';
 import { ROUTE_META } from '../src/data/seo.js';
@@ -87,7 +87,7 @@ function jsonLd() {
         ...org(EMPLOYERS.techGenius.org),
         address: { '@type': 'PostalAddress', addressLocality: 'Brackenfell', addressCountry: 'ZA' },
       },
-      org('GO2TECH Africa'),
+      { ...org('GO2TECH Africa'), url: ORG_LINKS['GO2TECH Africa'] },
       org('MYinc'),
     ],
     hasOccupation: {

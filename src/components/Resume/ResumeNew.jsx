@@ -3,6 +3,7 @@ import { HiOutlineCollection } from 'react-icons/hi';
 import { IDENTITY, profiles } from '../../data/identity.js';
 import { DEFAULT_LENS, RESUME_CERTIFICATIONS, RESUME_LENSES } from '../../data/resume.js';
 import ExternalLink from '../ExternalLink.jsx';
+import OrgText from '../OrgText.jsx';
 import { PROFILE_ICONS } from '../profileIcons.js';
 import CvRequestForm from './CvRequestForm.jsx';
 import styles from './Resume.module.css';
@@ -98,7 +99,7 @@ export default function ResumeNew() {
                   <span className={styles.rolePeriod}>{r.period}</span>
                 </div>
                 <p className={styles.roleOrg}>
-                  {r.org} · {r.where}
+                  <OrgText text={r.org} linkClass={styles.orgLink} /> · {r.where}
                 </p>
                 <ul className={styles.bullets}>
                   {r.bullets.map((b) => (

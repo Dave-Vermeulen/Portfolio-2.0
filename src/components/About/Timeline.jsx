@@ -1,4 +1,5 @@
 import { TIMELINE } from '../../data/profile.js';
+import OrgText from '../OrgText.jsx';
 import RichText from '../RichText.jsx';
 import styles from './About.module.css';
 
@@ -15,7 +16,9 @@ export default function Timeline() {
             <div className={styles.timelineBody}>
               {entry.year && <div className={styles.timelineYear}>{entry.year}</div>}
               <div className={styles.timelineTitle}>{entry.title}</div>
-              <div className={styles.timelineOrg}>{entry.org}</div>
+              <div className={styles.timelineOrg}>
+                <OrgText text={entry.org} linkClass={styles.orgLink} />
+              </div>
               {entry.description && (
                 <p className={styles.timelineDescription}>{entry.description}</p>
               )}

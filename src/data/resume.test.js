@@ -20,6 +20,12 @@ describe('web resume data', () => {
 
   it('uses the agreed facts', () => {
     expect(text).toContain('GO2TECH Africa (2025 – Present) & MYinc (2026 – Present)');
+    for (const l of resume.RESUME_LENSES)
+      expect(
+        l.experience.some((r) => r.role.startsWith('Co-founder & CTO')),
+        l.slug
+      ).toBe(true);
+    expect(text).toContain('Co-founder & CTO');
     expect(text).not.toMatch(/couchdb|pouchdb/i); // Tech Genius is PostgreSQL + Drizzle
   });
 

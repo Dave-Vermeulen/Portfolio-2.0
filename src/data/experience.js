@@ -8,6 +8,18 @@
  */
 
 /**
+ * Organisations that get a link wherever their name appears in copy
+ * (components/OrgText.jsx). One URL per org, here only.
+ */
+export const ORG_LINKS = {
+  'GO2TECH Africa': 'https://go2tech.africa/',
+};
+
+/** Dawūd's founder role (confirmed 2026-12-08). */
+export const FOUNDER_TITLE = 'Co-founder & CTO';
+export const FOUNDER_ROLE = `${FOUNDER_TITLE}, GO2TECH Africa`;
+
+/**
  * @typedef {{ org: string, period: string, location: string, mode: string }} Employer
  * @type {Record<'techGenius' | 'go2tech' | 'consulting', Employer>}
  */

@@ -7,7 +7,13 @@
  *
  * ⚠️ Public page: no referees' details, only Dawūd's own contact details.
  */
-import { CERTIFICATIONS, EMPLOYERS, certificationLine, whereOf } from './experience.js';
+import {
+  CERTIFICATIONS,
+  EMPLOYERS,
+  FOUNDER_TITLE,
+  certificationLine,
+  whereOf,
+} from './experience.js';
 
 /** @param {keyof typeof EMPLOYERS} key */
 const job = (key) => {
@@ -77,7 +83,7 @@ export const RESUME_LENSES = [
     ],
     experience: [
       {
-        role: 'Technical Program Manager & Lead Delivery Engineer',
+        role: `${FOUNDER_TITLE} · Technical Program Manager & Lead Delivery Engineer`,
         ...job('go2tech'),
         bullets: [
           'Owned scope, deadlines, quality, and executive client communication across multiple commercial and compliance engagements, flagging risks and trade-offs early and steadily.',
@@ -146,7 +152,7 @@ export const RESUME_LENSES = [
         ],
       },
       {
-        role: 'Lead Full-Stack Engineer & Technical Product Owner',
+        role: `${FOUNDER_TITLE} · Lead Full-Stack Engineer & Technical Product Owner`,
         ...job('go2tech'),
         bullets: [
           'BhaiOnline Platform (bhaionline.co.za): Engineered e-commerce and logistics workflows, payment integrations, and cross-platform mobile rollouts supporting R1,000,000+ in GMV within 3 days of launch at a 100% order fulfillment rate.',
@@ -201,7 +207,7 @@ export const RESUME_LENSES = [
         ],
       },
       {
-        role: 'Technical Product Owner & Full-Stack Engineer',
+        role: `${FOUNDER_TITLE} · Technical Product Owner & Full-Stack Engineer`,
         ...job('go2tech'),
         bullets: [
           'BhaiOnline Platform (bhaionline.co.za): Verified payment, order fulfillment, and cross-platform mobile flows supporting R1,000,000+ in GMV within 3 days of launch at a 100% order fulfillment rate.',

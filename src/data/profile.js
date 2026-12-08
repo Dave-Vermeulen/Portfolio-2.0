@@ -6,12 +6,19 @@
  * ⚠️ No invented or inflated claims: only facts Dawūd has supplied.
  * Facts (dates, orgs, numbers) come from experience.js and identity.js.
  */
-import { CERTIFICATIONS, EMPLOYERS, METRICS as M } from './experience.js';
+import {
+  CERTIFICATIONS,
+  EMPLOYERS,
+  FOUNDER_ROLE,
+  FOUNDER_TITLE,
+  METRICS as M,
+} from './experience.js';
 import { IDENTITY } from './identity.js';
 
 /** Home hero typewriter lines. */
 export const HERO_LINES = [
   IDENTITY.headline,
+  FOUNDER_ROLE,
   'Discovery → build → test → handover',
   'TypeScript · Next.js · Python · PostgreSQL',
   'Playwright test automation',
@@ -29,7 +36,7 @@ export const CONTACT_INTRO =
 
 /** Home page — "Allow me to introduce myself". */
 export const HOME_INTRO = [
-  `I'm a Cape Town–based **${IDENTITY.headline.toLowerCase()}**. I own delivery end to end (discovery, honest estimates, architecture, build, testing and handover) and I write the code, tests and automation myself.`,
+  `I'm a Cape Town–based **${IDENTITY.headline.toLowerCase()}** and co-founder & CTO of GO2TECH Africa. I own delivery end to end (discovery, honest estimates, architecture, build, testing and handover) and I write the code, tests and automation myself.`,
   'Day to day I work in **TypeScript, Next.js, Python and PostgreSQL**, with **Playwright** keeping releases steady and cloud tooling (GCP, AWS, Docker, CI/CD) keeping them running.',
   OPEN_TO,
 ];
@@ -151,7 +158,7 @@ export const TIMELINE = [
   },
   {
     year: go2tech.period,
-    title: 'Technical Program & Delivery Lead',
+    title: `${FOUNDER_TITLE} · Technical Program & Delivery Lead`,
     org: `${go2tech.org} · ${go2tech.location}`,
     items: [
       `**BhaiOnline:** discovery, payment and logistics integrations and rollout; ${M.gmv} GMV in ${M.gmvDays} at ${M.fulfilment} fulfilment.`,
