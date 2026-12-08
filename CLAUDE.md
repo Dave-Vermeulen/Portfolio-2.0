@@ -41,7 +41,7 @@
 | 3   | 📄 **Role-based resumes**  | Done ✅    | 4 roles in `src/data/resumes.js`; picker on `/resume?role=<slug>`, all pages rendered, per-role download filename.    |
 | 4   | 🚀 **Projects overhaul**   | Planned    | Replace the existing `PROJECTS` entries with new work.                                                                |
 | 5   | ✍️ **Blog reintroduced**   | Planned    | Native blog on this site. **Remove every `equalsto.me` link — the site is dead.**                                     |
-| 6   | 📦 **Services page**       | Built 🟡   | 4 offerings + ZAR estimator (R299/R450 per hr, VAT flag); port maths from local `go2tech` repo. See master plan §5.   |
+| 6   | 📦 **Services page**       | Live ✅    | Pricing final (R450/hr; R299/hr first-project discount line). Prices show only once an item is added to the estimate. |
 | 7   | ⭐ **Credentials section** | Done ✅    | Merged in PR #22. Spec `docs/superpowers/specs/2026-06-04-credentials-section-design.md`.                             |
 
 ### 🧹 `equalsto.me` references
@@ -52,7 +52,7 @@
 
 - ✅ Decided: v4 moves to a **new repo** (no fork history), staged later. Work in place here until then. Target stack: Astro 5 + React 19 islands (master plan §2).
 - Blog source format (Markdown/MDX files in repo is the default proposal).
-- Services: pricing shown or "request a quote"? Contact flow per service?
+- ✅ Decided (2026-12-08): Services prices are revealed inside the estimator only (cards show price after "Add"); leads via Formspree with send-it-yourself fallback.
 
 ---
 

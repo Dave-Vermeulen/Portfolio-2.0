@@ -1,7 +1,5 @@
 import { useCallback, useState } from 'react';
 import { CAPABILITIES, PRODUCTS, SERVICES } from '../../data/catalog.js';
-import { PRICING_STATUS, RATES } from '../../data/pricing.js';
-import { formatZar } from '../../lib/estimator/format.js';
 import OfferCard from './OfferCard.jsx';
 import Estimator from './Estimator/Estimator.jsx';
 import styles from './Services.module.css';
@@ -34,22 +32,12 @@ export default function Services() {
           Ready-made systems from GO2TECH, or my hands on your build. Describe what you need and the
           estimator gives you an itemised quote you can save as a PDF.
         </p>
-        <ul className={styles.rates} aria-label="Hourly rates">
-          {Object.values(RATES).map((r) => (
-            <li key={r.label} className={styles.rate}>
-              <span className={styles.rateValue}>{formatZar(r.hourlyZar)}/hr</span>
-              <span className={styles.rateLabel}>
-                {r.label} · {r.note}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <p className={styles.badge}>
+          Add any product or service to your estimate to see its price.
+        </p>
         <a href="#estimator" className={styles.cta}>
           Start your estimate →
         </a>
-        {PRICING_STATUS === 'placeholder' && (
-          <p className={styles.badge}>Indicative pricing · confirmed on a call</p>
-        )}
       </header>
 
       <section className={`${styles.section} ${styles.noPrint}`} aria-labelledby="products-h">
