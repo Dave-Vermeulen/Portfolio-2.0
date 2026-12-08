@@ -75,10 +75,9 @@ export default function Contact() {
           Let&apos;s <span className={styles.accent}>talk</span>
         </h1>
         <p className={styles.intro}>
-          Open to mid-level developer roles at established companies — remote, hybrid, or on-site.
-          Happy to chat about TypeScript, contract-first architecture, QA-to-dev pivots, or the
-          youth coding programme I run in Wynberg. Email and WhatsApp are fastest; every other link
-          lives at{' '}
+          Open to mid-level and senior product/engineering opportunities — hybrid in Cape Town or
+          remote. Happy to chat about TypeScript, contract-first architecture, QA-to-dev pivots, or
+          a product you want built. Email and WhatsApp are fastest; every other link lives at{' '}
           <a
             href="https://dawuds.place/"
             target="_blank"

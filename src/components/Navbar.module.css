@@ -90,7 +90,7 @@
   padding: 0.45rem 0.9rem;
   border-radius: var(--radius-sm);
   background: var(--color-primary);
-  color: var(--color-text);
+  color: var(--color-on-primary);
   font-weight: 600;
   transition:
     transform var(--motion-fast),
@@ -100,7 +100,7 @@
 .fork:hover {
   background: var(--color-primary-strong);
   transform: translateY(-1px);
-  color: var(--color-text);
+  color: var(--color-on-primary);
 }
 
 .themeToggleWrap {
