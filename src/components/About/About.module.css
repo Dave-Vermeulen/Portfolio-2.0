@@ -95,6 +95,64 @@
   font-size: 0.95rem;
 }
 
+/* Rotating quote (About card) */
+.quoteFigure {
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.quoteFigure blockquote {
+  margin: 0;
+}
+
+.quoteFigure blockquote p {
+  margin: 0;
+}
+
+.quoteFigure .cite cite {
+  font-style: normal;
+  opacity: 0.85;
+}
+
+.quoteShuffle {
+  justify-self: end;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-surface-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-secondary);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.quoteShuffle:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+/* Timeline sub-entries (clients, certificates) */
+.timelineItems {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.4rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  list-style: disc;
+}
+
+.timelineItems li::marker {
+  color: var(--color-mid);
+}
+
+.timelineStrong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
 /* Icon grids (Tech / Tools) */
 .iconGrid {
   display: grid;
