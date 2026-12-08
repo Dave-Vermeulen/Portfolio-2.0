@@ -11,6 +11,9 @@ export default defineConfig({
     cssCodeSplit: true,
     assetsInlineLimit: 4096,
   },
+  // Vite 8 (Rolldown) changed CJS default-import interop; react-github-calendar's CJS
+  // build (-> react-activity-calendar) then renders an object (React #130). Keep pre-8 behavior.
+  legacy: { inconsistentCjsInterop: true },
   assetsInclude: ['**/*.pdf'],
   // Vitest = unit tests in src/; e2e/ is run by Playwright.
   test: { include: ['src/**/*.test.js'] },

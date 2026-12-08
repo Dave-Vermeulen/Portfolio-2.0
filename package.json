@@ -17,7 +17,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf build node_modules/.vite",
-    "lint": "eslint . --ext .js,.jsx --report-unused-disable-directives --max-warnings 0",
+    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "format": "prettier --write .",
     "images": "node scripts/convert-images.mjs",
     "generate:og": "node scripts/generate-og.mjs",
@@ -46,18 +46,20 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.65.2",
-    "@vitejs/plugin-react": "^4.3.2",
-    "eslint": "^8.57.1",
-    "eslint-plugin-react": "^7.36.1",
-    "eslint-plugin-react-hooks": "^4.6.2",
-    "eslint-plugin-react-refresh": "^0.4.12",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
     "prettier": "^3.3.3",
-    "sharp": "^0.33.5",
-    "vite": "^5.4.8",
-    "vitest": "^3.2.7"
+    "sharp": "^0.35.6",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "browserslist": [
     ">0.2%",
