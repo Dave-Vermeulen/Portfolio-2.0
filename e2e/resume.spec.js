@@ -1,0 +1,56 @@
+import { RESUME_ROLES as RESUMES } from '../src/data/resumeRoles.js';
+import { expect, test } from './fixtures.js';
+
+test('defaults to the first role with its preview, boxes reserved per page', async ({ page }) => {
+  await page.goto('/resume');
+  const [first] = RESUMES;
+  await expect(page.getByRole('button', { name: first.label })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+  await expect(page.locator('[class*="pageBox"]')).toHaveCount(first.pages);
+  await expect(page.getByRole('img', { name: `${first.label} CV, page 1` })).toBeVisible();
+});
+
+for (const r of RESUMES) {
+  test(`role ${r.slug}: URL, download name and every page renders`, async ({ page }) => {
+    await page.goto('/resume');
+    await page.getByRole('button', { name: r.label, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`role=${r.slug}`));
+    await expect(page.getByRole('button', { name: r.label, exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    for (const link of await page.locator('a[download]').all()) {
+      await expect(link).toHaveAttribute('download', r.filename);
+    }
+    // The viewer swaps in on first interaction; pages render as they scroll in.
+    await expect(page.locator('[class*="pageBox"]')).toHaveCount(r.pages);
+    const canvases = page.locator('[class*="pageBox"] canvas');
+    await expect(async () => {
+      await page.mouse.wheel(0, 600);
+      await expect(canvases).toHaveCount(r.pages, { timeout: 1_000 });
+    }).toPass({ timeout: 20_000 });
+  });
+}
+
+test('unknown ?role falls back to the default resume', async ({ page }) => {
+  await page.goto('/resume?role=nope');
+  await expect(page.getByRole('button', { name: RESUMES[0].label })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+});
+
+test('layout does not shift while the PDF viewer loads', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__cls = 0;
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value;
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto('/resume');
+  await page.mouse.wheel(0, 400);
+  await expect(page.locator('[class*="pageBox"] canvas').first()).toBeVisible({ timeout: 15_000 });
+  expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.05);
+});

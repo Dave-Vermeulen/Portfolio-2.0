@@ -38,7 +38,12 @@ export default function Navbar() {
   return (
     <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`} aria-label="Primary">
       <div className={styles.inner}>
-        <NavLink to="/" className={styles.brand} onClick={closeMenu} aria-label="Home">
+        <NavLink
+          to="/"
+          className={styles.brand}
+          onClick={closeMenu}
+          aria-label="Dawūd Vermeulen, home"
+        >
           <img
             src={logo}
             alt="Dawūd Vermeulen logo"

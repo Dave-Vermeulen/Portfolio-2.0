@@ -168,10 +168,12 @@ When a route/page is added: update `App.jsx`, `Navbar`, `public/sitemap.xml`, an
 ```bash
 npm run lint     # ESLint, --max-warnings 0 — must pass
 npx prettier --check .   # formatting must be clean (npm run format writes fixes)
-npm test         # Vitest unit tests (src/lib/estimator) — must pass
+npm test         # Vitest unit tests (src/**/*.test.js) — must pass
+npm run test:e2e # Playwright: every page × 320/375/1280 × both themes + key flows (e2e/)
 npm run build    # Vite build — must succeed with zero warnings
 ```
 
+- New page or flow → add a spec in `e2e/` (use `e2e/fixtures.js`: offline, fails on console errors). First run: `npx playwright install chromium`.
 - For UI changes: run `npm run dev` and check the affected page at **375px** and desktop, both themes.
 - Husky runs lint-staged on commit (eslint --fix + prettier) — don't bypass it.
 

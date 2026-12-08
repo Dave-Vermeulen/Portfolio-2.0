@@ -12,4 +12,6 @@ export default defineConfig({
     assetsInlineLimit: 4096,
   },
   assetsInclude: ['**/*.pdf'],
+  // Vitest = unit tests in src/; e2e/ is run by Playwright.
+  test: { include: ['src/**/*.test.js'] },
 });
