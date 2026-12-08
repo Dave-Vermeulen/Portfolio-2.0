@@ -49,7 +49,6 @@ export const PROJECTS = [
       'My blog — "accounts of a human being\'s spiritual experience." Demystifying ADHD, Islam, and the joy of functional programming. Built in Clojure because it is the most enjoyable language 🫶🏾.',
     tags: ['Clojure', 'Blog', 'Writing'],
     ghLink: 'https://github.com/Dave-Vermeulen/Lemonade',
-    demoLink: 'https://equalsto.me/',
     featured: true,
   },
   {

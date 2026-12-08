@@ -1,100 +1,729 @@
+/*
+ * Living night sky — pure CSS, no canvas, no runtime JS.
+ *
+ *   .sky        deep-space gradient + faint galactic band
+ *   .nebula*    three soft colour clouds, drifting very slowly
+ *   .layer1–3   the original 3 parallax drift layers (60s / 110s / 180s),
+ *               now seamless: every star exists at y and y+100vh
+ *   .tw1–3      brighter glowing stars that twinkle out of phase
+ *   .shoot*     two rare shooting stars
+ *
+ * Colours come from tokens (--sky-*, --nebula-*), so both themes blend.
+ * Star positions are generated: `npm run generate:stars`.
+ */
+
 .sky {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(ellipse at bottom, #0e1530 0%, var(--color-bg) 70%);
   overflow: hidden;
   z-index: -1;
   pointer-events: none;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 30%,
+      var(--sky-band) 48%,
+      var(--sky-band) 52%,
+      transparent 70%
+    ),
+    radial-gradient(ellipse 140% 90% at 50% 120%, var(--sky-bottom) 0%, var(--sky-top) 65%);
 }
 
-.layer1,
-.layer2,
-.layer3 {
+/* ── Nebulae ─────────────────────────────────────────── */
+.nebula1,
+.nebula2,
+.nebula3 {
   position: absolute;
-  inset: 0;
-  background-repeat: repeat;
+  border-radius: 50%;
+  filter: blur(60px);
   will-change: transform;
 }
 
-/* Tiny, dense, fastest layer */
+.nebula1 {
+  width: 70vmax;
+  height: 50vmax;
+  left: -20vmax;
+  top: -15vmax;
+  background: radial-gradient(closest-side, var(--nebula-a), transparent);
+  animation: nebula 70s ease-in-out infinite alternate;
+}
+
+.nebula2 {
+  width: 60vmax;
+  height: 45vmax;
+  right: -18vmax;
+  top: 25vh;
+  background: radial-gradient(closest-side, var(--nebula-b), transparent);
+  animation: nebula 90s ease-in-out -30s infinite alternate-reverse;
+}
+
+.nebula3 {
+  width: 55vmax;
+  height: 35vmax;
+  left: 20vw;
+  bottom: -20vmax;
+  background: radial-gradient(closest-side, var(--nebula-c), transparent);
+  animation: nebula 110s ease-in-out -60s infinite alternate;
+}
+
+/* ── Stars ───────────────────────────────────────────── */
+.layer1,
+.layer2,
+.layer3,
+.tw1,
+.tw2,
+.tw3 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: transparent;
+  will-change: transform, opacity;
+}
+
 .layer1 {
   width: 1px;
   height: 1px;
-  background: transparent;
-  box-shadow:
-    25vw 12vh #fff,
-    7vw 80vh #fff,
-    60vw 38vh #cdd5ff,
-    88vw 9vh #fff,
-    14vw 50vh #fff,
-    71vw 90vh #cdd5ff,
-    92vw 71vh #fff,
-    33vw 22vh #fff,
-    47vw 65vh #fff,
-    5vw 33vh #cdd5ff,
-    18vw 78vh #fff,
-    80vw 56vh #fff,
-    66vw 4vh #fff,
-    41vw 95vh #cdd5ff,
-    9vw 17vh #fff,
-    23vw 60vh #fff,
-    77vw 27vh #fff,
-    53vw 84vh #cdd5ff,
-    95vw 41vh #fff,
-    30vw 7vh #fff,
-    58vw 49vh #fff,
-    11vw 89vh #cdd5ff,
-    84vw 66vh #fff,
-    39vw 31vh #fff;
+  opacity: var(--sky-star-opacity);
   animation: drift 60s linear infinite;
 }
 
-/* Mid-size, medium speed */
 .layer2 {
   width: 2px;
   height: 2px;
-  background: transparent;
-  box-shadow:
-    13vw 24vh #c7d0ff,
-    67vw 73vh #fff,
-    31vw 11vh #fff,
-    82vw 47vh #c7d0ff,
-    49vw 92vh #fff,
-    4vw 64vh #fff,
-    75vw 19vh #c7d0ff,
-    21vw 81vh #fff,
-    93vw 35vh #fff,
-    56vw 6vh #c7d0ff,
-    38vw 58vh #fff,
-    8vw 96vh #fff;
+  opacity: var(--sky-star-opacity);
   animation: drift 110s linear infinite;
 }
 
-/* Large, slow, accent-tinted */
 .layer3 {
   width: 3px;
   height: 3px;
-  background: transparent;
-  box-shadow:
-    19vw 42vh var(--color-secondary),
-    70vw 13vh #fff,
-    36vw 86vh var(--color-secondary),
-    87vw 62vh #fff,
-    51vw 28vh #fff,
-    6vw 71vh var(--color-secondary),
-    62vw 53vh #fff,
-    28vw 16vh #fff;
+  opacity: calc(var(--sky-star-opacity) * 0.9);
   animation: drift 180s linear infinite;
-  opacity: 0.85;
 }
 
+.tw1,
+.tw2,
+.tw3 {
+  width: 2px;
+  height: 2px;
+}
+
+.tw1 {
+  animation: twinkle 3.8s ease-in-out infinite;
+}
+
+.tw2 {
+  width: 3px;
+  height: 3px;
+  animation: twinkle 5.2s ease-in-out -1.7s infinite;
+}
+
+.tw3 {
+  width: 3px;
+  height: 3px;
+  animation: twinkle 7.1s ease-in-out -3.4s infinite;
+}
+
+/* @generated stars:start */
+.layer1 {
+  box-shadow:
+    54.3vw 56.2vh var(--sky-star-tint),
+    54.3vw 156.2vh var(--sky-star-tint),
+    67.5vw 41vh var(--sky-star),
+    67.5vw 141vh var(--sky-star),
+    75.4vw 79.1vh var(--sky-star-tint),
+    75.4vw 179.1vh var(--sky-star-tint),
+    16.1vw 73.3vh var(--sky-star),
+    16.1vw 173.3vh var(--sky-star),
+    54.7vw 24.6vh var(--sky-star),
+    54.7vw 124.6vh var(--sky-star),
+    68vw 8.9vh var(--sky-star),
+    68vw 108.9vh var(--sky-star),
+    97.1vw 62.5vh var(--sky-star),
+    97.1vw 162.5vh var(--sky-star),
+    14.1vw 14vh var(--sky-star),
+    14.1vw 114vh var(--sky-star),
+    70.1vw 65.8vh var(--sky-star),
+    70.1vw 165.8vh var(--sky-star),
+    91.6vw 98.1vh var(--sky-star),
+    91.6vw 198.1vh var(--sky-star),
+    7.2vw 32.9vh var(--sky-star),
+    7.2vw 132.9vh var(--sky-star),
+    60.9vw 44.6vh var(--sky-star),
+    60.9vw 144.6vh var(--sky-star),
+    30.9vw 23.2vh var(--sky-star),
+    30.9vw 123.2vh var(--sky-star),
+    22.8vw 58.5vh var(--sky-star-tint),
+    22.8vw 158.5vh var(--sky-star-tint),
+    6.6vw 98vh var(--sky-star),
+    6.6vw 198vh var(--sky-star),
+    86.5vw 5.6vh var(--sky-star-tint),
+    86.5vw 105.6vh var(--sky-star-tint),
+    44.8vw 76.6vh var(--sky-star),
+    44.8vw 176.6vh var(--sky-star),
+    14.6vw 55.6vh var(--sky-star),
+    14.6vw 155.6vh var(--sky-star),
+    37.9vw 57.6vh var(--sky-star-tint),
+    37.9vw 157.6vh var(--sky-star-tint),
+    34.5vw 95.3vh var(--sky-star-tint),
+    34.5vw 195.3vh var(--sky-star-tint),
+    22.8vw 73.4vh var(--sky-star),
+    22.8vw 173.4vh var(--sky-star),
+    46.2vw 53.7vh var(--sky-star-tint),
+    46.2vw 153.7vh var(--sky-star-tint),
+    66.7vw 66.9vh var(--sky-star),
+    66.7vw 166.9vh var(--sky-star),
+    12vw 3.2vh var(--sky-star),
+    12vw 103.2vh var(--sky-star),
+    93.2vw 98.5vh var(--sky-star),
+    93.2vw 198.5vh var(--sky-star),
+    0.1vw 65.1vh var(--sky-star-tint),
+    0.1vw 165.1vh var(--sky-star-tint),
+    52.1vw 57.7vh var(--sky-star),
+    52.1vw 157.7vh var(--sky-star),
+    59.9vw 70.9vh var(--sky-star),
+    59.9vw 170.9vh var(--sky-star),
+    71.4vw 86.8vh var(--sky-star),
+    71.4vw 186.8vh var(--sky-star),
+    39.6vw 33.7vh var(--sky-star),
+    39.6vw 133.7vh var(--sky-star),
+    61.4vw 29.3vh var(--sky-star),
+    61.4vw 129.3vh var(--sky-star),
+    80.9vw 2.5vh var(--sky-star-tint),
+    80.9vw 102.5vh var(--sky-star-tint),
+    96.8vw 45.2vh var(--sky-star),
+    96.8vw 145.2vh var(--sky-star),
+    22.1vw 73.3vh var(--sky-star-tint),
+    22.1vw 173.3vh var(--sky-star-tint),
+    7.6vw 56.2vh var(--sky-star-tint),
+    7.6vw 156.2vh var(--sky-star-tint),
+    87.1vw 59.5vh var(--sky-star),
+    87.1vw 159.5vh var(--sky-star),
+    47.8vw 50vh var(--sky-star),
+    47.8vw 150vh var(--sky-star),
+    27.4vw 99.5vh var(--sky-star),
+    27.4vw 199.5vh var(--sky-star),
+    21.4vw 65.1vh var(--sky-star),
+    21.4vw 165.1vh var(--sky-star),
+    64.4vw 56vh var(--sky-star),
+    64.4vw 156vh var(--sky-star),
+    29.8vw 12.6vh var(--sky-star-tint),
+    29.8vw 112.6vh var(--sky-star-tint),
+    99.7vw 87.2vh var(--sky-star-tint),
+    99.7vw 187.2vh var(--sky-star-tint),
+    3.8vw 33.9vh var(--sky-star),
+    3.8vw 133.9vh var(--sky-star),
+    84.3vw 97.9vh var(--sky-star-tint),
+    84.3vw 197.9vh var(--sky-star-tint),
+    98.5vw 15.8vh var(--sky-star),
+    98.5vw 115.8vh var(--sky-star),
+    44.6vw 22.7vh var(--sky-star),
+    44.6vw 122.7vh var(--sky-star),
+    4.9vw 38.3vh var(--sky-star),
+    4.9vw 138.3vh var(--sky-star),
+    81.4vw 48vh var(--sky-star),
+    81.4vw 148vh var(--sky-star),
+    61vw 43.4vh var(--sky-star),
+    61vw 143.4vh var(--sky-star),
+    8.9vw 62.6vh var(--sky-star),
+    8.9vw 162.6vh var(--sky-star),
+    9vw 44vh var(--sky-star-tint),
+    9vw 144vh var(--sky-star-tint),
+    37.1vw 2.1vh var(--sky-star),
+    37.1vw 102.1vh var(--sky-star),
+    96.7vw 84.5vh var(--sky-star),
+    96.7vw 184.5vh var(--sky-star),
+    51.8vw 0.2vh var(--sky-star),
+    51.8vw 100.2vh var(--sky-star),
+    38.1vw 91vh var(--sky-star),
+    38.1vw 191vh var(--sky-star),
+    46.4vw 52.8vh var(--sky-star),
+    46.4vw 152.8vh var(--sky-star),
+    10.8vw 87vh var(--sky-star),
+    10.8vw 187vh var(--sky-star),
+    52.3vw 57.6vh var(--sky-star),
+    52.3vw 157.6vh var(--sky-star),
+    36.8vw 49vh var(--sky-star),
+    36.8vw 149vh var(--sky-star),
+    92vw 92.2vh var(--sky-star-tint),
+    92vw 192.2vh var(--sky-star-tint),
+    26.3vw 58.8vh var(--sky-star-tint),
+    26.3vw 158.8vh var(--sky-star-tint),
+    53.6vw 27.2vh var(--sky-star),
+    53.6vw 127.2vh var(--sky-star),
+    7.9vw 65.1vh var(--sky-star),
+    7.9vw 165.1vh var(--sky-star),
+    99.8vw 15.5vh var(--sky-star),
+    99.8vw 115.5vh var(--sky-star),
+    27.4vw 75.4vh var(--sky-star),
+    27.4vw 175.4vh var(--sky-star),
+    4.5vw 84.6vh var(--sky-star),
+    4.5vw 184.6vh var(--sky-star),
+    42.4vw 67.7vh var(--sky-star),
+    42.4vw 167.7vh var(--sky-star),
+    71.6vw 66.9vh var(--sky-star-tint),
+    71.6vw 166.9vh var(--sky-star-tint),
+    28.4vw 50.3vh var(--sky-star-tint),
+    28.4vw 150.3vh var(--sky-star-tint),
+    36.9vw 53.9vh var(--sky-star),
+    36.9vw 153.9vh var(--sky-star),
+    61.6vw 51.5vh var(--sky-star),
+    61.6vw 151.5vh var(--sky-star),
+    96.9vw 7.8vh var(--sky-star),
+    96.9vw 107.8vh var(--sky-star),
+    96.5vw 89.8vh var(--sky-star-tint),
+    96.5vw 189.8vh var(--sky-star-tint),
+    49.8vw 32vh var(--sky-star),
+    49.8vw 132vh var(--sky-star),
+    35.2vw 50vh var(--sky-star),
+    35.2vw 150vh var(--sky-star),
+    5.9vw 10vh var(--sky-star),
+    5.9vw 110vh var(--sky-star),
+    25.6vw 92.5vh var(--sky-star),
+    25.6vw 192.5vh var(--sky-star),
+    57.6vw 55.3vh var(--sky-star),
+    57.6vw 155.3vh var(--sky-star),
+    87.7vw 53.6vh var(--sky-star-tint),
+    87.7vw 153.6vh var(--sky-star-tint),
+    40.7vw 61.5vh var(--sky-star),
+    40.7vw 161.5vh var(--sky-star),
+    37.9vw 59.5vh var(--sky-star),
+    37.9vw 159.5vh var(--sky-star),
+    86.2vw 21.5vh var(--sky-star),
+    86.2vw 121.5vh var(--sky-star),
+    46.5vw 34.7vh var(--sky-star),
+    46.5vw 134.7vh var(--sky-star),
+    94.3vw 30.2vh var(--sky-star),
+    94.3vw 130.2vh var(--sky-star),
+    89.3vw 55.9vh var(--sky-star),
+    89.3vw 155.9vh var(--sky-star),
+    84.9vw 69.3vh var(--sky-star-tint),
+    84.9vw 169.3vh var(--sky-star-tint),
+    89.6vw 76.5vh var(--sky-star),
+    89.6vw 176.5vh var(--sky-star),
+    15.3vw 27.4vh var(--sky-star),
+    15.3vw 127.4vh var(--sky-star),
+    29.2vw 64.9vh var(--sky-star),
+    29.2vw 164.9vh var(--sky-star),
+    23.6vw 98.9vh var(--sky-star),
+    23.6vw 198.9vh var(--sky-star),
+    78.8vw 48.7vh var(--sky-star-tint),
+    78.8vw 148.7vh var(--sky-star-tint),
+    21vw 96.3vh var(--sky-star),
+    21vw 196.3vh var(--sky-star),
+    6.6vw 10.6vh var(--sky-star),
+    6.6vw 110.6vh var(--sky-star),
+    51.8vw 15.3vh var(--sky-star),
+    51.8vw 115.3vh var(--sky-star),
+    93.8vw 2.6vh var(--sky-star-tint),
+    93.8vw 102.6vh var(--sky-star-tint),
+    41.2vw 63.8vh var(--sky-star-tint),
+    41.2vw 163.8vh var(--sky-star-tint),
+    67.2vw 44.7vh var(--sky-star-tint),
+    67.2vw 144.7vh var(--sky-star-tint),
+    99vw 38.9vh var(--sky-star),
+    99vw 138.9vh var(--sky-star),
+    47.3vw 88.1vh var(--sky-star),
+    47.3vw 188.1vh var(--sky-star),
+    0.3vw 20.9vh var(--sky-star),
+    0.3vw 120.9vh var(--sky-star),
+    50.1vw 40.9vh var(--sky-star),
+    50.1vw 140.9vh var(--sky-star),
+    33.2vw 80.2vh var(--sky-star),
+    33.2vw 180.2vh var(--sky-star),
+    82.7vw 26vh var(--sky-star-tint),
+    82.7vw 126vh var(--sky-star-tint),
+    17.9vw 9.1vh var(--sky-star),
+    17.9vw 109.1vh var(--sky-star),
+    75.9vw 40.2vh var(--sky-star),
+    75.9vw 140.2vh var(--sky-star),
+    6.2vw 23.3vh var(--sky-star-tint),
+    6.2vw 123.3vh var(--sky-star-tint),
+    50.9vw 47.1vh var(--sky-star),
+    50.9vw 147.1vh var(--sky-star),
+    40.2vw 49.3vh var(--sky-star),
+    40.2vw 149.3vh var(--sky-star),
+    79.4vw 22vh var(--sky-star),
+    79.4vw 122vh var(--sky-star),
+    85.8vw 81.5vh var(--sky-star),
+    85.8vw 181.5vh var(--sky-star),
+    33.1vw 38.9vh var(--sky-star),
+    33.1vw 138.9vh var(--sky-star),
+    15.8vw 76.2vh var(--sky-star),
+    15.8vw 176.2vh var(--sky-star),
+    98.4vw 88.8vh var(--sky-star-tint),
+    98.4vw 188.8vh var(--sky-star-tint),
+    68vw 4.3vh var(--sky-star),
+    68vw 104.3vh var(--sky-star),
+    30.1vw 75.7vh var(--sky-star),
+    30.1vw 175.7vh var(--sky-star),
+    11.7vw 81.1vh var(--sky-star),
+    11.7vw 181.1vh var(--sky-star),
+    35.9vw 53.6vh var(--sky-star),
+    35.9vw 153.6vh var(--sky-star),
+    26.3vw 57vh var(--sky-star),
+    26.3vw 157vh var(--sky-star),
+    77.2vw 71.2vh var(--sky-star),
+    77.2vw 171.2vh var(--sky-star),
+    2.7vw 64.5vh var(--sky-star-tint),
+    2.7vw 164.5vh var(--sky-star-tint),
+    43.2vw 59.4vh var(--sky-star),
+    43.2vw 159.4vh var(--sky-star),
+    52vw 47.1vh var(--sky-star),
+    52vw 147.1vh var(--sky-star),
+    78.2vw 64.5vh var(--sky-star),
+    78.2vw 164.5vh var(--sky-star),
+    22.3vw 2.7vh var(--sky-star),
+    22.3vw 102.7vh var(--sky-star),
+    34.7vw 11.6vh var(--sky-star),
+    34.7vw 111.6vh var(--sky-star),
+    84.4vw 60.1vh var(--sky-star),
+    84.4vw 160.1vh var(--sky-star),
+    91.2vw 92.6vh var(--sky-star),
+    91.2vw 192.6vh var(--sky-star),
+    23.2vw 15.6vh var(--sky-star-tint),
+    23.2vw 115.6vh var(--sky-star-tint),
+    92.8vw 23.4vh var(--sky-star),
+    92.8vw 123.4vh var(--sky-star),
+    28vw 75.5vh var(--sky-star),
+    28vw 175.5vh var(--sky-star),
+    5.2vw 25.6vh var(--sky-star),
+    5.2vw 125.6vh var(--sky-star),
+    98.7vw 32.9vh var(--sky-star),
+    98.7vw 132.9vh var(--sky-star),
+    82.7vw 59.6vh var(--sky-star),
+    82.7vw 159.6vh var(--sky-star),
+    10vw 28.5vh var(--sky-star),
+    10vw 128.5vh var(--sky-star),
+    16.1vw 77.8vh var(--sky-star),
+    16.1vw 177.8vh var(--sky-star),
+    28.7vw 26.2vh var(--sky-star),
+    28.7vw 126.2vh var(--sky-star),
+    40.9vw 12.5vh var(--sky-star),
+    40.9vw 112.5vh var(--sky-star),
+    90.2vw 25.2vh var(--sky-star-tint),
+    90.2vw 125.2vh var(--sky-star-tint),
+    11.5vw 69.1vh var(--sky-star),
+    11.5vw 169.1vh var(--sky-star),
+    16.9vw 35.5vh var(--sky-star),
+    16.9vw 135.5vh var(--sky-star);
+}
+
+.layer2 {
+  box-shadow:
+    38.2vw 1.4vh var(--sky-star-tint),
+    38.2vw 101.4vh var(--sky-star-tint),
+    71.6vw 84.8vh var(--sky-star-tint),
+    71.6vw 184.8vh var(--sky-star-tint),
+    87.4vw 49vh var(--sky-star),
+    87.4vw 149vh var(--sky-star),
+    33.5vw 24.5vh var(--sky-star-tint),
+    33.5vw 124.5vh var(--sky-star-tint),
+    33.1vw 85vh var(--sky-star-tint),
+    33.1vw 185vh var(--sky-star-tint),
+    65.4vw 33vh var(--sky-star-tint),
+    65.4vw 133vh var(--sky-star-tint),
+    47.6vw 8vh var(--sky-star-tint),
+    47.6vw 108vh var(--sky-star-tint),
+    64.6vw 51.5vh var(--sky-star),
+    64.6vw 151.5vh var(--sky-star),
+    77.2vw 13.9vh var(--sky-star-tint),
+    77.2vw 113.9vh var(--sky-star-tint),
+    94.8vw 91.1vh var(--sky-star-tint),
+    94.8vw 191.1vh var(--sky-star-tint),
+    44.9vw 64.1vh var(--sky-star-tint),
+    44.9vw 164.1vh var(--sky-star-tint),
+    86vw 69.2vh var(--sky-star-tint),
+    86vw 169.2vh var(--sky-star-tint),
+    73vw 59.4vh var(--sky-star-tint),
+    73vw 159.4vh var(--sky-star-tint),
+    11.4vw 57.4vh var(--sky-star-tint),
+    11.4vw 157.4vh var(--sky-star-tint),
+    3.7vw 12.9vh var(--sky-star),
+    3.7vw 112.9vh var(--sky-star),
+    83.9vw 13.7vh var(--sky-star-tint),
+    83.9vw 113.7vh var(--sky-star-tint),
+    73.1vw 61.2vh var(--sky-star-tint),
+    73.1vw 161.2vh var(--sky-star-tint),
+    99.4vw 13.3vh var(--sky-star-tint),
+    99.4vw 113.3vh var(--sky-star-tint),
+    90.2vw 29.5vh var(--sky-star-tint),
+    90.2vw 129.5vh var(--sky-star-tint),
+    38.3vw 23.2vh var(--sky-star),
+    38.3vw 123.2vh var(--sky-star),
+    97.9vw 23.6vh var(--sky-star-tint),
+    97.9vw 123.6vh var(--sky-star-tint),
+    9.7vw 6.8vh var(--sky-star-tint),
+    9.7vw 106.8vh var(--sky-star-tint),
+    84.1vw 64.7vh var(--sky-star-tint),
+    84.1vw 164.7vh var(--sky-star-tint),
+    76.5vw 30.2vh var(--sky-star),
+    76.5vw 130.2vh var(--sky-star),
+    86.7vw 14.8vh var(--sky-star),
+    86.7vw 114.8vh var(--sky-star),
+    38.5vw 15.6vh var(--sky-star-tint),
+    38.5vw 115.6vh var(--sky-star-tint),
+    21.1vw 45.7vh var(--sky-star-tint),
+    21.1vw 145.7vh var(--sky-star-tint),
+    30vw 64.3vh var(--sky-star-tint),
+    30vw 164.3vh var(--sky-star-tint),
+    52.5vw 8.2vh var(--sky-star),
+    52.5vw 108.2vh var(--sky-star),
+    32.7vw 15.4vh var(--sky-star-tint),
+    32.7vw 115.4vh var(--sky-star-tint),
+    33.1vw 65.5vh var(--sky-star),
+    33.1vw 165.5vh var(--sky-star),
+    45.9vw 84.6vh var(--sky-star),
+    45.9vw 184.6vh var(--sky-star),
+    61.2vw 71.8vh var(--sky-star-tint),
+    61.2vw 171.8vh var(--sky-star-tint),
+    24.5vw 94.7vh var(--sky-star-tint),
+    24.5vw 194.7vh var(--sky-star-tint),
+    70.6vw 22.7vh var(--sky-star-tint),
+    70.6vw 122.7vh var(--sky-star-tint),
+    92.4vw 6.6vh var(--sky-star),
+    92.4vw 106.6vh var(--sky-star),
+    49.7vw 69.3vh var(--sky-star-tint),
+    49.7vw 169.3vh var(--sky-star-tint),
+    56.1vw 21.3vh var(--sky-star-tint),
+    56.1vw 121.3vh var(--sky-star-tint),
+    75.3vw 53.5vh var(--sky-star),
+    75.3vw 153.5vh var(--sky-star),
+    18.3vw 64.4vh var(--sky-star),
+    18.3vw 164.4vh var(--sky-star),
+    2.8vw 8.8vh var(--sky-star-tint),
+    2.8vw 108.8vh var(--sky-star-tint),
+    85.8vw 0.5vh var(--sky-star),
+    85.8vw 100.5vh var(--sky-star),
+    94.7vw 90.5vh var(--sky-star-tint),
+    94.7vw 190.5vh var(--sky-star-tint),
+    49.8vw 49.2vh var(--sky-star-tint),
+    49.8vw 149.2vh var(--sky-star-tint),
+    42.3vw 2.6vh var(--sky-star-tint),
+    42.3vw 102.6vh var(--sky-star-tint),
+    57.6vw 18.5vh var(--sky-star-tint),
+    57.6vw 118.5vh var(--sky-star-tint),
+    60.9vw 76.4vh var(--sky-star-tint),
+    60.9vw 176.4vh var(--sky-star-tint),
+    28.6vw 88.1vh var(--sky-star),
+    28.6vw 188.1vh var(--sky-star),
+    72.9vw 57vh var(--sky-star),
+    72.9vw 157vh var(--sky-star),
+    18.8vw 44.9vh var(--sky-star-tint),
+    18.8vw 144.9vh var(--sky-star-tint),
+    23.9vw 51.5vh var(--sky-star-tint),
+    23.9vw 151.5vh var(--sky-star-tint),
+    98vw 9.2vh var(--sky-star-tint),
+    98vw 109.2vh var(--sky-star-tint),
+    26.7vw 36.7vh var(--sky-star),
+    26.7vw 136.7vh var(--sky-star),
+    86.4vw 50.9vh var(--sky-star-tint),
+    86.4vw 150.9vh var(--sky-star-tint),
+    54.2vw 42.4vh var(--sky-star-tint),
+    54.2vw 142.4vh var(--sky-star-tint),
+    0.2vw 17.6vh var(--sky-star-tint),
+    0.2vw 117.6vh var(--sky-star-tint),
+    6.1vw 22.8vh var(--sky-star-tint),
+    6.1vw 122.8vh var(--sky-star-tint),
+    86.2vw 32.8vh var(--sky-star-tint),
+    86.2vw 132.8vh var(--sky-star-tint),
+    3vw 90.4vh var(--sky-star),
+    3vw 190.4vh var(--sky-star),
+    28.3vw 77.9vh var(--sky-star-tint),
+    28.3vw 177.9vh var(--sky-star-tint);
+}
+
+.layer3 {
+  box-shadow:
+    14.7vw 89.1vh 1px var(--color-secondary),
+    14.7vw 189.1vh 1px var(--color-secondary),
+    23.6vw 85.3vh 1px var(--color-secondary),
+    23.6vw 185.3vh 1px var(--color-secondary),
+    58.4vw 7.9vh 1px var(--sky-star),
+    58.4vw 107.9vh 1px var(--sky-star),
+    94.2vw 86.1vh 1px var(--color-secondary),
+    94.2vw 186.1vh 1px var(--color-secondary),
+    31.4vw 8vh 1px var(--color-secondary),
+    31.4vw 108vh 1px var(--color-secondary),
+    12.4vw 96.9vh 1px var(--sky-star),
+    12.4vw 196.9vh 1px var(--sky-star),
+    47vw 51.1vh 1px var(--color-secondary),
+    47vw 151.1vh 1px var(--color-secondary),
+    23.9vw 11.8vh 1px var(--color-secondary),
+    23.9vw 111.8vh 1px var(--color-secondary),
+    99.6vw 51.9vh 1px var(--color-secondary),
+    99.6vw 151.9vh 1px var(--color-secondary),
+    15.1vw 65.7vh 1px var(--color-secondary),
+    15.1vw 165.7vh 1px var(--color-secondary),
+    39.9vw 55.4vh 1px var(--color-secondary),
+    39.9vw 155.4vh 1px var(--color-secondary),
+    4.7vw 66.2vh 1px var(--color-secondary),
+    4.7vw 166.2vh 1px var(--color-secondary),
+    68.6vw 56.7vh 1px var(--color-secondary),
+    68.6vw 156.7vh 1px var(--color-secondary),
+    40.2vw 64.6vh 1px var(--color-secondary),
+    40.2vw 164.6vh 1px var(--color-secondary),
+    46vw 46.3vh 1px var(--sky-star),
+    46vw 146.3vh 1px var(--sky-star),
+    10.1vw 54.4vh 1px var(--color-secondary),
+    10.1vw 154.4vh 1px var(--color-secondary),
+    55vw 76.6vh 1px var(--sky-star),
+    55vw 176.6vh 1px var(--sky-star),
+    6vw 23vh 1px var(--sky-star),
+    6vw 123vh 1px var(--sky-star),
+    89.5vw 43.2vh 1px var(--sky-star),
+    89.5vw 143.2vh 1px var(--sky-star),
+    57.1vw 74.3vh 1px var(--sky-star),
+    57.1vw 174.3vh 1px var(--sky-star),
+    20.5vw 78.2vh 1px var(--sky-star),
+    20.5vw 178.2vh 1px var(--sky-star),
+    66.9vw 91.1vh 1px var(--sky-star),
+    66.9vw 191.1vh 1px var(--sky-star);
+}
+
+.tw1 {
+  box-shadow:
+    78.5vw 56.3vh 3px var(--sky-star-tint),
+    31.4vw 34.9vh 3px var(--sky-star),
+    18vw 23.6vh 3px var(--sky-star),
+    13.5vw 33.2vh 3px var(--sky-star-tint),
+    24.3vw 32.8vh 3px var(--sky-star),
+    19.2vw 42.8vh 3px var(--sky-star-tint),
+    81vw 94.5vh 3px var(--sky-star),
+    31.9vw 11.7vh 3px var(--sky-star-tint),
+    40.3vw 69.7vh 3px var(--sky-star-tint),
+    100vw 61.2vh 3px var(--sky-star),
+    76.6vw 95.5vh 3px var(--sky-star),
+    47.5vw 98.9vh 3px var(--sky-star-tint),
+    72.3vw 95.7vh 3px var(--sky-star-tint),
+    35.5vw 68.2vh 3px var(--sky-star);
+}
+
+.tw2 {
+  box-shadow:
+    99.4vw 68.3vh 4px var(--sky-star),
+    0.2vw 51.3vh 4px var(--color-secondary),
+    97.5vw 3.9vh 4px var(--color-secondary),
+    17.1vw 37vh 4px var(--sky-star),
+    63.7vw 82.5vh 4px var(--color-secondary),
+    79.4vw 82.2vh 4px var(--color-secondary),
+    61.1vw 67.8vh 4px var(--color-secondary),
+    69.5vw 32.3vh 4px var(--sky-star),
+    73.9vw 86.6vh 4px var(--color-secondary),
+    85.9vw 68.5vh 4px var(--sky-star),
+    94.8vw 48.5vh 4px var(--sky-star),
+    1.2vw 25.5vh 4px var(--sky-star);
+}
+
+.tw3 {
+  box-shadow:
+    83vw 21.5vh 5px var(--sky-star-tint),
+    11.4vw 14.4vh 5px var(--sky-star-tint),
+    62.7vw 65.4vh 5px var(--sky-star-tint),
+    99.9vw 55.3vh 5px var(--sky-star-tint),
+    87.3vw 36.6vh 5px var(--sky-star-tint),
+    21.6vw 59.2vh 5px var(--sky-star),
+    49.4vw 2.7vh 5px var(--sky-star-tint),
+    42.9vw 28.2vh 5px var(--sky-star),
+    71.7vw 13.8vh 5px var(--sky-star-tint),
+    66.6vw 99vh 5px var(--sky-star-tint);
+}
+/* @generated stars:end */
+
+/* ── Shooting stars ──────────────────────────────────── */
+.shoot1,
+.shoot2 {
+  position: absolute;
+  width: 140px;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(270deg, var(--sky-star), transparent);
+  opacity: 0;
+  transform-origin: left center;
+}
+
+.shoot1 {
+  top: 18vh;
+  left: 72vw;
+  animation: shoot 11s ease-in 4s infinite;
+}
+
+.shoot2 {
+  top: 8vh;
+  left: 38vw;
+  animation: shoot 17s ease-in 9s infinite;
+}
+
+/* ── Keyframes ───────────────────────────────────────── */
 @keyframes drift {
   from {
     transform: translateY(0);
   }
   to {
     transform: translateY(-100vh);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: calc(var(--sky-star-opacity) * 0.25);
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: var(--sky-star-opacity);
+    transform: scale(1.15);
+  }
+}
+
+@keyframes nebula {
+  from {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  to {
+    transform: translate3d(6vw, 4vh, 0) scale(1.15) rotate(8deg);
+  }
+}
+
+/* Visible only for the first ~8% of the cycle, then rests. */
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: rotate(155deg) translateX(0) scaleX(0.3);
+  }
+  2% {
+    opacity: var(--sky-star-opacity);
+  }
+  8% {
+    opacity: 0;
+    transform: rotate(155deg) translateX(38vw) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(155deg) translateX(38vw) scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nebula1,
+  .nebula2,
+  .nebula3,
+  .layer1,
+  .layer2,
+  .layer3,
+  .tw1,
+  .tw2,
+  .tw3 {
+    animation: none;
+  }
+  .tw1,
+  .tw2,
+  .tw3 {
+    opacity: calc(var(--sky-star-opacity) * 0.7);
+  }
+  .shoot1,
+  .shoot2 {
+    display: none;
   }
 }

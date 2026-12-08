@@ -13,6 +13,7 @@ import Home from './components/Home/Home.jsx';
 const About = lazy(() => import('./components/About/About.jsx'));
 const Projects = lazy(() => import('./components/Projects/Projects.jsx'));
 const Resume = lazy(() => import('./components/Resume/ResumeNew.jsx'));
+const Services = lazy(() => import('./components/Services/Services.jsx'));
 const Contact = lazy(() => import('./components/Contact/Contact.jsx'));
 const NotFound = lazy(() => import('./components/NotFound/NotFound.jsx'));
 
@@ -32,6 +33,7 @@ export default function App() {
             <Route path="/project" element={<Projects />} />
             <Route path="/about" element={<About />} />
             <Route path="/resume" element={<Resume />} />
+            <Route path="/services" element={<Services />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

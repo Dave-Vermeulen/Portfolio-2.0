@@ -24,6 +24,9 @@ body {
 body {
   min-height: 100vh;
   overflow-x: hidden;
+  /* Transparent on purpose: the starfield (Stars.jsx, z-index -1) paints
+     between html's background and body's. An opaque body hid it. */
+  background-color: transparent;
 }
 
 a {
@@ -104,5 +107,14 @@ ul {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* Print (quote PDF): drop page chrome so only the printed content takes space. */
+@media print {
+  nav,
+  footer,
+  .skip-link {
+    display: none !important;
   }
 }

@@ -1,12 +1,15 @@
 :root,
 :root[data-theme='dark'] {
-  /* Background & surfaces */
-  --color-bg: #0a0f1a;
-  --color-surface: #111827;
-  --color-surface-2: #1a2236;
+  /* Background & surfaces — "Nebula" refresh: deep space, glassy panels that
+     let the sky show through. --color-surface-solid for things that must be opaque. */
+  --color-bg: #060813;
+  --color-surface: rgba(15, 20, 42, 0.72);
+  --color-surface-solid: #0f142a;
+  --color-surface-2: #1d2547;
 
   /* Accents (Indigo/Lavender — Palette A) */
   --color-primary: #473bf0;
+  --color-on-primary: #ffffff; /* text on --color-primary buttons */
   --color-primary-strong: #2f24c7;
   --color-mid: #6665dd;
   --color-secondary: #9b9ece;
@@ -15,6 +18,21 @@
   /* Text */
   --color-text: #f3f4f6;
   --color-text-muted: #9ca3af;
+
+  /* Sky (Stars.jsx) + avatar glow */
+  --sky-top: #060813;
+  --sky-bottom: #141b45;
+  --sky-band: rgba(155, 158, 206, 0.05);
+  --sky-star: #ffffff;
+  --sky-star-tint: #cdd5ff;
+  --sky-star-opacity: 1;
+  --nebula-a: rgba(71, 59, 240, 0.3);
+  --nebula-b: rgba(168, 85, 247, 0.18);
+  --nebula-c: rgba(45, 212, 191, 0.1);
+  --color-glow: rgba(102, 101, 221, 0.6);
+  --color-glow-soft: rgba(71, 59, 240, 0.18);
+  --color-orbit: rgba(155, 158, 206, 0.22);
+  --color-shadow-deep: rgba(0, 0, 0, 0.45);
 
   /* State / feedback */
   --color-danger: #f87171;
@@ -31,7 +49,7 @@
   --radius-md: 10px;
   --radius-lg: 16px;
   --shadow-sm: 0 2px 6px rgba(71, 59, 240, 0.18);
-  --shadow-md: 0 6px 18px rgba(71, 59, 240, 0.22);
+  --shadow-md: 0 8px 28px rgba(71, 59, 240, 0.25);
 
   /* Motion */
   --motion-fast: 180ms ease;
@@ -39,11 +57,28 @@
 }
 
 :root[data-theme='light'] {
-  --color-bg: #f7f8fc;
-  --color-surface: #ffffff;
-  --color-surface-2: #eceef7;
+  --color-bg: #f5f6fc;
+  --color-surface: rgba(255, 255, 255, 0.8);
+  --color-surface-solid: #ffffff;
+  --color-surface-2: #e4e7f6;
+
+  /* Dawn sky: pale gradient, faint indigo stars, pastel nebulae */
+  --sky-top: #f5f6fc;
+  --sky-bottom: #e3e6fb;
+  --sky-band: rgba(71, 59, 240, 0.04);
+  --sky-star: #473bf0;
+  --sky-star-tint: #6665dd;
+  --sky-star-opacity: 0.35;
+  --nebula-a: rgba(71, 59, 240, 0.12);
+  --nebula-b: rgba(168, 85, 247, 0.1);
+  --nebula-c: rgba(45, 212, 191, 0.08);
+  --color-glow: rgba(71, 59, 240, 0.3);
+  --color-glow-soft: rgba(102, 101, 221, 0.12);
+  --color-orbit: rgba(47, 36, 199, 0.18);
+  --color-shadow-deep: rgba(30, 23, 138, 0.18);
 
   --color-primary: #2f24c7;
+  --color-on-primary: #ffffff;
   --color-primary-strong: #1e178a;
   --color-mid: #473bf0;
   --color-secondary: #473bf0;
@@ -57,4 +92,11 @@
 
   --shadow-sm: 0 2px 6px rgba(47, 36, 199, 0.1);
   --shadow-md: 0 6px 18px rgba(47, 36, 199, 0.14);
+}
+
+/* Print sheet (theme-independent): quote PDF export */
+:root {
+  --color-print-ink: #000000;
+  --color-print-paper: #ffffff;
+  --color-print-muted: #4b5563;
 }

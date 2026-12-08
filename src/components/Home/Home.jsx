@@ -1,7 +1,6 @@
 import heroAvatar from '../../Assets/home-main.svg';
 import Type from './Type.jsx';
 import Home2 from './Home2.jsx';
-import BlogCard from './BlogCard.jsx';
 import styles from './Home.module.css';
 
 export default function Home() {
@@ -37,14 +36,13 @@ export default function Home() {
               width="450"
               height="450"
               className={styles.image}
-              fetchPriority="high"
+              {...{ fetchpriority: 'high' }}
               decoding="async"
             />
           </div>
         </div>
       </section>
       <Home2 />
-      <BlogCard />
     </>
   );
 }
