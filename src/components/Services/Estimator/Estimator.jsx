@@ -45,7 +45,8 @@ export default function Estimator({ selected, onToggle }) {
   const [contact, setContact] = useState(EMPTY_CONTACT);
   const [stepError, setStepError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState(null);
+  // True when the lead couldn't be sent automatically (quote still shown).
+  const [sendFailed, setSendFailed] = useState(false);
   const [quote, setQuote] = useState(null);
   const headingRef = useRef(null);
   const shownStep = useRef(0);
@@ -100,12 +101,12 @@ export default function Estimator({ selected, onToggle }) {
         console.info('[Estimator] No Formspree endpoint in dev: skipping the POST.');
         return finish();
       }
-      setSubmitError('The quote form is not configured yet. Please email vermeulend002@gmail.com.');
-      return;
+      // Never lose the lead: show the quote and let them send it themselves.
+      setSendFailed(true);
+      return finish();
     }
 
     setSubmitting(true);
-    setSubmitError(null);
     try {
       const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
@@ -125,10 +126,13 @@ export default function Estimator({ selected, onToggle }) {
           _gotcha: '',
         }),
       });
-      if (!response.ok) throw new Error(`Sending failed (${response.status}). Please try again.`);
+      if (!response.ok) throw new Error(`Sending failed (${response.status}).`);
+      setSendFailed(false);
       finish();
-    } catch (err) {
-      setSubmitError(err.message || 'Something went wrong. Please try again.');
+    } catch {
+      // Network or Formspree failure: still show the quote, with send-it-yourself links.
+      setSendFailed(true);
+      finish();
     } finally {
       setSubmitting(false);
     }
@@ -302,7 +306,6 @@ export default function Estimator({ selected, onToggle }) {
                 onSubmit={submit}
                 onBack={() => go(2)}
                 submitting={submitting}
-                submitError={submitError}
               />
             </div>
           )}
@@ -313,6 +316,7 @@ export default function Estimator({ selected, onToggle }) {
               scope={scope}
               estimate={estimate}
               contact={contact}
+              sendFailed={sendFailed}
               onEdit={() => go(2)}
             />
           )}

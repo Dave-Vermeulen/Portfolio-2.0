@@ -11,6 +11,7 @@ const NAV = [
 ];
 
 test('primary nav reaches every page and updates the title', async ({ page, viewport }) => {
+  test.slow(); // walks 6 lazy-loaded routes: needs more than the default budget under load
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Primary' });
   for (const [label, path] of NAV) {

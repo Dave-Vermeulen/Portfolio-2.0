@@ -9,3 +9,6 @@ package-lock.json
 *.jpg
 *.jpeg
 *.ico
+
+# Claude Code worktrees / local state
+.claude/
