@@ -27,7 +27,6 @@ Personal portfolio of **Dawūd Vermeulen** — software tester & developer based
 | Build       | Vite 5                              |
 | Styling     | CSS Modules + CSS custom properties |
 | Routing     | react-router-dom v6                 |
-| PDF viewer  | react-pdf v9                        |
 | Icons       | react-icons v5                      |
 | Lint/Format | ESLint + Prettier                   |
 | Hosting     | Vercel                              |
@@ -49,12 +48,9 @@ Personal portfolio of **Dawūd Vermeulen** — software tester & developer based
 
 All colors are CSS custom properties defined in **one file**: `src/styles/tokens.css`. Edit the variables there and the entire site updates.
 
-## 📄 How to update the resume PDF
+## 📄 How to update the resume
 
-1. Replace the file at `/src/Assets/Dawūd_Vermeulen.pdf` with a new PDF (keep the filename).
-2. That's it — the viewer and both download buttons import from this path.
-
-If you change the filename, update the import in `src/components/Resume/ResumeNew.jsx`.
+Edit `src/data/resume.js` (3 lenses). CVs are never published as PDFs: visitors request one and you reply using `docs/cv-request-reply.md`.
 
 ## 🚀 Getting started
 

@@ -1,129 +1,141 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { AiOutlineDownload, AiOutlineMail } from 'react-icons/ai';
-import { HiOutlineCalendar } from 'react-icons/hi';
-import { CONTACT } from '../../data/contact.js';
-import { RESUMES } from '../../data/resumes.js';
-import PagePlaceholders from './PagePlaceholders.jsx';
+import { AiFillGithub, AiFillLinkedin } from 'react-icons/ai';
+import { HiOutlineCollection } from 'react-icons/hi';
+import {
+  DEFAULT_LENS,
+  RESUME_CERTIFICATIONS,
+  RESUME_IDENTITY,
+  RESUME_LENSES,
+} from '../../data/resume.js';
+import CvRequestForm from './CvRequestForm.jsx';
 import styles from './Resume.module.css';
 
-// pdf.js is heavy (~110 kB gzip): its own chunk, loaded on first interaction.
-const ResumeViewer = lazy(() => import('./ResumeViewer.jsx'));
+const LINKS = [
+  { href: 'https://github.com/Dave-Vermeulen', label: 'GitHub', Icon: AiFillGithub },
+  {
+    href: 'https://www.linkedin.com/in/dawud-vermeulen-99a94170/',
+    label: 'LinkedIn',
+    Icon: AiFillLinkedin,
+  },
+];
 
-/** @param {{ resume: import('../../data/resumes.js').Resume }} props */
-function DownloadButton({ resume }) {
-  return (
-    <a
-      href={resume.file}
-      download={resume.filename}
-      className={styles.downloadBtn}
-      aria-label={`Download ${resume.label} CV as PDF`}
-    >
-      <AiOutlineDownload aria-hidden="true" /> Download CV
-    </a>
-  );
-}
-
-/** Shown while no public CV is published: the visitor can still get one. */
-function RequestCv() {
-  const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent('CV request')}`;
-  return (
-    <div className={styles.request}>
-      <p className={styles.requestText}>
-        My CV is being refreshed. Ask and I&apos;ll send you the latest version, usually the same
-        day.
-      </p>
-      <div className={styles.actions}>
-        <a href={mailto} className={styles.downloadBtn}>
-          <AiOutlineMail aria-hidden="true" /> Email me for my CV
-        </a>
-        <Link to="/contact" className={styles.secondaryBtn}>
-          <HiOutlineCalendar aria-hidden="true" /> Book a call
-        </Link>
-      </div>
-    </div>
-  );
-}
-
+/**
+ * Web resume: one identity, three lenses (spec 2026-12-08-resume-page-design).
+ * The lens lives in `?lens=` so a link can open a specific view. PDFs are
+ * requested by email; Dawūd picks the version from the visitor's intent.
+ */
 export default function ResumeNew() {
-  if (RESUMES.length === 0) {
-    return (
-      <section className={styles.section} aria-labelledby="resume-heading">
-        <div className={styles.container}>
-          <h1 id="resume-heading" className={styles.heading}>
-            Resume
-          </h1>
-          <RequestCv />
-        </div>
-      </section>
-    );
-  }
-  return <ResumeViewerPage />;
-}
-
-function ResumeViewerPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const resume = RESUMES.find((r) => r.slug === searchParams.get('role')) ?? RESUMES[0];
+  const lens =
+    RESUME_LENSES.find((l) => l.slug === searchParams.get('lens')) ??
+    RESUME_LENSES.find((l) => l.slug === DEFAULT_LENS);
 
-  const [viewerReady, setViewerReady] = useState(false);
-
-  // Page 1 is already visible as a preview, so pdf.js waits for intent:
-  // the first scroll, tap, click or key press (or the visitor reaching page 2).
-  useEffect(() => {
-    if (viewerReady) return undefined;
-    const go = () => setViewerReady(true);
-    // Scrolled before this listener existed (fast reader): load now.
-    if (window.scrollY > 0) {
-      go();
-      return undefined;
-    }
-    const events = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
-    events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
-    return () => events.forEach((e) => window.removeEventListener(e, go));
-  }, [viewerReady]);
-
-  const selectRole = (slug) => setSearchParams({ role: slug }, { replace: true });
+  const selectLens = (slug) =>
+    setSearchParams(slug === DEFAULT_LENS ? {} : { lens: slug }, { replace: true });
 
   return (
     <section className={styles.section} aria-labelledby="resume-heading">
       <div className={styles.container}>
-        <h1 id="resume-heading" className={styles.heading}>
-          Resume
-        </h1>
-
-        {RESUMES.length > 1 && (
-          <div className={styles.picker} role="group" aria-label="Choose a resume version">
-            {RESUMES.map((r) => (
-              <button
-                key={r.slug}
-                type="button"
-                className={styles.roleBtn}
-                aria-pressed={r.slug === resume.slug}
-                onClick={() => selectRole(r.slug)}
-              >
-                {r.label}
-              </button>
+        <header className={styles.intro}>
+          <h1 id="resume-heading" className={styles.heading}>
+            {RESUME_IDENTITY.name}
+          </h1>
+          <p className={styles.headline}>{RESUME_IDENTITY.headline}</p>
+          <p className={styles.meta}>
+            {RESUME_IDENTITY.location} · {RESUME_IDENTITY.availability}
+          </p>
+          <p className={styles.meta}>{RESUME_IDENTITY.eligibility}</p>
+          <ul className={styles.links} aria-label="Profiles and work">
+            {LINKS.map(({ href, label, Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                  <Icon aria-hidden="true" /> {label}
+                </a>
+              </li>
             ))}
-          </div>
-        )}
+            <li>
+              <Link to="/project" className={styles.link}>
+                <HiOutlineCollection aria-hidden="true" /> Projects
+              </Link>
+            </li>
+            <li>
+              <a href="#get-cv" className={styles.linkPrimary}>
+                Get the PDF
+              </a>
+            </li>
+          </ul>
+        </header>
 
-        <div className={styles.actions}>
-          <DownloadButton resume={resume} />
+        <div className={styles.picker} role="group" aria-label="Choose a resume focus">
+          {RESUME_LENSES.map((l) => (
+            <button
+              key={l.slug}
+              type="button"
+              className={styles.roleBtn}
+              aria-pressed={l.slug === lens.slug}
+              onClick={() => selectLens(l.slug)}
+            >
+              {l.label}
+            </button>
+          ))}
         </div>
 
-        <div className={styles.viewer}>
-          {viewerReady ? (
-            <Suspense fallback={<PagePlaceholders resume={resume} />}>
-              <ResumeViewer key={resume.slug} resume={resume} />
-            </Suspense>
-          ) : (
-            <PagePlaceholders resume={resume} priority />
-          )}
-        </div>
+        <article className={styles.cv} aria-labelledby="cv-title">
+          <h2 id="cv-title" className={styles.cvTitle}>
+            {lens.title}
+          </h2>
+          <p className={styles.summary}>{lens.summary}</p>
 
-        <div className={styles.actions}>
-          <DownloadButton resume={resume} />
-        </div>
+          <h3 className={styles.cvHeading}>Capabilities</h3>
+          <dl className={styles.capabilities}>
+            {lens.capabilities.map((c) => (
+              <div key={c.group}>
+                <dt>{c.group}</dt>
+                <dd>{c.items}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <h3 className={styles.cvHeading}>Experience</h3>
+          <ol className={styles.roles}>
+            {lens.experience.map((r) => (
+              <li key={r.role} className={styles.roleItem}>
+                <div className={styles.roleHead}>
+                  <h4 className={styles.roleTitle}>{r.role}</h4>
+                  <span className={styles.rolePeriod}>{r.period}</span>
+                </div>
+                <p className={styles.roleOrg}>
+                  {r.org} · {r.where}
+                </p>
+                <ul className={styles.bullets}>
+                  {r.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+
+          <h3 className={styles.cvHeading}>Certifications &amp; Foundations</h3>
+          <ul className={styles.bullets}>
+            {RESUME_CERTIFICATIONS.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+
+          <p className={styles.references}>References available on request.</p>
+        </article>
+
+        <aside id="get-cv" className={styles.getPdf} aria-labelledby="get-pdf-heading">
+          <h2 id="get-pdf-heading" className={styles.cvTitle}>
+            Get my CV as a PDF
+          </h2>
+          <p className={styles.getPdfIntro}>
+            Tell me what you&apos;re hiring for and I&apos;ll email you the version that fits,
+            usually the same day.
+          </p>
+          <CvRequestForm lensLabel={lens.label} />
+        </aside>
       </div>
     </section>
   );

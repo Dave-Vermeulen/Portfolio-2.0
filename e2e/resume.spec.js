@@ -1,89 +1,91 @@
-import { RESUME_ROLES as RESUMES } from '../src/data/resumeRoles.js';
-import { expect, test } from './fixtures.js';
+import { CV_REQUEST_INTENTS, DEFAULT_LENS, RESUME_LENSES } from '../src/data/resume.js';
+import { expect, expectNoHorizontalOverflow, test } from './fixtures.js';
 
-const HAS_CV = RESUMES.length > 0;
-const HAS_PICKER = RESUMES.length > 1;
+const byLabel = (slug) => RESUME_LENSES.find((l) => l.slug === slug);
 
-test('no public CV yet: request panel with email and booking', async ({ page }) => {
-  test.skip(HAS_CV, 'a public CV is published');
+test('opens on the default lens with identity, experience and no PDFs', async ({ page }) => {
   await page.goto('/resume');
-  await expect(page.getByRole('heading', { level: 1, name: 'Resume' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Email me for my CV' })).toHaveAttribute(
-    'href',
-    /^mailto:vermeulend002@gmail\.com\?subject=CV%20request$/
+  await expect(page.getByRole('heading', { level: 1, name: 'Dawūd Vermeulen' })).toBeVisible();
+  await expect(page.getByText('Technical Builder & Delivery Lead')).toBeVisible();
+  const lens = byLabel(DEFAULT_LENS);
+  await expect(page.getByRole('button', { name: lens.label })).toHaveAttribute(
+    'aria-pressed',
+    'true'
   );
-  await page.getByRole('link', { name: 'Book a call' }).click();
-  await expect(page).toHaveURL(/\/contact$/);
-  await expect(page.locator('a[download]')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 2, name: lens.title })).toBeVisible();
+  await expect(page.getByText('References available on request.')).toBeVisible();
+  await expect(page.locator('a[href$=".pdf"], a[download]')).toHaveCount(0);
+  await expectNoHorizontalOverflow(page);
 });
 
-test.describe('published CV', () => {
-  test.skip(!HAS_CV, 'no public CV yet');
-
-  test('defaults to the first role with its preview, boxes reserved per page', async ({ page }) => {
+for (const lens of RESUME_LENSES) {
+  test(`lens "${lens.label}" switches content and URL`, async ({ page }) => {
     await page.goto('/resume');
-    const [first] = RESUMES;
-    if (HAS_PICKER) {
-      await expect(page.getByRole('button', { name: first.label })).toHaveAttribute(
-        'aria-pressed',
-        'true'
-      );
-    } else {
-      await expect(page.getByRole('group', { name: 'Choose a resume version' })).toHaveCount(0);
-    }
-    await expect(page.locator('[class*="pageBox"]')).toHaveCount(first.pages);
-    await expect(page.getByRole('img', { name: `${first.label} CV, page 1` })).toBeVisible();
-  });
-
-  for (const r of RESUMES) {
-    test(`role ${r.slug}: URL, download name and every page renders`, async ({ page }) => {
-      await page.goto('/resume');
-      if (HAS_PICKER) {
-        await page.getByRole('button', { name: r.label, exact: true }).click();
-        await expect(page).toHaveURL(new RegExp(`role=${r.slug}`));
-        await expect(page.getByRole('button', { name: r.label, exact: true })).toHaveAttribute(
-          'aria-pressed',
-          'true'
-        );
-      } else {
-        await page.mouse.wheel(0, 200);
-      }
-      for (const link of await page.locator('a[download]').all()) {
-        await expect(link).toHaveAttribute('download', r.filename);
-      }
-      // The viewer swaps in on first interaction; pages render as they scroll in.
-      await expect(page.locator('[class*="pageBox"]')).toHaveCount(r.pages);
-      const canvases = page.locator('[class*="pageBox"] canvas');
-      await expect(async () => {
-        await page.mouse.wheel(0, 600);
-        await expect(canvases).toHaveCount(r.pages, { timeout: 1_000 });
-      }).toPass({ timeout: 20_000 });
-    });
-  }
-
-  test('unknown ?role falls back to the default resume', async ({ page }) => {
-    test.skip(!HAS_PICKER, 'single CV: no picker');
-    await page.goto('/resume?role=nope');
-    await expect(page.getByRole('button', { name: RESUMES[0].label })).toHaveAttribute(
+    await page.getByRole('button', { name: lens.label, exact: true }).click();
+    await expect(page.getByRole('button', { name: lens.label, exact: true })).toHaveAttribute(
       'aria-pressed',
       'true'
     );
+    await expect(page.getByRole('heading', { level: 2, name: lens.title })).toBeVisible();
+    await expect(page.getByText(lens.experience[0].bullets[0])).toBeVisible();
+    if (lens.slug === DEFAULT_LENS) await expect(page).not.toHaveURL(/lens=/);
+    else await expect(page).toHaveURL(new RegExp(`lens=${lens.slug}`));
   });
+}
 
-  // Regression: scrolling before the page listened used to leave the viewer unloaded.
-  test('layout does not shift while the PDF viewer loads', async ({ page }) => {
-    await page.addInitScript(() => {
-      window.__cls = 0;
-      new PerformanceObserver((list) => {
-        for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value;
-      }).observe({ type: 'layout-shift', buffered: true });
+test('a ?lens link opens that view; unknown falls back to default', async ({ page }) => {
+  const other = RESUME_LENSES.find((l) => l.slug !== DEFAULT_LENS);
+  await page.goto(`/resume?lens=${other.slug}`);
+  await expect(page.getByRole('heading', { level: 2, name: other.title })).toBeVisible();
+  await page.goto('/resume?lens=nope');
+  await expect(
+    page.getByRole('heading', { level: 2, name: byLabel(DEFAULT_LENS).title })
+  ).toBeVisible();
+});
+
+test.describe('CV request', () => {
+  const fill = async (page) => {
+    await page.getByLabel('Your name').fill('Test Recruiter');
+    await page.getByLabel('Email').fill('recruiter@example.co.za');
+    await page.getByLabel('What are you hiring for?').selectOption(CV_REQUEST_INTENTS[1]);
+    await page.getByRole('checkbox', { name: /I agree/ }).check();
+  };
+
+  test('validates, then sends with intent and confirms', async ({ page }) => {
+    let body;
+    await page.route(/formspree\.io/, async (route) => {
+      body = route.request().postDataJSON();
+      await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
     });
     await page.goto('/resume');
-    await expect(page.locator('[class*="pageBox"]').first()).toBeVisible();
-    await page.mouse.wheel(0, 400);
-    await expect(page.locator('[class*="pageBox"] canvas').first()).toBeVisible({
-      timeout: 20_000,
+    await page.getByRole('link', { name: 'Get the PDF' }).click();
+    const submit = page.getByRole('button', { name: 'Email me the CV' });
+    await submit.click();
+    await expect(page.getByLabel('Your name')).toBeFocused();
+    await expect(page.getByText('Please choose what you’re hiring for.')).toBeVisible();
+    await fill(page);
+    await submit.click();
+    await expect(page.getByRole('status')).toContainText('recruiter@example.co.za');
+    expect(body).toMatchObject({
+      source: 'cv-request',
+      intent: CV_REQUEST_INTENTS[1],
+      _subject: `CV request (${CV_REQUEST_INTENTS[1]}) — Test Recruiter`,
     });
-    expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.05);
+  });
+
+  test('if sending fails, offers email and WhatsApp instead', async ({ page }) => {
+    await page.route(/formspree\.io/, (route) => route.fulfill({ status: 500, body: 'down' }));
+    await page.goto('/resume');
+    await fill(page);
+    await page.getByRole('button', { name: 'Email me the CV' }).click();
+    const alert = page.getByRole('alert').filter({ hasText: 'didn’t send' });
+    await expect(alert.getByRole('link', { name: 'Email me' })).toHaveAttribute(
+      'href',
+      /^mailto:vermeulend002@gmail\.com\?subject=CV%20request/
+    );
+    await expect(alert.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute(
+      'href',
+      /^https:\/\/wa\.me\/27606169909\?text=/
+    );
   });
 });

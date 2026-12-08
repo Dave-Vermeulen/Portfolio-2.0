@@ -129,9 +129,9 @@ export const TIMELINE = [
       'Shipped production features in a TypeScript/Next.js Turborepo codebase using structured schemas, role-based access control, Docker, and CI/CD. Built 60+ automated Playwright E2E test suites and Python database cleanup scripts to speed up release verification and developer workflows.',
   },
   {
-    year: '2025 – 2026',
+    year: '2025 – Present',
     title: 'Technical Product & Delivery Lead',
-    org: 'MYinc & GO2TECH Africa · Cape Town',
+    org: 'GO2TECH Africa (2025 – present) · MYinc (2026 – present) · Cape Town',
     description:
       'Owned product scope, delivery milestones, and stakeholder alignment across commercial, HR, and compliance platforms—including high-volume commerce rollout support (R1M+ GMV in 3 days on BhaiOnline), GO2HR, and compliance/ERP workflows.',
   },
