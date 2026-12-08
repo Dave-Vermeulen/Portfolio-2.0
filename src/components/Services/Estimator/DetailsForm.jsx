@@ -28,17 +28,9 @@ const TEXT_FIELDS = [
  *   onSubmit: () => void,
  *   onBack: () => void,
  *   submitting: boolean,
- *   submitError: string | null,
  * }} props
  */
-export default function DetailsForm({
-  values,
-  onChange,
-  onSubmit,
-  onBack,
-  submitting,
-  submitError,
-}) {
+export default function DetailsForm({ values, onChange, onSubmit, onBack, submitting }) {
   // Errors are derived from the current values (never stale): a stale message
   // vanishing on blur used to shift the submit button out from under the tap.
   const errors = validateContact(values);
@@ -182,12 +174,6 @@ export default function DetailsForm({
           onChange={(e) => onChange({ website: e.target.value })}
         />
       </div>
-
-      {submitError && (
-        <p role="alert" className={styles.submitError}>
-          {submitError}
-        </p>
-      )}
 
       <div className={styles.nav}>
         <button type="button" className={styles.secondary} onClick={onBack}>

@@ -33,6 +33,11 @@ export default function ResumeNew() {
   useEffect(() => {
     if (viewerReady) return undefined;
     const go = () => setViewerReady(true);
+    // Scrolled before this listener existed (fast reader): load now.
+    if (window.scrollY > 0) {
+      go();
+      return undefined;
+    }
     const events = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
     events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
     return () => events.forEach((e) => window.removeEventListener(e, go));

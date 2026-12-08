@@ -3,7 +3,7 @@ import { CATALOG, PRODUCTS, SERVICES } from '../../data/catalog.js';
 import { calculateEstimate } from './engine.js';
 import { EMPTY_CONTACT, isBot, parseBudget, validateContact } from './contact.js';
 import { formatStartingPrice, formatZar, groupThousands } from './format.js';
-import { calNotes, makeQuoteRef, quoteText, validUntil } from './quote.js';
+import { calNotes, fallbackLinks, makeQuoteRef, quoteText, validUntil } from './quote.js';
 import { normalizeScope } from './scope.js';
 
 describe('format (ported from go2tech format-zar)', () => {
@@ -124,5 +124,25 @@ describe('catalog integrity', () => {
         item.slug
       ).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('fallbackLinks', () => {
+  const base = { ref: 'DV-1', name: 'Thandi', email: 'me@example.com', whatsapp: '27600000000' };
+
+  it('builds a prefilled mailto and wa.me link', () => {
+    const { mailto, whatsapp } = fallbackLinks({ ...base, text: 'Setup: R1 000' });
+    expect(mailto.startsWith('mailto:me@example.com?subject=')).toBe(true);
+    expect(decodeURIComponent(mailto)).toContain('Portfolio quote DV-1 — Thandi');
+    expect(decodeURIComponent(mailto)).toContain('Setup: R1 000');
+    expect(whatsapp.startsWith('https://wa.me/27600000000?text=')).toBe(true);
+    expect(decodeURIComponent(whatsapp)).toContain('Setup: R1 000');
+  });
+
+  it('clips very long quotes so the links stay usable', () => {
+    const { whatsapp } = fallbackLinks({ ...base, text: 'x'.repeat(5000) });
+    const text = decodeURIComponent(whatsapp.split('?text=')[1]);
+    expect(text.length).toBeLessThanOrEqual(1500);
+    expect(text.endsWith('…')).toBe(true);
   });
 });
