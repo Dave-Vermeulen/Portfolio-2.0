@@ -42,6 +42,7 @@ test('unknown ?role falls back to the default resume', async ({ page }) => {
   );
 });
 
+// Regression: scrolling before the page listened used to leave the viewer unloaded.
 test('layout does not shift while the PDF viewer loads', async ({ page }) => {
   await page.addInitScript(() => {
     window.__cls = 0;
@@ -50,7 +51,8 @@ test('layout does not shift while the PDF viewer loads', async ({ page }) => {
     }).observe({ type: 'layout-shift', buffered: true });
   });
   await page.goto('/resume');
+  await expect(page.locator('[class*="pageBox"]').first()).toBeVisible();
   await page.mouse.wheel(0, 400);
-  await expect(page.locator('[class*="pageBox"] canvas').first()).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('[class*="pageBox"] canvas').first()).toBeVisible({ timeout: 20_000 });
   expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.05);
 });

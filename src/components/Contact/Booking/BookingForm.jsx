@@ -3,6 +3,7 @@ import PhoneInput, { isPossiblePhoneNumber } from 'react-phone-number-input';
 import flags from 'react-phone-number-input/flags';
 import 'react-phone-number-input/style.css';
 import { EMAIL_RE, FORMSPREE_ENDPOINT, OCCUPATIONS } from './constants.js';
+import { CONTACT } from '../../../data/contact.js';
 import styles from './BookingForm.module.css';
 
 const isPlaceholderEndpoint = !FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes('REPLACE_ME');
@@ -105,9 +106,7 @@ export default function BookingForm({ initialValues, onSubmit }) {
         return;
       }
       setSubmitState('error');
-      setSubmitError(
-        'The booking form is not configured. Please email vermeulend002@gmail.com directly.'
-      );
+      setSubmitError(`The booking form is not configured. Please email ${CONTACT.email} directly.`);
       return;
     }
 

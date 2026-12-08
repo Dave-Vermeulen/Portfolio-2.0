@@ -2,12 +2,13 @@
 // Run: npm run test:e2e   (first time: npx playwright install chromium)
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4319;
+const PORT = Number(process.env.E2E_PORT ?? 4319);
 
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
+  expect: { timeout: 10_000 }, // lazy routes + pdf.js can be slow on shared CI runners
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },

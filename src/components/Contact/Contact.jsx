@@ -7,12 +7,11 @@ import {
 } from 'react-icons/ai';
 import { FaIdCard, FaLinkedinIn } from 'react-icons/fa';
 import { SiOrcid } from 'react-icons/si';
+import { CONTACT } from '../../data/contact.js';
 import styles from './Contact.module.css';
 import Booking from './Booking/Booking.jsx';
 
-const EMAIL = 'vermeulend002@gmail.com';
-const PHONE_DISPLAY = '+27 60 616 9909';
-const PHONE_TEL = '+27606169909';
+const { email: EMAIL, phoneDisplay: PHONE_DISPLAY, phoneTel: PHONE_TEL } = CONTACT;
 
 const CHANNELS = [
   {

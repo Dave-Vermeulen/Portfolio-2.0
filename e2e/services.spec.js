@@ -39,3 +39,35 @@ test('estimator: full flow from product card to quote sheet', async ({ page }) =
   await expect(page.locator('main')).toContainText('64\u00a0584');
   await expectNoHorizontalOverflow(page);
 });
+
+test('estimator: if sending fails, the quote still shows with send-it-yourself links', async ({
+  page,
+}) => {
+  await page.route(/formspree\.io/, (route) => route.fulfill({ status: 500, body: 'down' }));
+  await page.goto('/services');
+  await page.getByRole('button', { name: 'Add WhatsApp NLP Engine to estimate' }).click();
+  await page
+    .getByLabel('Describe the problem')
+    .fill('Orders arrive on WhatsApp and we lose track of them.');
+  await page.getByText('Retail / e-commerce').click();
+  await page.getByRole('button', { name: 'Next →' }).click();
+  await page.getByRole('button', { name: 'Next →' }).click();
+  await page.getByText('Growth').click();
+  await page.getByRole('button', { name: 'Next →' }).click();
+  await page.getByLabel(/Your name/).fill('Test Client');
+  await page.getByLabel(/^Email/).fill('client@example.co.za');
+  await page.getByRole('checkbox', { name: /I agree/ }).check();
+  await page.getByRole('button', { name: 'See my estimate →' }).click();
+
+  await expect(page.getByText('Print / save as PDF')).toBeVisible();
+  const notice = page.getByRole('alert').filter({ hasText: 'didn’t reach me' });
+  await expect(notice).toBeVisible();
+  await expect(notice.getByRole('link', { name: 'Email it to me' })).toHaveAttribute(
+    'href',
+    /^mailto:vermeulend002@gmail\.com\?subject=Portfolio%20quote%20DV-/
+  );
+  await expect(notice.getByRole('link', { name: 'Send on WhatsApp' })).toHaveAttribute(
+    'href',
+    /^https:\/\/wa\.me\/27606169909\?text=/
+  );
+});
