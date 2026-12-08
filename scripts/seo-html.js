@@ -103,7 +103,7 @@ function jsonLd() {
       },
       { '@type': 'EducationalOrganization', name: 'College of Cape Town' },
     ],
-    sameAs: PROFILES.filter((p) => p.key !== 'instagram').map((p) => p.href),
+    sameAs: PROFILES.filter((p) => !['instagram', 'whatsapp'].includes(p.key)).map((p) => p.href),
     hasCredential: CERTIFICATIONS.map((c) => ({
       '@type': 'EducationalOccupationalCredential',
       name: c.name,

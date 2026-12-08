@@ -56,6 +56,12 @@ export const PROFILES = [
     href: 'https://github.com/Dave-Vermeulen',
   },
   {
+    key: 'whatsapp',
+    label: 'WhatsApp',
+    handle: CONTACT.phoneDisplay,
+    href: `https://wa.me/${CONTACT.whatsapp}`,
+  },
+  {
     key: 'card',
     label: 'Digital business card',
     handle: 'dawuds.place',

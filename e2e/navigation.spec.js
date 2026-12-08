@@ -41,3 +41,23 @@ test('theme toggle switches and remembers the theme', async ({ page, viewport })
   await page.getByRole('button', { name: /theme/i }).first().click();
   await expect(html).toHaveAttribute('data-theme', before);
 });
+
+test('WhatsApp is one tap away from the footer, home and contact', async ({ page }) => {
+  const wa = /^https:\/\/wa\.me\/27606169909/;
+  await page.goto('/');
+  await expect(page.locator('footer').getByRole('link', { name: 'WhatsApp' })).toHaveAttribute(
+    'href',
+    wa
+  );
+  await expect(page.locator('main').getByRole('link', { name: 'WhatsApp' })).toHaveAttribute(
+    'href',
+    wa
+  );
+  await page.goto('/contact');
+  await expect(
+    page
+      .locator('main')
+      .getByRole('link', { name: /WhatsApp/ })
+      .first()
+  ).toHaveAttribute('href', wa);
+});

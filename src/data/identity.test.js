@@ -43,6 +43,22 @@ describe('single source of truth', () => {
   });
 });
 
+describe('profile lookups', () => {
+  it('every profile a component asks for exists and has an icon', () => {
+    const keys = PROFILES.map((p) => p.key);
+    const icons = readFileSync('src/components/profileIcons.js', 'utf8');
+    const asked = SOURCES.flatMap(([, s]) => [
+      ...[...s.matchAll(/profiles\(\[([^\]]*)\]\)/g)].flatMap((m) => m[1].match(/'[\w-]+'/g) ?? []),
+      ...[...s.matchAll(/profile\('([\w-]+)'\)/g)].map((m) => `'${m[1]}'`),
+    ]).map((k) => k.slice(1, -1));
+    expect(asked.length).toBeGreaterThan(5);
+    for (const k of new Set(asked)) {
+      expect(keys, `PROFILES has no "${k}"`).toContain(k);
+      expect(icons, `profileIcons.js has no icon for "${k}"`).toMatch(new RegExp(`\\b${k}: `));
+    }
+  });
+});
+
 describe('link helpers', () => {
   it('encode parameters and skip empty ones', () => {
     expect(mailtoLink()).toBe(`mailto:${CONTACT.email}`);

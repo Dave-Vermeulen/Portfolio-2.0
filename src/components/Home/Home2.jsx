@@ -6,7 +6,7 @@ import RichText from '../RichText.jsx';
 import Avatar from './Avatar.jsx';
 import styles from './Home.module.css';
 
-const SOCIALS = profiles(['github', 'linkedin', 'x', 'instagram']);
+const SOCIALS = profiles(['whatsapp', 'linkedin', 'github', 'x', 'instagram']);
 
 export default function Home2() {
   return (

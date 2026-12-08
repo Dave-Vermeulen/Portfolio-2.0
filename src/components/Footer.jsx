@@ -3,7 +3,7 @@ import ExternalLink from './ExternalLink.jsx';
 import { PROFILE_ICONS } from './profileIcons.js';
 import styles from './Footer.module.css';
 
-const SOCIALS = profiles(['card', 'github', 'x', 'linkedin', 'instagram']);
+const SOCIALS = profiles(['whatsapp', 'card', 'github', 'linkedin', 'x', 'instagram']);
 
 export default function Footer() {
   const year = new Date().getFullYear();
