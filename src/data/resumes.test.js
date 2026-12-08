@@ -1,20 +1,24 @@
-/** Resume data must match the real PDFs, or the reserved page boxes shift. */
-import { readdirSync, readFileSync } from 'node:fs';
+/** Resume data must match the real files, or the reserved page boxes shift. */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { RESUME_ROLES } from './resumeRoles.js';
 
 const dir = 'src/Assets/resumes';
-const src = readFileSync('src/data/resumes.js', 'utf8');
-/** Count /Type /Page objects (not /Pages) in a PDF without a parser. */
+/** Count /Type /Page objects (not /Pages) without a PDF parser. */
 const pageCount = (file) =>
-  (readFileSync(`${dir}/${file}`, 'latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
+  (readFileSync(file, 'latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).length;
 
 describe('resume data', () => {
-  const pdfs = readdirSync(dir).filter((f) => f.endsWith('.pdf'));
+  it.each(RESUME_ROLES)('$slug has its PDF, preview and correct page count', (role) => {
+    expect(existsSync(`${dir}/${role.slug}.pdf`)).toBe(true);
+    expect(existsSync(`${dir}/${role.slug}-p1.webp`)).toBe(true);
+    expect(role.pages).toBe(pageCount(`${dir}/${role.slug}.pdf`));
+  });
 
-  it.each(pdfs)('%s has a preview webp and a matching page count', (pdf) => {
-    const slug = pdf.replace(/\.pdf$/, '');
-    expect(readdirSync(dir)).toContain(`${slug}-p1.webp`);
-    const block = src.slice(src.indexOf(`slug: '${slug}'`)).split('},')[0];
-    expect(Number(block.match(/pages: (\d+)/)?.[1]), slug).toBe(pageCount(pdf));
+  it('every PDF in the folder has a role', () => {
+    const slugs = RESUME_ROLES.map((r) => r.slug);
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.pdf'))) {
+      expect(slugs).toContain(f.replace(/\.pdf$/, ''));
+    }
   });
 });

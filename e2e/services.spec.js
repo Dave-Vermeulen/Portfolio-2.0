@@ -1,0 +1,41 @@
+import { expect, expectNoHorizontalOverflow, test } from './fixtures.js';
+
+test('estimator: full flow from product card to quote sheet', async ({ page }) => {
+  await page.goto('/services');
+  await page.getByRole('button', { name: 'Add WhatsApp NLP Engine to estimate' }).click();
+
+  // Step 1 — problem (empty submit is rejected)
+  await page.getByRole('button', { name: 'Next →' }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await page
+    .getByLabel('Describe the problem')
+    .fill('Orders arrive on WhatsApp and we lose track of them.');
+  await page.getByText('Retail / e-commerce').click();
+  await page.getByRole('button', { name: 'Next →' }).click();
+
+  // Step 2 — pick
+  await page.getByRole('checkbox', { name: /Trichome Dispensary OS/ }).check();
+  await page.getByRole('checkbox', { name: /Full-Stack Web App/ }).check();
+  await page.getByRole('button', { name: 'Next →' }).click();
+
+  // Step 3 — size
+  await page.getByLabel('Branches or facilities').fill('3');
+  await page.getByText('Yes, first project').click();
+  await page.getByText('Growth').click();
+  await expect(page.getByLabel('Running estimate')).toContainText('R');
+  await page.getByRole('button', { name: 'Next →' }).click();
+
+  // Step 4 — details (empty submit focuses the first invalid field)
+  await page.getByRole('button', { name: 'See my estimate →' }).click();
+  await expect(page.getByLabel(/Your name/)).toBeFocused();
+  await page.getByLabel(/Your name/).fill('Test Client');
+  await page.getByLabel(/^Email/).fill('client@example.co.za');
+  await page.getByLabel(/Company/).fill('Example Traders');
+  await page.getByRole('checkbox', { name: /I agree/ }).check();
+  await page.getByRole('button', { name: 'See my estimate →' }).click();
+
+  // Step 5 — quote sheet with the agreed total
+  await expect(page.getByText('Print / save as PDF')).toBeVisible();
+  await expect(page.locator('main')).toContainText('64\u00a0584');
+  await expectNoHorizontalOverflow(page);
+});

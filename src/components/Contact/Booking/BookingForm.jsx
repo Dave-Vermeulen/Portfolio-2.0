@@ -47,12 +47,13 @@ function validate(values) {
  */
 export default function BookingForm({ initialValues, onSubmit }) {
   const [values, setValues] = useState(initialValues ?? EMPTY);
-  const [errors, setErrors] = useState({});
+  // Derived from current values so messages never go stale (a stale message
+  // disappearing on blur used to shift the submit button mid-tap).
+  const errors = validate(values);
   const [touched, setTouched] = useState({});
   const [submitState, setSubmitState] = useState('idle');
   const [submitError, setSubmitError] = useState(null);
   const refs = useRef({});
-  const valuesRef = useRef(values);
 
   useEffect(() => {
     if (!FORMSPREE_ENDPOINT) {
@@ -67,22 +68,16 @@ export default function BookingForm({ initialValues, onSubmit }) {
   }, []);
 
   const setField = (name, value) => {
-    setValues((prev) => {
-      const next = { ...prev, [name]: value };
-      valuesRef.current = next;
-      return next;
-    });
+    setValues((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleBlur = (name) => {
     setTouched((prev) => ({ ...prev, [name]: true }));
-    setErrors(validate(valuesRef.current));
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const nextErrors = validate(values);
-    setErrors(nextErrors);
+    const nextErrors = errors;
     setTouched(Object.fromEntries(Object.keys(values).map((k) => [k, true])));
 
     // Object-key insertion order matches DOM field order; validate() must preserve this.

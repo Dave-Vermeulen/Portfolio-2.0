@@ -34,3 +34,7 @@ yarn-error.log*
 
 Server/node_modules
 Server/config.js
+# playwright
+/test-results
+/playwright-report
+/blob-report

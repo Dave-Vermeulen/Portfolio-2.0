@@ -4,6 +4,9 @@
   flex-direction: column;
   align-items: center;
   padding-top: 3.25rem; /* room for the speech bubble */
+  /* The 3D orbit ring's box can sweep past a phone's edge: clip sideways only
+     (clip, not hidden, so no scroll container and the bubble stays visible). */
+  overflow-x: clip;
 }
 
 /* Button reset; the whole avatar is the control. */

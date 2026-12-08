@@ -29,7 +29,8 @@
     "prepare": "husky",
     "test": "vitest run",
     "generate:stars": "node scripts/generate-stars.mjs",
-    "generate:resume-previews": "node scripts/resume-previews.mjs"
+    "generate:resume-previews": "node scripts/resume-previews.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
@@ -45,6 +46,7 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@vitejs/plugin-react": "^4.3.2",
     "eslint": "^8.57.1",
     "eslint-plugin-react": "^7.36.1",

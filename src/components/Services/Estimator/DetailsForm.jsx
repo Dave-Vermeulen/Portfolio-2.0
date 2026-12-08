@@ -39,19 +39,19 @@ export default function DetailsForm({
   submitting,
   submitError,
 }) {
-  const [errors, setErrors] = useState({});
+  // Errors are derived from the current values (never stale): a stale message
+  // vanishing on blur used to shift the submit button out from under the tap.
+  const errors = validateContact(values);
   const [touched, setTouched] = useState({});
   const refs = useRef({});
 
   const blur = (name) => {
     setTouched((t) => ({ ...t, [name]: true }));
-    setErrors(validateContact(values));
   };
 
   const submit = (e) => {
     e.preventDefault();
-    const next = validateContact(values);
-    setErrors(next);
+    const next = errors;
     setTouched({
       name: true,
       email: true,
