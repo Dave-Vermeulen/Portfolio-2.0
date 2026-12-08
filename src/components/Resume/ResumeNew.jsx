@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { AiOutlineDownload } from 'react-icons/ai';
+import { Link, useSearchParams } from 'react-router-dom';
+import { AiOutlineDownload, AiOutlineMail } from 'react-icons/ai';
+import { HiOutlineCalendar } from 'react-icons/hi';
+import { CONTACT } from '../../data/contact.js';
 import { RESUMES } from '../../data/resumes.js';
 import PagePlaceholders from './PagePlaceholders.jsx';
 import styles from './Resume.module.css';
@@ -22,7 +24,44 @@ function DownloadButton({ resume }) {
   );
 }
 
+/** Shown while no public CV is published: the visitor can still get one. */
+function RequestCv() {
+  const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent('CV request')}`;
+  return (
+    <div className={styles.request}>
+      <p className={styles.requestText}>
+        My CV is being refreshed. Ask and I&apos;ll send you the latest version, usually the same
+        day.
+      </p>
+      <div className={styles.actions}>
+        <a href={mailto} className={styles.downloadBtn}>
+          <AiOutlineMail aria-hidden="true" /> Email me for my CV
+        </a>
+        <Link to="/contact" className={styles.secondaryBtn}>
+          <HiOutlineCalendar aria-hidden="true" /> Book a call
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 export default function ResumeNew() {
+  if (RESUMES.length === 0) {
+    return (
+      <section className={styles.section} aria-labelledby="resume-heading">
+        <div className={styles.container}>
+          <h1 id="resume-heading" className={styles.heading}>
+            Resume
+          </h1>
+          <RequestCv />
+        </div>
+      </section>
+    );
+  }
+  return <ResumeViewerPage />;
+}
+
+function ResumeViewerPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const resume = RESUMES.find((r) => r.slug === searchParams.get('role')) ?? RESUMES[0];
 
@@ -52,19 +91,21 @@ export default function ResumeNew() {
           Resume
         </h1>
 
-        <div className={styles.picker} role="group" aria-label="Choose a resume version">
-          {RESUMES.map((r) => (
-            <button
-              key={r.slug}
-              type="button"
-              className={styles.roleBtn}
-              aria-pressed={r.slug === resume.slug}
-              onClick={() => selectRole(r.slug)}
-            >
-              {r.label}
-            </button>
-          ))}
-        </div>
+        {RESUMES.length > 1 && (
+          <div className={styles.picker} role="group" aria-label="Choose a resume version">
+            {RESUMES.map((r) => (
+              <button
+                key={r.slug}
+                type="button"
+                className={styles.roleBtn}
+                aria-pressed={r.slug === resume.slug}
+                onClick={() => selectRole(r.slug)}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className={styles.actions}>
           <DownloadButton resume={resume} />

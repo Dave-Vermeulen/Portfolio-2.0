@@ -34,15 +34,15 @@
 
 ## 1. 🧭 Roadmap — Active Workstreams
 
-| #   | Workstream                 | Status     | Notes                                                                                                                 |
-| --- | -------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------- |
-| 1   | 🎨 **Design refresh**      | Planned    | "Deep-Space Editorial × Warm SA Craft" — see v4 master plan §3. Starfield preserved.                                  |
-| 2   | 🧹 **Refactor / rebuild**  | Decided ✅ | v4 = **new repo**, staged later. Plan: `docs/superpowers/specs/2026-12-08-v4-master-plan.md`. No large rewrites here. |
-| 3   | 📄 **Role-based resumes**  | Done ✅    | 4 roles in `src/data/resumes.js`; picker on `/resume?role=<slug>`, all pages rendered, per-role download filename.    |
-| 4   | 🚀 **Projects overhaul**   | Planned    | Replace the existing `PROJECTS` entries with new work.                                                                |
-| 5   | ✍️ **Blog reintroduced**   | Planned    | Native blog on this site. **Remove every `equalsto.me` link — the site is dead.**                                     |
-| 6   | 📦 **Services page**       | Live ✅    | Pricing final (R450/hr; R299/hr first-project discount line). Prices show only once an item is added to the estimate. |
-| 7   | ⭐ **Credentials section** | Done ✅    | Merged in PR #22. Spec `docs/superpowers/specs/2026-06-04-credentials-section-design.md`.                             |
+| #   | Workstream                 | Status     | Notes                                                                                                                              |
+| --- | -------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 🎨 **Design refresh**      | Planned    | "Deep-Space Editorial × Warm SA Craft" — see v4 master plan §3. Starfield preserved.                                               |
+| 2   | 🧹 **Refactor / rebuild**  | Decided ✅ | v4 = **new repo**, staged later. Plan: `docs/superpowers/specs/2026-12-08-v4-master-plan.md`. No large rewrites here.              |
+| 3   | 📄 **Resume page**         | Rework 🟡  | One public CV (Technical Program Manager) pending a re-export without referees' contacts; meanwhile /resume shows "request my CV". |
+| 4   | 🚀 **Projects overhaul**   | Planned    | Replace the existing `PROJECTS` entries with new work.                                                                             |
+| 5   | ✍️ **Blog reintroduced**   | Planned    | Native blog on this site. **Remove every `equalsto.me` link — the site is dead.**                                                  |
+| 6   | 📦 **Services page**       | Live ✅    | Pricing final (R450/hr; R299/hr first-project discount line). Prices show only once an item is added to the estimate.              |
+| 7   | ⭐ **Credentials section** | Done ✅    | Merged in PR #22. Spec `docs/superpowers/specs/2026-06-04-credentials-section-design.md`.                                          |
 
 ### 🧹 `equalsto.me` references
 
@@ -148,7 +148,7 @@ When a route/page is added: update `App.jsx`, `Navbar`, `public/sitemap.xml`, an
 ## 6. 🛠️ Common Operations
 
 - 🎨 **Retheme:** edit `src/styles/tokens.css` (both dark and light blocks).
-- 📄 **Add/swap a role resume:** drop the PDF in `src/Assets/resumes/<slug>.pdf`, run `npm run generate:resume-previews` (needs `pdftoppm`), and add/edit its entry in `RESUMES` (`src/data/resumes.js`) incl. `pages` + `preview`. First entry = default. A test checks page counts.
+- 📄 **Publish a CV:** only _public_ PDFs (no referees' contacts, write "References available on request") in `src/Assets/resumes/<slug>.pdf`, then add the entry to `RESUME_ROLES` (`src/data/resumeRoles.js`) and run `npm run generate:resume-previews`. 0 entries = request panel, 1 = no picker, 2+ = picker. Tests scan PDFs for private data (needs `pdftotext`).
 - 💬 **Add an About quote:** append to `QUOTES` in `src/data/quotes.js` — every quote needs a checkable `source` (test-enforced). One is picked at random per page load.
 - ✍️ **Profile copy** (Home/About intros, highlights, stack, experience): `src/data/profile.js`. Banned references are listed in `src/data/profile.test.js` (test-enforced).
 - 🔍 **Per-page SEO:** titles/descriptions in `src/data/seo.js` (applied by `RouteMeta.jsx`); a test keeps it in step with routes + sitemap.

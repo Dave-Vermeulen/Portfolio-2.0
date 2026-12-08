@@ -30,6 +30,9 @@ jobs:
       - name: Format check
         run: npx prettier --check .
 
+      - name: Install pdftotext (resume privacy checks)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
       - name: Unit tests
         run: npm test
 
