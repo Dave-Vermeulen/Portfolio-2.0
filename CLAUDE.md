@@ -15,7 +15,7 @@
 5. **Mobile-first + a11y.** Design at **320–375px first**. Keep skip-link, visible focus rings, `prefers-reduced-motion`, and WCAG AA contrast in **both** themes.
 6. **No secrets or private data in the repo.** Env vars go in `.env.local` (git-ignored). Public contact details are intentional; nothing else personal gets added without asking.
 7. **Never claim done without proof.** Run the quality gates (§7) and show the output before saying something works.
-8. **User commits.** Never run `git commit` / `git push`. Leave changes staged-ready and summarise the diff.
+8. **Commit + push, then report.** When a branch is ready: stage all, commit (Husky runs), push, and confirm local = remote — _before_ giving PR content or saying it is ready. Never push to `master`; never merge PRs (user opens/merges).
 
 ---
 
