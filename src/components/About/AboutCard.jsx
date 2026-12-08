@@ -18,7 +18,10 @@ export default function AboutCard() {
         <ul className={styles.activities}>
           {HOW_I_WORK.map((w) => (
             <li key={w}>
-              <ImPointRight aria-hidden="true" /> <RichText text={w} accentClass={styles.accent} />
+              <ImPointRight aria-hidden="true" />{' '}
+              <span>
+                <RichText text={w} accentClass={styles.accent} />
+              </span>
             </li>
           ))}
         </ul>
@@ -27,7 +30,10 @@ export default function AboutCard() {
         <ul className={styles.activities}>
           {WINS.map((w) => (
             <li key={w}>
-              <ImPointRight aria-hidden="true" /> {w}
+              <ImPointRight aria-hidden="true" />{' '}
+              <span>
+                <RichText text={w} accentClass={styles.accent} />
+              </span>
             </li>
           ))}
         </ul>

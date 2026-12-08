@@ -36,4 +36,8 @@ test('theme toggle switches and remembers the theme', async ({ page, viewport })
   const after = await html.getAttribute('data-theme');
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', after);
+  // Toggling back works without a reload (one shared theme store).
+  if (viewport.width < 992) await page.getByRole('button', { name: 'Toggle menu' }).click();
+  await page.getByRole('button', { name: /theme/i }).first().click();
+  await expect(html).toHaveAttribute('data-theme', before);
 });

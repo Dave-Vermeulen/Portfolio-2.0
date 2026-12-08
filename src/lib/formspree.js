@@ -11,7 +11,7 @@ const ENDPOINT_RE = /^https:\/\/formspree\.io\/f\/[\w-]+$/;
 /** @param {string | undefined} url */
 export const isValidEndpoint = (url) => typeof url === 'string' && ENDPOINT_RE.test(url);
 
-export const FORMSPREE_ENDPOINT = isValidEndpoint(RAW) ? RAW : undefined;
+const FORMSPREE_ENDPOINT = isValidEndpoint(RAW) ? RAW : undefined;
 
 /**
  * @param {Record<string, unknown>} payload

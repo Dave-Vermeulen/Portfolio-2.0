@@ -7,10 +7,10 @@
  * Names are echoed back in emails, so they may not carry a URL, an address
  * or a domain (`label.tld`), while initials like "J. R." still pass.
  */
-export const LINK_LIKE = /:\/\/|www\.|@|[\p{L}\p{N}-]+\.\p{L}{2,}/iu;
-export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-export const NAME_MAX = 120;
-export const EMAIL_MAX = 254;
+const LINK_LIKE = /:\/\/|www\.|@|[\p{L}\p{N}-]+\.\p{L}{2,}/iu;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const NAME_MAX = 120;
+const EMAIL_MAX = 254;
 export const COMPANY_MAX = 160;
 export const MESSAGE_MAX = 1000;
 

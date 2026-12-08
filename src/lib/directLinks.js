@@ -1,7 +1,7 @@
 import { mailtoLink, whatsappLink } from '../data/identity.js';
 
 /** Keep prefilled message bodies under common mailto/URL length limits. */
-export const MAX_BODY = 1500;
+const MAX_BODY = 1500;
 
 const clip = (s) => (s.length > MAX_BODY ? `${s.slice(0, MAX_BODY - 1)}…` : s);
 

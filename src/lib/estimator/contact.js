@@ -7,7 +7,7 @@ import { COMPANY_MAX, compact, emailError, nameError, tooLong } from '../validat
 
 export { isBot } from '../validation.js';
 
-export const BUDGET_MAX = 100_000_000;
+const BUDGET_MAX = 100_000_000;
 
 /**
  * @typedef {{

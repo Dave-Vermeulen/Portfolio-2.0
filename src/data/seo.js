@@ -7,7 +7,6 @@
 import { IDENTITY, SITE_URL } from './identity.js';
 
 export { SITE_URL };
-export const SITE_NAME = IDENTITY.name;
 const N = IDENTITY.name;
 
 /** @type {Record<string, { title: string, description: string }>} */

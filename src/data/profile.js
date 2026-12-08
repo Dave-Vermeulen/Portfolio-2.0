@@ -20,11 +20,12 @@ export const HERO_LINES = [
 ];
 
 /** Who I'm open to work with (Home, Contact, SEO). */
-export const OPEN_TO =
+const OPEN_TO =
   'Open to **mid-level and senior roles** in technical program and product delivery, full-stack and automation engineering, and QA, plus freelance builds through my [services](/services). Cape Town on-site, hybrid or remote.';
 
 /** Contact page intro. */
-export const CONTACT_INTRO = `${OPEN_TO} Happy to talk about a role, a product you want built, or a QA-to-dev pivot. Email and WhatsApp are fastest.`;
+export const CONTACT_INTRO =
+  'Hiring for a **delivery, engineering or QA role**, or need something built? Email and WhatsApp are fastest, or book a call below.';
 
 /** Home page — "Allow me to introduce myself". */
 export const HOME_INTRO = [
@@ -146,7 +147,7 @@ export const TIMELINE = [
     year: techGenius.period,
     title: 'Software Developer & QA Automation Lead',
     org: `${techGenius.org} · ${techGenius.location}`,
-    description: `Promoted from QA to full-stack within ${M.promotionMonths}. Ship production modules in a TypeScript/Next.js Turborepo with PostgreSQL, Drizzle, role-based access control, Docker and CI/CD; built the QA strategy and ${M.e2eSuites} Playwright suites (${M.releaseGain} less bug leakage and cycle time), plus batch cleanup scripts for the Azure database.`,
+    description: `Promoted from QA to full-stack within ${M.promotionMonths}. Ship production modules in a TypeScript/Next.js Turborepo with PostgreSQL, Drizzle, role-based access control, Docker and CI/CD. Built the QA strategy and Playwright release verification from scratch, plus batch cleanup automation for the Azure database.`,
   },
   {
     year: go2tech.period,

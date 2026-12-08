@@ -21,7 +21,7 @@ const OG_IMAGE = `${SITE_URL}/og-image.png`;
 const X_HANDLE = PROFILES.find((p) => p.key === 'x')?.handle;
 
 /** Head tags for the home page. */
-export function headTags() {
+function headTags() {
   const { title, description } = ROUTE_META['/'];
   const t = esc(title);
   const d = esc(description);
@@ -61,7 +61,7 @@ export function headTags() {
 const org = (name) => ({ '@type': 'Organization', name });
 
 /** schema.org ProfilePage → Person, plus WebSite. */
-export function jsonLd() {
+function jsonLd() {
   const orcid = PROFILES.find((p) => p.key === 'orcid');
   const person = {
     '@type': 'Person',

@@ -5,7 +5,7 @@
  * Changes from go2tech: setup work is hours × rate (pricing.js), an `hourly`
  * model for Dawūd's services, and VAT totals.
  */
-import { CATALOG, getItem } from '../../data/catalog.js';
+import { getItem } from '../../data/catalog.js';
 import { BASE_RATE, ESCALATION, NEW_CLIENT_RATE, RATES, VAT } from '../../data/pricing.js';
 import { ORGANIZATION_SCALE_LABELS } from './constants.js';
 import { groupThousands } from './format.js';
@@ -298,6 +298,3 @@ export function startingPrice(item) {
   const discount = newClientDiscount(lines);
   return sumTotals(discount ? [...lines, discount] : lines);
 }
-
-/** Every catalog item has a starting price (used by tests). */
-export const ALL_SLUGS = CATALOG.map((i) => i.slug);

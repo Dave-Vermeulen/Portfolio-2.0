@@ -17,11 +17,6 @@ export const ORGANIZATION_SCALE_LABELS = {
   enterprise_hospital: 'Hospital / enterprise',
 };
 
-export const WHATSAPP_TIER_IDS = ['starter', 'growth', 'scale'];
-export const SKU_BAND_IDS = ['sku-500', 'sku-5k', 'sku-50k'];
-export const HOSTING_TIER_IDS = ['small', 'medium', 'large'];
-export const SIZE_IDS = ['small', 'medium', 'large'];
-
 /** Business types offered as chips in the "Your problem" step. */
 export const BUSINESS_TYPES = [
   'Retail / e-commerce',

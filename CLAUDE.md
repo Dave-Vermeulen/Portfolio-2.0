@@ -102,7 +102,8 @@ src/
 ├── main.jsx · App.jsx              # entry + BrowserRouter, lazy routes (Home eager)
 ├── styles/   tokens.css · global.css
 ├── hooks/    useTheme · useTypewriter · useMouseTilt
-├── data/     projects.js · resumes.js   # content lives here (JSDoc-typed arrays)
+├── data/     identity · experience · profile · resume · projects · seo · pricing · catalog · quotes
+├── lib/      validation · formspree (sendLead) · directLinks · cvRequest · estimator/
 ├── Assets/   images, avatar.svg, Projects/*.webp
 └── components/
     ├── Stars.jsx/.module.css       # ⭐ pure-CSS starfield (3 layered drifts)
@@ -149,14 +150,18 @@ When a route/page is added: update `App.jsx`, `Navbar`, `public/sitemap.xml`, an
 
 - 🎨 **Retheme:** edit `src/styles/tokens.css` (both dark and light blocks).
 - 💬 **Add an About quote:** append to `QUOTES` in `src/data/quotes.js` — every quote needs a checkable `source` (test-enforced). One is picked at random per page load.
-- ✍️ **Profile copy** (Home/About intros, highlights, stack, experience): `src/data/profile.js`. Banned references are listed in `src/data/profile.test.js` (test-enforced).
-- 🔍 **Per-page SEO:** titles/descriptions in `src/data/seo.js` (applied by `RouteMeta.jsx`); a test keeps it in step with routes + sitemap.
+- 🪪 **Single sources of truth (test-enforced):**
+  - `src/data/identity.js`: name, headline, email, phone/WhatsApp, profiles, Cal events + link helpers. Never hard-code these elsewhere.
+  - `src/data/experience.js`: employers, dates, certifications and `METRICS` (the only numbers copy may claim).
+  - Off-site links use `components/ExternalLink.jsx`; form leads use `sendLead` (`lib/formspree.js`); input rules live in `lib/validation.js`.
+- ✍️ **Profile copy** (Home/About/Contact intros, highlights, stack, timeline): `src/data/profile.js`. `**bold**` and same-site `[label](/path)` render via `RichText`. Banned references are listed in `src/data/profile.test.js`.
+- 🔍 **Per-page SEO:** titles/descriptions in `src/data/seo.js` (applied by `RouteMeta.jsx`). `index.html` home meta + JSON-LD are **generated at build** from `src/data` (`scripts/seo-html.js`); don't hand-edit them.
 - 🔒 **Edited the inline script in `index.html`?** Update its sha256 in the `vercel.json` CSP — `npm test` prints the new hash.
 - 📝 **Architecture brief for engineers:** `docs/ARCHITECTURE-REPORT.md` (temporary).
 - 🚀 **Add a project:** add an entry to `PROJECTS` in `src/data/projects.js`; image → `src/Assets/Projects/*.webp` (`npm run images` converts).
 - ⭐ **Add a credential wallet:** add to `CREDENTIALS` in `src/components/About/credentials.config.js`.
-- 📅 **Change Cal.com links:** `CAL_LINKS` in `src/components/Contact/Booking/constants.js`.
-- 📮 **Formspree endpoint:** set `VITE_FORMSPREE_ENDPOINT` in `.env.local` (+ Vercel env vars). Without it, dev skips the POST.
+- 📅 **Change Cal.com links:** `CAL_EVENTS` in `src/data/identity.js`.
+- 📮 **Formspree endpoint:** set `VITE_FORMSPREE_ENDPOINT` in `.env.local` (+ Vercel env vars). Only `https://formspree.io/f/<id>` is accepted. Without it, dev skips the POST. New third-party origin? Add it to the CSP and to `RUNTIME_ORIGINS` in `src/security/headers.test.js`.
 - ⚠️ **`react-phone-number-input` gotcha:** expose the input via the top-level `inputRef` prop. Never put `ref` in `numberInputProps` — it breaks `focusInputOnCountrySelection` (throws on country-dropdown clicks).
 - 💰 **Change prices/rates:** `src/data/pricing.js` (rates, VAT, `PRICING_STATUS`); items + hours in `src/data/catalog.js`. Engine ported from go2tech-website (`src/lib/estimator/`). Quote leads post to the same Formspree endpoint.
 - 🧰 **Add a tech/tool icon:** `TECH` / `TOOLS` arrays in `About/Techstack.jsx` / `Toolstack.jsx`.
