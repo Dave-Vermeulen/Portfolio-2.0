@@ -25,9 +25,9 @@ export const ROUTE_META = {
       'Selected projects by Dawūd Vermeulen: full-stack builds, automation tools and client work in TypeScript, React, Python and Clojure.',
   },
   '/resume': {
-    title: 'Resume — Dawūd Vermeulen (Full-Stack, Solutions Architect, Product Owner, QA)',
+    title: 'Resume — Dawūd Vermeulen, Technical Program Manager & Engineer',
     description:
-      'Download Dawūd Vermeulen’s CV for Full-Stack Product Engineer, Solutions Architect, Technical Product Owner or QA Engineer roles.',
+      'Get Dawūd Vermeulen’s CV: technical program management, cloud infrastructure, client delivery, full-stack engineering and QA automation, based in Cape Town.',
   },
   '/services': {
     title: 'Services & ZAR Quote Estimator — Dawūd Vermeulen',

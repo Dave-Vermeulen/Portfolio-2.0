@@ -5,28 +5,8 @@
  * @type {{ slug: string, label: string, filename: string, pages: number }[]}
  */
 export const RESUME_ROLES = [
-  {
-    slug: 'full-stack-product-engineer',
-    label: 'Full-Stack Product Engineer',
-    filename: 'Dawud Vermeulen - Full-Stack Product Engineer.pdf',
-    pages: 3,
-  },
-  {
-    slug: 'solutions-architect',
-    label: 'Solutions Architect',
-    filename: 'Dawud Vermeulen - Solutions Architect.pdf',
-    pages: 3,
-  },
-  {
-    slug: 'technical-product-owner',
-    label: 'Technical Product Owner',
-    filename: 'Dawud Vermeulen - Technical Product Owner.pdf',
-    pages: 3,
-  },
-  {
-    slug: 'qa-engineer',
-    label: 'QA Engineer',
-    filename: 'Dawud Vermeulen - QA Engineer.pdf',
-    pages: 2,
-  },
+  // Empty on purpose (2026-12-08): the previous PDFs listed referees' private
+  // contact details. Add the public Technical Program Manager CV here once
+  // re-exported with "References available on request". Until then /resume
+  // shows a "request my CV" panel. Run `npm run generate:resume-previews`.
 ];
