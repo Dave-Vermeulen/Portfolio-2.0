@@ -1,7 +1,7 @@
 # CLAUDE.md — Dawūd Vermeulen Portfolio (v4 in progress)
 
 > **Mission:** A personal site that gets Dawūd hired or booked — role-specific resumes, real projects, a blog, and a services offering.
-> **Stack (today):** React 18 + Vite 5 + CSS Modules + react-router-dom v6 + react-pdf v9, deployed on Vercel.
+> **Stack (today):** React 18 + Vite 5 + CSS Modules + react-router-dom v6 , deployed on Vercel.
 > **Core principle:** Craft that converts. Zero bloat. Content lives in data files, not JSX.
 
 ---
@@ -58,15 +58,15 @@
 
 ## 2. 🎭 Project Vitals
 
-| Property    | Value                                                                                                                                  |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Repo        | [Dave-Vermeulen/Portfolio-2.0](https://github.com/Dave-Vermeulen/Portfolio-2.0)                                                        |
-| Deployed at | [dawudvermeulen.vercel.app](https://dawudvermeulen.vercel.app/)                                                                        |
-| Runtime     | React 18, Vite 5, react-router-dom v6, react-pdf v9, react-icons, react-github-calendar, @calcom/embed-react, react-phone-number-input |
-| Analytics   | `@vercel/analytics`, `@vercel/speed-insights`                                                                                          |
-| Tooling     | ESLint 8, Prettier 3, Husky + lint-staged (pre-commit), sharp (image scripts)                                                          |
-| Language    | JavaScript + **JSDoc types**. No TypeScript unless explicitly requested.                                                               |
-| Package mgr | npm                                                                                                                                    |
+| Property    | Value                                                                                                                    |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Repo        | [Dave-Vermeulen/Portfolio-2.0](https://github.com/Dave-Vermeulen/Portfolio-2.0)                                          |
+| Deployed at | [dawudvermeulen.vercel.app](https://dawudvermeulen.vercel.app/)                                                          |
+| Runtime     | React 18, Vite 5, react-router-dom v6, react-icons, react-github-calendar, @calcom/embed-react, react-phone-number-input |
+| Analytics   | `@vercel/analytics`, `@vercel/speed-insights`                                                                            |
+| Tooling     | ESLint 8, Prettier 3, Husky + lint-staged (pre-commit), sharp (image scripts)                                            |
+| Language    | JavaScript + **JSDoc types**. No TypeScript unless explicitly requested.                                                 |
+| Package mgr | npm                                                                                                                      |
 
 ---
 
@@ -103,7 +103,7 @@ src/
 ├── styles/   tokens.css · global.css
 ├── hooks/    useTheme · useTypewriter · useMouseTilt
 ├── data/     projects.js · resumes.js   # content lives here (JSDoc-typed arrays)
-├── Assets/   images, avatar.svg, resumes/<role>.pdf, Projects/*.webp
+├── Assets/   images, avatar.svg, Projects/*.webp
 └── components/
     ├── Stars.jsx/.module.css       # ⭐ pure-CSS starfield (3 layered drifts)
     ├── Navbar · Footer · ThemeToggle · ScrollToTop · ErrorBoundary
@@ -111,11 +111,11 @@ src/
     ├── About/      About, AboutCard, Github, Techstack, Toolstack, Timeline,
     │               Testimonials, Credentials + credentials.config.js
     ├── Projects/   Projects, ProjectCards
-    ├── Resume/     ResumeNew (role picker + react-pdf viewer + download)
+    ├── Resume/     ResumeNew (web CV, 3 lenses `?lens=`) + CvRequestForm
     ├── Contact/    Contact (channels) + Booking/ (BookingForm → BookingEmbed [Cal.com], constants.js)
     └── NotFound/
-public/   favicons, og-image.png, manifest, robots.txt, sitemap.xml, pdf.worker.min.mjs
-scripts/  image conversion, OG/icon generation, pdf worker copy, avatar tweaks
+public/   favicons, og-image.png, manifest, robots.txt, sitemap.xml
+scripts/  image conversion, OG/icon generation, avatar tweaks
 docs/superpowers/{specs,plans}/   # design specs + implementation plans
 ```
 
@@ -139,7 +139,7 @@ When a route/page is added: update `App.jsx`, `Navbar`, `public/sitemap.xml`, an
 
 - **Starfield** (`Stars.jsx` + `Stars.module.css`) — nebulae, 3 drift layers (60/110/180s, seamless), twinkle groups, shooting stars. Pure CSS, all off under reduced motion.
 - **Avatar** (`Home/Avatar.jsx` + `hooks/useAvatarMotion.js`) — spring tilt, halo, idle look-around, press reactions from `data/avatar.js`.
-- **PDF viewer + download buttons** — react-pdf with the worker served from `public/pdf.worker.min.mjs` (`npm run generate:worker`).
+- **No public PDFs** — CVs are emailed on request (`docs/cv-request-reply.md`); `src/security/no-pdfs.test.js` enforces it.
 - **Responsive from 320px**, skip-link, focus rings, reduced motion.
 - **Lazy routes** — only Home is eager; new pages must be `lazy()` imports.
 
@@ -148,7 +148,6 @@ When a route/page is added: update `App.jsx`, `Navbar`, `public/sitemap.xml`, an
 ## 6. 🛠️ Common Operations
 
 - 🎨 **Retheme:** edit `src/styles/tokens.css` (both dark and light blocks).
-- 📄 **Publish a CV:** only _public_ PDFs (no referees' contacts, write "References available on request") in `src/Assets/resumes/<slug>.pdf`, then add the entry to `RESUME_ROLES` (`src/data/resumeRoles.js`) and run `npm run generate:resume-previews`. 0 entries = request panel, 1 = no picker, 2+ = picker. Tests scan PDFs for private data (needs `pdftotext`).
 - 💬 **Add an About quote:** append to `QUOTES` in `src/data/quotes.js` — every quote needs a checkable `source` (test-enforced). One is picked at random per page load.
 - ✍️ **Profile copy** (Home/About intros, highlights, stack, experience): `src/data/profile.js`. Banned references are listed in `src/data/profile.test.js` (test-enforced).
 - 🔍 **Per-page SEO:** titles/descriptions in `src/data/seo.js` (applied by `RouteMeta.jsx`); a test keeps it in step with routes + sitemap.
@@ -187,7 +186,7 @@ npm run build    # Vite build — must succeed with zero warnings
 - Hard-coded colors, inline color styles, or one-off CSS outside CSS Modules/tokens.
 - Content arrays defined inside components — put them in `src/data/`.
 - Links to `equalsto.me` (dead).
-- Breaking the starfield drift speeds or the PDF worker setup.
+- Breaking the starfield drift speeds. Publishing CV PDFs.
 - Large rewrites before the rebuild-vs-refactor decision is made.
 
 ---
