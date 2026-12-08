@@ -5,6 +5,7 @@ import {
   AiOutlineFundProjectionScreen,
   AiOutlineHome,
   AiOutlineMail,
+  AiOutlineShop,
   AiOutlineUser,
 } from 'react-icons/ai';
 import { CgFileDocument, CgGitFork } from 'react-icons/cg';
@@ -17,6 +18,7 @@ const NAV_ITEMS = [
   { to: '/about', label: 'About', Icon: AiOutlineUser },
   { to: '/project', label: 'Projects', Icon: AiOutlineFundProjectionScreen },
   { to: '/resume', label: 'Resume', Icon: CgFileDocument },
+  { to: '/services', label: 'Services', Icon: AiOutlineShop },
   { to: '/contact', label: 'Contact', Icon: AiOutlineMail },
 ];
 

@@ -21,25 +21,23 @@
 
 ## 1. 🧭 Roadmap — Active Workstreams
 
-| #   | Workstream                 | Status      | Notes                                                                                                                                |
-| --- | -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | 🎨 **Design refresh**      | Planned     | New visual direction TBD. Starfield is preserved unless the redesign explicitly replaces it.                                         |
-| 2   | 🧹 **Refactor / rebuild**  | Decision 🟡 | Repo originated from someone else's project. May rebuild clean in a **new GitHub repo**. Don't do large rewrites here until decided. |
-| 3   | 📄 **Role-based resumes**  | Done ✅     | 4 roles in `src/data/resumes.js`; picker on `/resume?role=<slug>`, all pages rendered, per-role download filename.                   |
-| 4   | 🚀 **Projects overhaul**   | Planned     | Replace the existing `PROJECTS` entries with new work.                                                                               |
-| 5   | ✍️ **Blog reintroduced**   | Planned     | Native blog on this site. **Remove every `equalsto.me` link — the site is dead.**                                                    |
-| 6   | 📦 **Services page**       | Planned     | New `/services` route listing offerings, e.g. Removals, Stock Deliveries, Sensitive Deliveries.                                      |
-| 7   | ⭐ **Credentials section** | Done ✅     | Merged in PR #22. Spec `docs/superpowers/specs/2026-06-04-credentials-section-design.md`.                                            |
+| #   | Workstream                 | Status     | Notes                                                                                                                 |
+| --- | -------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------- |
+| 1   | 🎨 **Design refresh**      | Planned    | "Deep-Space Editorial × Warm SA Craft" — see v4 master plan §3. Starfield preserved.                                  |
+| 2   | 🧹 **Refactor / rebuild**  | Decided ✅ | v4 = **new repo**, staged later. Plan: `docs/superpowers/specs/2026-12-08-v4-master-plan.md`. No large rewrites here. |
+| 3   | 📄 **Role-based resumes**  | Done ✅    | 4 roles in `src/data/resumes.js`; picker on `/resume?role=<slug>`, all pages rendered, per-role download filename.    |
+| 4   | 🚀 **Projects overhaul**   | Planned    | Replace the existing `PROJECTS` entries with new work.                                                                |
+| 5   | ✍️ **Blog reintroduced**   | Planned    | Native blog on this site. **Remove every `equalsto.me` link — the site is dead.**                                     |
+| 6   | 📦 **Services page**       | Built 🟡   | 4 offerings + ZAR estimator (R299/R450 per hr, VAT flag); port maths from local `go2tech` repo. See master plan §5.   |
+| 7   | ⭐ **Credentials section** | Done ✅    | Merged in PR #22. Spec `docs/superpowers/specs/2026-06-04-credentials-section-design.md`.                             |
 
-### 🧹 Known `equalsto.me` references (kill list)
+### 🧹 `equalsto.me` references
 
-- `src/components/Home/BlogCard.jsx` (`BLOG_URL` + doc comment)
-- `src/data/projects.js` (Normally 🍋 `demoLink`)
-- `index.html` (JSON-LD `sameAs`)
+- ✅ All removed (BlogCard deleted, Normally `demoLink` + JSON-LD `sameAs` dropped). Don't re-add.
 
 ### 🟡 Open decisions (ask, don't assume)
 
-- Rebuild in a new repo vs. refactor in place — and if rebuilding, keep Vite/JSX or move stack?
+- ✅ Decided: v4 moves to a **new repo** (no fork history), staged later. Work in place here until then. Target stack: Astro 5 + React 19 islands (master plan §2).
 - Blog source format (Markdown/MDX files in repo is the default proposal).
 - Services: pricing shown or "request a quote"? Contact flow per service?
 
@@ -63,23 +61,24 @@
 
 All tokens live in **`src/styles/tokens.css`**: `:root` / `[data-theme='dark']` (default) and `[data-theme='light']` (via `ThemeToggle` + `useTheme`).
 
-| Token                    | Dark hex  | Used for                        |
-| ------------------------ | --------- | ------------------------------- |
-| `--color-bg`             | `#0a0f1a` | body / page bg                  |
-| `--color-surface`        | `#111827` | cards, panels, footer           |
-| `--color-surface-2`      | `#1a2236` | borders, hover bg               |
-| `--color-primary`        | `#473bf0` | buttons, active links, focus    |
-| `--color-primary-strong` | `#2f24c7` | pressed / high-contrast primary |
-| `--color-mid`            | `#6665dd` | gradients, hover                |
-| `--color-secondary`      | `#9b9ece` | hover text, accents             |
-| `--color-muted`          | `#acadbc` | dividers, citations             |
-| `--color-text`           | `#f3f4f6` | headings, body                  |
-| `--color-text-muted`     | `#9ca3af` | meta, subtext                   |
-| `--color-danger*`        | `#f87171` | form errors (`-bg`, `-border`)  |
+| Token                    | Dark hex  | Used for                         |
+| ------------------------ | --------- | -------------------------------- |
+| `--color-bg`             | `#060813` | html bg (body is transparent!)   |
+| `--color-surface`        | glass     | cards/panels (`-solid` = opaque) |
+| `--color-surface-2`      | `#1d2547` | borders, hover bg                |
+| `--color-primary`        | `#473bf0` | buttons, active links, focus     |
+| `--color-primary-strong` | `#2f24c7` | pressed / high-contrast primary  |
+| `--color-mid`            | `#6665dd` | gradients, hover                 |
+| `--color-secondary`      | `#9b9ece` | hover text, accents              |
+| `--color-muted`          | `#acadbc` | dividers, citations              |
+| `--color-text`           | `#f3f4f6` | headings, body                   |
+| `--color-text-muted`     | `#9ca3af` | meta, subtext                    |
+| `--color-danger*`        | `#f87171` | form errors (`-bg`, `-border`)   |
 
 - ⚠️ **Contrast:** `--color-text-muted` and `--color-secondary` are for body-size text on `--color-bg`/`--color-surface` only — never on `--color-primary`. Check AA when adding pairings.
 - 🔒 **Never change any hex inside `src/Assets/avatar.svg`** (royal-blue hoodie avatar).
 - Font: Raleway via `@fontsource/raleway`.
+- 🌌 Sky tokens `--sky-*`, `--nebula-*`, glow tokens for the avatar. **`body` must stay transparent** or the starfield (z-index -1) is hidden. Star positions: `npm run generate:stars`.
 
 ---
 
@@ -107,8 +106,8 @@ scripts/  image conversion, OG/icon generation, pdf worker copy, avatar tweaks
 docs/superpowers/{specs,plans}/   # design specs + implementation plans
 ```
 
-**Routes:** `/` · `/about` · `/project` · `/resume` · `/contact` · `*` (404)
-**Planned routes:** `/blog` · `/blog/:slug` · `/services`
+**Routes:** `/` · `/about` · `/project` · `/resume` · `/services` · `/contact` · `*` (404)
+**Planned routes:** `/blog` · `/blog/:slug`
 
 ### 🎯 Target content model (proposed — confirm before building)
 
@@ -125,7 +124,8 @@ When a route/page is added: update `App.jsx`, `Navbar`, `public/sitemap.xml`, an
 
 ## 5. ⭐ Must Preserve
 
-- **Starfield** (`Stars.jsx` + `Stars.module.css`) — three layered drift animations, no JS, respects reduced motion.
+- **Starfield** (`Stars.jsx` + `Stars.module.css`) — nebulae, 3 drift layers (60/110/180s, seamless), twinkle groups, shooting stars. Pure CSS, all off under reduced motion.
+- **Avatar** (`Home/Avatar.jsx` + `hooks/useAvatarMotion.js`) — spring tilt, halo, idle look-around, press reactions from `data/avatar.js`.
 - **PDF viewer + download buttons** — react-pdf with the worker served from `public/pdf.worker.min.mjs` (`npm run generate:worker`).
 - **Responsive from 320px**, skip-link, focus rings, reduced motion.
 - **Lazy routes** — only Home is eager; new pages must be `lazy()` imports.
@@ -142,6 +142,7 @@ When a route/page is added: update `App.jsx`, `Navbar`, `public/sitemap.xml`, an
 - 📅 **Change Cal.com links:** `CAL_LINKS` in `src/components/Contact/Booking/constants.js`.
 - 📮 **Formspree endpoint:** set `VITE_FORMSPREE_ENDPOINT` in `.env.local` (+ Vercel env vars). Without it, dev skips the POST.
 - ⚠️ **`react-phone-number-input` gotcha:** expose the input via the top-level `inputRef` prop. Never put `ref` in `numberInputProps` — it breaks `focusInputOnCountrySelection` (throws on country-dropdown clicks).
+- 💰 **Change prices/rates:** `src/data/pricing.js` (rates, VAT, `PRICING_STATUS`); items + hours in `src/data/catalog.js`. Engine ported from go2tech-website (`src/lib/estimator/`). Quote leads post to the same Formspree endpoint.
 - 🧰 **Add a tech/tool icon:** `TECH` / `TOOLS` arrays in `About/Techstack.jsx` / `Toolstack.jsx`.
 - 🖼️ **Regenerate OG image / icons:** `npm run generate:og` / `npm run generate:icons`.
 
@@ -152,6 +153,7 @@ When a route/page is added: update `App.jsx`, `Navbar`, `public/sitemap.xml`, an
 ```bash
 npm run lint     # ESLint, --max-warnings 0 — must pass
 npx prettier --check .   # formatting must be clean (npm run format writes fixes)
+npm test         # Vitest unit tests (src/lib/estimator) — must pass
 npm run build    # Vite build — must succeed with zero warnings
 ```
 

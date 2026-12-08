@@ -1,7 +1,6 @@
 import { AiFillGithub, AiFillInstagram, AiOutlineTwitter } from 'react-icons/ai';
 import { FaLinkedinIn } from 'react-icons/fa';
-import myImg from '../../Assets/avatar.svg';
-import { useMouseTilt } from '../../hooks/useMouseTilt.js';
+import Avatar from './Avatar.jsx';
 import styles from './Home.module.css';
 
 const SOCIALS = [
@@ -16,7 +15,6 @@ const SOCIALS = [
 ];
 
 export default function Home2() {
-  const tiltRef = useMouseTilt({ maxDeg: 18, smoothness: 0.08 });
   return (
     <section className={styles.about} id="about">
       <div className={styles.aboutGrid}>
@@ -52,16 +50,7 @@ export default function Home2() {
           </p>
         </div>
         <div className={styles.avatar}>
-          <img
-            ref={tiltRef}
-            src={myImg}
-            alt="Stylised portrait of Dawūd Vermeulen in a royal blue hoodie"
-            width="350"
-            height="350"
-            decoding="async"
-            loading="lazy"
-            className={styles.avatarImg}
-          />
+          <Avatar />
         </div>
       </div>
 
