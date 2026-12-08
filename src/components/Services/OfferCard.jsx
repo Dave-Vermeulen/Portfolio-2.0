@@ -15,7 +15,7 @@ function OfferCard({ item, added, onAdd }) {
   const from = formatStartingPrice(startingPrice(item));
   const headingId = `offer-${item.slug}`;
   return (
-    <article className={styles.card} aria-labelledby={headingId}>
+    <article className={`${styles.card} reveal`} aria-labelledby={headingId}>
       <h3 id={headingId} className={styles.cardTitle}>
         {item.name}
       </h3>
@@ -36,7 +36,7 @@ function OfferCard({ item, added, onAdd }) {
           type="button"
           className={`${styles.add} ${added ? styles.addOn : ''}`}
           onClick={() => onAdd(item.slug)}
-          aria-label={added ? `${item.name} is in your estimate` : `Add ${item.name} to estimate`}
+          aria-label={added ? `In estimate: ${item.name}` : `Add to estimate: ${item.name}`}
         >
           {added ? <HiCheck aria-hidden="true" /> : <HiPlus aria-hidden="true" />}
           {added ? 'In estimate' : 'Add to estimate'}

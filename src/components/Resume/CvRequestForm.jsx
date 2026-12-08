@@ -67,7 +67,7 @@ export default function CvRequestForm({ lensLabel }) {
 
   if (status === 'sent') {
     return (
-      <p role="status" className={styles.sent}>
+      <p role="status" className={`${styles.sent} enter`}>
         Thanks, {values.name.trim().split(' ')[0]}! I&apos;ll email my CV to{' '}
         <strong>{values.email.trim()}</strong>, usually the same day.
       </p>

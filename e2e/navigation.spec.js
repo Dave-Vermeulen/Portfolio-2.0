@@ -19,10 +19,11 @@ test('primary nav reaches every page and updates the title', async ({ page, view
     await nav.getByRole('link', { name: label, exact: true }).click();
     await expect(page).toHaveURL(path === '/' ? /\/$/ : new RegExp(`${path}$`));
     await expect(page).toHaveTitle(ROUTE_META[path].title);
-    await expect(nav.getByRole('link', { name: label, exact: true })).toHaveAttribute(
-      'aria-current',
-      'page'
-    );
+    // The mobile menu closes after a tap (its links leave the a11y tree), so
+    // check the current-page marker with includeHidden.
+    await expect(
+      nav.getByRole('link', { name: label, exact: true, includeHidden: true })
+    ).toHaveAttribute('aria-current', 'page');
   }
 });
 
@@ -60,4 +61,15 @@ test('WhatsApp is one tap away from the footer, home and contact', async ({ page
       .getByRole('link', { name: /WhatsApp/ })
       .first()
   ).toHaveAttribute('href', wa);
+});
+
+// Regression: the CSS minifier once shipped only -webkit-backdrop-filter, so
+// Chrome/Firefox got no blur and page text showed through the navbar.
+test('scrolled navbar is frosted glass (blur applies in this browser)', async ({ page }) => {
+  await page.goto('/about');
+  await page.mouse.wheel(0, 600);
+  const nav = page.getByRole('navigation', { name: 'Primary' });
+  await expect
+    .poll(() => nav.evaluate((n) => getComputedStyle(n).backdropFilter))
+    .toContain('blur');
 });

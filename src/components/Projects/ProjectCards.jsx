@@ -15,7 +15,7 @@ import styles from './Projects.module.css';
  */
 export default function ProjectCards({ img, title, description, tags = [], ghLink, demoLink }) {
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} reveal`}>
       <img
         src={img}
         alt={`${title} screenshot`}

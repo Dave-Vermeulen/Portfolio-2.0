@@ -20,7 +20,10 @@ export default function RandomQuote() {
   return (
     <figure className={styles.quoteFigure}>
       <blockquote className={styles.quoteText} aria-live="polite">
-        <p>&ldquo;{quote.text}&rdquo;</p>
+        {/* Keyed so a new quote eases in; the live region itself stays mounted. */}
+        <p key={index} className="enter">
+          &ldquo;{quote.text}&rdquo;
+        </p>
       </blockquote>
       <figcaption className={styles.cite}>
         — {quote.author}, <cite>{quote.source}</cite>

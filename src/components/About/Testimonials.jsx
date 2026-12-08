@@ -28,7 +28,7 @@ export default function Testimonials() {
       </h2>
       <div className={styles.testimonialsGrid}>
         {TESTIMONIALS.map((t) => (
-          <blockquote key={t.name + t.role} className={styles.testimonial}>
+          <blockquote key={t.name + t.role} className={`${styles.testimonial} reveal`}>
             <ImQuotesLeft className={styles.testimonialMark} aria-hidden="true" />
             <p className={styles.testimonialQuote}>{t.quote}</p>
             <footer className={styles.testimonialAttr}>

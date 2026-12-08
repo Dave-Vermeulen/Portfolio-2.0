@@ -1,4 +1,6 @@
 .footer {
+  /* Stays put during page transitions (names must be unique per page). */
+  view-transition-name: site-footer;
   background-color: var(--color-surface);
   border-top: 1px solid var(--color-surface-2);
   padding: 1rem 1.5rem;

@@ -9,14 +9,19 @@ import ScrollToTop from './components/ScrollToTop.jsx';
 import Stars from './components/Stars.jsx';
 // Home stays eager — it's the landing page and must paint fast.
 import Home from './components/Home/Home.jsx';
-// All other routes lazy — each becomes its own chunk. Landing on "/" only
-// pays for Home + navbar + footer; everything else loads on click.
-const About = lazy(() => import('./components/About/About.jsx'));
-const Projects = lazy(() => import('./components/Projects/Projects.jsx'));
-const Resume = lazy(() => import('./components/Resume/ResumeNew.jsx'));
-const Services = lazy(() => import('./components/Services/Services.jsx'));
-const Contact = lazy(() => import('./components/Contact/Contact.jsx'));
-const NotFound = lazy(() => import('./components/NotFound/NotFound.jsx'));
+import { usePageTransitions } from './hooks/usePageTransitions.js';
+import { NOT_FOUND_LOAD, ROUTES } from './routes.js';
+
+// All other routes lazy, from the one route table (src/routes.js). Landing
+// on "/" only pays for Home + navbar + footer; the rest loads on click.
+const PAGES = ROUTES.map((r) => ({ path: r.path, Page: r.load ? lazy(r.load) : Home }));
+const NotFound = lazy(NOT_FOUND_LOAD);
+
+/** Router-aware app-wide behaviour (needs to sit inside BrowserRouter). */
+function PageTransitions() {
+  usePageTransitions();
+  return null;
+}
 
 export default function App() {
   return (
@@ -27,16 +32,14 @@ export default function App() {
       <Stars />
       <Navbar />
       <ScrollToTop />
+      <PageTransitions />
       <RouteMeta />
       <main id="main">
         <Suspense fallback={null}>
           <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/project" element={<Projects />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/resume" element={<Resume />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/contact" element={<Contact />} />
+            {PAGES.map(({ path, Page }) => (
+              <Route key={path} path={path} element={<Page />} />
+            ))}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

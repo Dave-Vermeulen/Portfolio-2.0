@@ -20,7 +20,7 @@ export default function RichText({ text, accentClass }) {
     const link = LINK.exec(part);
     if (link)
       return (
-        <Link key={i} to={link[2]} className={accentClass}>
+        <Link key={i} to={link[2]} className={`${accentClass} inline-link`}>
           {link[1]}
         </Link>
       );

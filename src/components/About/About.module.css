@@ -112,7 +112,7 @@
 
 .quoteFigure .cite cite {
   font-style: normal;
-  opacity: 0.85;
+  color: var(--color-text-muted); /* AA in both themes (was faded with opacity) */
 }
 
 .quoteShuffle {
@@ -145,7 +145,7 @@
 }
 
 .timelineItems li::marker {
-  color: var(--color-mid);
+  color: var(--color-accent-text);
 }
 
 .timelineStrong {
@@ -359,5 +359,5 @@
 }
 
 .orgLink:hover {
-  color: var(--color-mid);
+  color: var(--color-accent-text);
 }

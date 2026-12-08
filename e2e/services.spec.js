@@ -2,7 +2,7 @@ import { expect, expectNoHorizontalOverflow, test } from './fixtures.js';
 
 test('estimator: full flow from product card to quote sheet', async ({ page }) => {
   await page.goto('/services');
-  await page.getByRole('button', { name: 'Add WhatsApp NLP Engine to estimate' }).click();
+  await page.getByRole('button', { name: 'Add to estimate: WhatsApp NLP Engine' }).click();
 
   // Step 1 — problem (empty submit is rejected)
   await page.getByRole('button', { name: 'Next →' }).click();
@@ -45,7 +45,7 @@ test('estimator: if sending fails, the quote still shows with send-it-yourself l
 }) => {
   await page.route(/formspree\.io/, (route) => route.fulfill({ status: 500, body: 'down' }));
   await page.goto('/services');
-  await page.getByRole('button', { name: 'Add WhatsApp NLP Engine to estimate' }).click();
+  await page.getByRole('button', { name: 'Add to estimate: WhatsApp NLP Engine' }).click();
   await page
     .getByLabel('Describe the problem')
     .fill('Orders arrive on WhatsApp and we lose track of them.');
@@ -77,7 +77,7 @@ test('prices are hidden until an item is added to the estimate', async ({ page }
   const main = page.locator('main');
   await expect(main.getByText(/R\s?\d/)).toHaveCount(0);
   const card = page.locator('article').filter({ hasText: 'WhatsApp NLP Engine' }).first();
-  await card.getByRole('button', { name: 'Add WhatsApp NLP Engine to estimate' }).click();
+  await card.getByRole('button', { name: 'Add to estimate: WhatsApp NLP Engine' }).click();
   await expect(card.getByText(/^From R/)).toBeVisible();
   // Other cards stay price-free.
   const other = page.locator('article').filter({ hasText: 'MedTech Dash' }).first();

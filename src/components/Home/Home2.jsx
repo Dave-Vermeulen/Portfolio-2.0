@@ -29,7 +29,7 @@ export default function Home2() {
         </div>
       </div>
 
-      <div className={styles.findMe}>
+      <div className={`${styles.findMe} reveal`}>
         <h2>FIND ME ON</h2>
         <p>
           Feel free to <span className={styles.accent}>connect</span> with me
