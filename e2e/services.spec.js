@@ -71,3 +71,15 @@ test('estimator: if sending fails, the quote still shows with send-it-yourself l
     /^https:\/\/wa\.me\/27606169909\?text=/
   );
 });
+
+test('prices are hidden until an item is added to the estimate', async ({ page }) => {
+  await page.goto('/services');
+  const main = page.locator('main');
+  await expect(main.getByText(/R\s?\d/)).toHaveCount(0);
+  const card = page.locator('article').filter({ hasText: 'WhatsApp NLP Engine' }).first();
+  await card.getByRole('button', { name: 'Add WhatsApp NLP Engine to estimate' }).click();
+  await expect(card.getByText(/^From R/)).toBeVisible();
+  // Other cards stay price-free.
+  const other = page.locator('article').filter({ hasText: 'MedTech Dash' }).first();
+  await expect(other.getByText(/^From R/)).toHaveCount(0);
+});

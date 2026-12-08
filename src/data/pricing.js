@@ -7,7 +7,7 @@
  */
 
 /** 'placeholder' shows the "indicative pricing" badge; set 'final' once confirmed. */
-export const PRICING_STATUS = 'placeholder';
+export const PRICING_STATUS = 'final';
 
 /** @typedef {'launch' | 'standard'} RateTier */
 
