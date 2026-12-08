@@ -24,7 +24,7 @@ export default function ProjectCards({ img, title, description, tags = [], ghLin
         className={styles.cardImg}
       />
       <div className={styles.cardBody}>
-        <h3 className={styles.cardTitle}>{title}</h3>
+        <h2 className={styles.cardTitle}>{title}</h2>
         {tags.length > 0 && (
           <ul className={styles.tags} aria-label="Technologies">
             {tags.map((tag) => (

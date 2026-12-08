@@ -134,7 +134,7 @@
   margin-top: 1.5rem;
   background: linear-gradient(135deg, var(--color-primary), var(--color-mid));
   border: none;
-  color: #ffffff;
+  color: var(--color-on-primary);
   font: inherit;
   font-weight: 600;
   font-size: 1rem;

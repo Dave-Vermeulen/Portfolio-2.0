@@ -4,7 +4,6 @@ import justForToday from '../Assets/Projects/justForToday.webp';
 import QA_testing from '../Assets/Projects/QA_testing.webp';
 import gmail_inbox_cleaner from '../Assets/Projects/gmail_inbox_cleaner.webp';
 import prayerTimes from '../Assets/Projects/prayerTimes.webp';
-import OpenMosque from '../Assets/Projects/OpenMosque.webp';
 
 /**
  * @typedef {Object} Project
@@ -95,16 +94,6 @@ export const PROJECTS = [
       'A chatbot built with Python, Flask and the WhatsApp Business API. Responds to user messages with predefined flows; v2 adds NLU via Dialogflow.',
     tags: ['Python', 'Flask', 'WhatsApp API'],
     ghLink: 'https://gitlab.com/noortech/WhatsApp_Chatbot',
-  },
-  {
-    slug: 'open-mosque',
-    img: OpenMosque,
-    title: 'The Open Mosque — Tech Ops & Youth Programme',
-    description:
-      'Director of Technical Operations (volunteer, Nov 2023 → now). Manage the full ICT portfolio — CCTV, network, DNS, website, basic SOC — with automated monitoring & failover. Also run the Open Youth Programme: free daily coding classes for ages 6–25, plus the HotDeskZA workspace + meal initiative.',
-    tags: ['Community', 'Tech Ops', 'Teaching', 'Infrastructure'],
-    demoLink: 'https://theopenmosque.org.za/',
-    featured: true,
   },
 ];
 

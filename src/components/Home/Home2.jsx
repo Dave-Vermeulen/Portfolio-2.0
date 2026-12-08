@@ -1,5 +1,7 @@
 import { AiFillGithub, AiFillInstagram, AiOutlineTwitter } from 'react-icons/ai';
 import { FaLinkedinIn } from 'react-icons/fa';
+import { HOME_INTRO } from '../../data/profile.js';
+import RichText from '../RichText.jsx';
 import Avatar from './Avatar.jsx';
 import styles from './Home.module.css';
 
@@ -22,32 +24,13 @@ export default function Home2() {
           <h2 className={styles.aboutTitle}>
             ALLOW ME TO <span className={styles.accent}>INTRODUCE</span> MYSELF
           </h2>
-          <p className={styles.aboutBody}>
-            I&apos;m a full-stack developer in Cape Town with a background in{' '}
-            <b className={styles.accent}>QA, IT support and operations</b>. I joined{' '}
-            <b className={styles.accent}>Tech Genius</b> as a tester, built their automated testing
-            infrastructure from the ground up, and was promoted to developer{' '}
-            <b className={styles.accent}>seven months later</b>.
-            <br />
-            <br />I now work full-stack on a production{' '}
-            <b className={styles.accent}>TypeScript Next.js application</b> — backend tRPC routers,
-            CouchDB and PouchDB data layers, Zod input schemas, and React frontends with MUI and
-            React Hook Form. Turborepo monorepo, Docker builds, NextAuth role-based access.
-            <br />
-            <br />
-            Personal preference:{' '}
-            <i>
-              <b className={styles.accent}>contract-first, MVC-minded</b>
-            </i>{' '}
-            — Zod schemas as the contract, Drizzle + Postgres underneath, TypeScript types derived
-            end-to-end. One source of truth; the compiler catches drift.
-            <br />
-            <br />
-            Outside work I co-founded <b className={styles.accent}>GO2TECH Africa</b>{' '}
-            (WhatsApp-first business automation for African SMEs) and run a{' '}
-            <b className={styles.accent}>free coding programme</b> for young people in Wynberg. Open
-            to mid-level roles — remote, hybrid, or on-site.
-          </p>
+          <div className={styles.aboutBody}>
+            {HOME_INTRO.map((p) => (
+              <p key={p.slice(0, 24)}>
+                <RichText text={p} accentClass={styles.accent} />
+              </p>
+            ))}
+          </div>
         </div>
         <div className={styles.avatar}>
           <Avatar />

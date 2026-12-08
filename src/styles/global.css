@@ -1,5 +1,34 @@
 @import './tokens.css';
 
+/*
+ * Metric-matched fallback for Raleway: while the web font loads, Arial is
+ * scaled to Raleway's measured width and line metrics, so the swap does not
+ * move text (prevents layout shift / CLS). Measured in Chromium 2026-12-08:
+ * Raleway 400 is 4.7% wider than Arial, 600–700 ~1% wider; ascent 0.94,
+ * descent 0.23. Overrides are divided by size-adjust.
+ */
+@font-face {
+  font-family: 'Raleway Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  font-weight: 100 500;
+  size-adjust: 104.7%;
+  ascent-override: 89.8%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Raleway Fallback';
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'),
+    local('Liberation Sans Bold');
+  font-weight: 600 900;
+  size-adjust: 101%;
+  ascent-override: 93%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
+
 *,
 *::before,
 *::after {
@@ -117,4 +146,11 @@ ul {
   .skip-link {
     display: none !important;
   }
+}
+
+/* Reserve the viewport while a lazy route loads, so the footer doesn't jump
+   (was the main source of layout shift / CLS). */
+#main {
+  min-height: 100vh;
+  min-height: 100svh;
 }

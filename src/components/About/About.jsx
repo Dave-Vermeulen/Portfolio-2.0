@@ -2,10 +2,9 @@ import { lazy, Suspense } from 'react';
 import aboutAvatar from '../../Assets/about.webp';
 import AboutCard from './AboutCard.jsx';
 import Credentials from './Credentials.jsx';
-import Techstack from './Techstack.jsx';
+import StackTools from './StackTools.jsx';
 import Timeline from './Timeline.jsx';
 import Testimonials from './Testimonials.jsx';
-import Toolstack from './Toolstack.jsx';
 import styles from './About.module.css';
 
 // GitHub calendar pulls in ~30 kB + a network fetch — lazy-load so the rest of
@@ -19,7 +18,7 @@ export default function About() {
         <div className={styles.intro}>
           <div className={styles.introText}>
             <h1 className={styles.title}>
-              Know Who <strong className={styles.accent}>I&apos;am</strong>
+              Know Who <strong className={styles.accent}>I Am</strong>
             </h1>
             <AboutCard />
           </div>
@@ -39,14 +38,9 @@ export default function About() {
         <Timeline />
 
         <h2 className={styles.heading}>
-          Professional <strong className={styles.accent}>Skillset</strong>
+          Tech Stack <strong className={styles.accent}>&amp; Tools</strong>
         </h2>
-        <Techstack />
-
-        <h2 className={styles.heading}>
-          <strong className={styles.accent}>Tools</strong> of the trade
-        </h2>
-        <Toolstack />
+        <StackTools />
 
         <h2 className={styles.heading}>
           <strong className={styles.accent}>Credentials</strong> &amp; Certifications

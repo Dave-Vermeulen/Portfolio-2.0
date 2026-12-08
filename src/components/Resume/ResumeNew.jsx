@@ -1,14 +1,12 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Document, Page, pdfjs } from 'react-pdf';
 import { AiOutlineDownload } from 'react-icons/ai';
-import 'react-pdf/dist/Page/AnnotationLayer.css';
-import 'react-pdf/dist/Page/TextLayer.css';
 import { RESUMES } from '../../data/resumes.js';
+import PagePlaceholders from './PagePlaceholders.jsx';
 import styles from './Resume.module.css';
 
-// Self-hosted worker — copied into public/ by `npm run generate:worker`.
-pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+// pdf.js is heavy (~110 kB gzip): its own chunk, loaded on first interaction.
+const ResumeViewer = lazy(() => import('./ResumeViewer.jsx'));
 
 /** @param {{ resume: import('../../data/resumes.js').Resume }} props */
 function DownloadButton({ resume }) {
@@ -28,23 +26,17 @@ export default function ResumeNew() {
   const [searchParams, setSearchParams] = useSearchParams();
   const resume = RESUMES.find((r) => r.slug === searchParams.get('role')) ?? RESUMES[0];
 
-  const [width, setWidth] = useState(() =>
-    typeof window === 'undefined' ? 1200 : window.innerWidth
-  );
-  const [numPages, setNumPages] = useState(0);
-  const [error, setError] = useState(false);
+  const [viewerReady, setViewerReady] = useState(false);
 
+  // Page 1 is already visible as a preview, so pdf.js waits for intent:
+  // the first scroll, tap, click or key press (or the visitor reaching page 2).
   useEffect(() => {
-    const onResize = () => setWidth(window.innerWidth);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-
-  // Reset viewer state whenever the role changes.
-  useEffect(() => {
-    setNumPages(0);
-    setError(false);
-  }, [resume.slug]);
+    if (viewerReady) return undefined;
+    const go = () => setViewerReady(true);
+    const events = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+    events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, go));
+  }, [viewerReady]);
 
   const selectRole = (slug) => setSearchParams({ role: slug }, { replace: true });
 
@@ -74,29 +66,12 @@ export default function ResumeNew() {
         </div>
 
         <div className={styles.viewer}>
-          {error ? (
-            <p className={styles.error}>
-              Resume preview is unavailable. Please use the download button above.
-            </p>
+          {viewerReady ? (
+            <Suspense fallback={<PagePlaceholders resume={resume} />}>
+              <ResumeViewer key={resume.slug} resume={resume} />
+            </Suspense>
           ) : (
-            <Document
-              key={resume.slug}
-              file={resume.file}
-              onLoadSuccess={({ numPages: n }) => setNumPages(n)}
-              onLoadError={() => setError(true)}
-              onSourceError={() => setError(true)}
-              loading={<p className={styles.loading}>Loading resume…</p>}
-            >
-              {Array.from({ length: numPages }, (_, i) => (
-                <Page
-                  key={i + 1}
-                  pageNumber={i + 1}
-                  scale={width > 786 ? 1.4 : 0.6}
-                  renderAnnotationLayer={false}
-                  className={styles.page}
-                />
-              ))}
-            </Document>
+            <PagePlaceholders resume={resume} priority />
           )}
         </div>
 

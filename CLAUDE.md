@@ -15,9 +15,22 @@
 5. **Mobile-first + a11y.** Design at **320–375px first**. Keep skip-link, visible focus rings, `prefers-reduced-motion`, and WCAG AA contrast in **both** themes.
 6. **No secrets or private data in the repo.** Env vars go in `.env.local` (git-ignored). Public contact details are intentional; nothing else personal gets added without asking.
 7. **Never claim done without proof.** Run the quality gates (§7) and show the output before saying something works.
-8. **User commits.** Never run `git commit` / `git push`. Leave changes staged-ready and summarise the diff.
+8. **Commit + push, then report.** When a branch is ready: stage all, commit (Husky runs), push, and confirm local = remote — _before_ giving PR content or saying it is ready. Never push to `master`; never merge PRs (user opens/merges).
 
 ---
+
+## 0.5 🎯 Locked Approach (agreed 2026-12-08)
+
+**Goal:** grow Dawūd Vermeulen's career and revenue — show skills, win roles, sell services. Every change is judged against that.
+
+| Bar                 | Standard                                                                                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🧹 Clean code       | ESLint 0 warnings + Prettier clean, enforced by Husky **and** CI on every PR. Small focused branches; delete merged ones.                         |
+| 🧪 Test as we build | Every feature ships with tests: Vitest for logic, Playwright for flows. CI blocks merges on red.                                                  |
+| 🔒 Secure           | `npm audit` 0 high/critical in prod deps, strict CSP + headers in `vercel.json`, no secrets in repo, validate all input, honeypot forms.          |
+| ⚡ Lighthouse       | **100** on Performance, Accessibility, Best Practices and SEO — mobile and desktop. Measure, don't guess.                                         |
+| 🔍 Discoverable     | Every page: unique title + description + canonical + OG; JSON-LD `Person` with roles, skills, work history, links; sitemap + robots kept current. |
+| 🤝 Way of working   | Progressive and pragmatic: smallest useful step, verify, learn, improve. No invented claims in copy.                                              |
 
 ## 1. 🧭 Roadmap — Active Workstreams
 
@@ -135,7 +148,9 @@ When a route/page is added: update `App.jsx`, `Navbar`, `public/sitemap.xml`, an
 ## 6. 🛠️ Common Operations
 
 - 🎨 **Retheme:** edit `src/styles/tokens.css` (both dark and light blocks).
-- 📄 **Add/swap a role resume:** drop the PDF in `src/Assets/resumes/<slug>.pdf` and add/edit its entry in `RESUMES` (`src/data/resumes.js`). First entry = default.
+- 📄 **Add/swap a role resume:** drop the PDF in `src/Assets/resumes/<slug>.pdf`, run `npm run generate:resume-previews` (needs `pdftoppm`), and add/edit its entry in `RESUMES` (`src/data/resumes.js`) incl. `pages` + `preview`. First entry = default. A test checks page counts.
+- 🔍 **Per-page SEO:** titles/descriptions in `src/data/seo.js` (applied by `RouteMeta.jsx`); a test keeps it in step with routes + sitemap.
+- 🔒 **Edited the inline script in `index.html`?** Update its sha256 in the `vercel.json` CSP — `npm test` prints the new hash.
 - 📝 **Architecture brief for engineers:** `docs/ARCHITECTURE-REPORT.md` (temporary).
 - 🚀 **Add a project:** add an entry to `PROJECTS` in `src/data/projects.js`; image → `src/Assets/Projects/*.webp` (`npm run images` converts).
 - ⭐ **Add a credential wallet:** add to `CREDENTIALS` in `src/components/About/credentials.config.js`.
