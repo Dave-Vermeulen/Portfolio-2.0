@@ -1,6 +1,10 @@
 .hero {
   padding: 7rem 1.5rem 2rem;
-  background: radial-gradient(ellipse at top, rgba(71, 59, 240, 0.12), transparent 60%);
+  background: radial-gradient(
+    ellipse at top,
+    color-mix(in oklab, var(--color-primary) 12%, transparent),
+    transparent 60%
+  );
 }
 
 .container {

@@ -17,11 +17,7 @@ export default function Credentials() {
       <ul className={styles.grid}>
         {CREDENTIALS.map(({ id, platform, url, logo, blurb, cta }) => (
           <li key={id}>
-            <ExternalLink
-              href={url}
-              aria-label={`${platform} wallet — opens in a new tab`}
-              className={styles.card}
-            >
+            <ExternalLink href={url} className={`${styles.card} reveal`}>
               <div className={styles.header}>
                 <div className={styles.logoChip}>
                   <Logo logo={logo} />
@@ -32,6 +28,7 @@ export default function Credentials() {
               <span className={styles.cta}>
                 {cta}
                 <HiOutlineExternalLink aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </span>
             </ExternalLink>
           </li>

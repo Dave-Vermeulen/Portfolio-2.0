@@ -1,4 +1,6 @@
 .navbar {
+  /* Stays put during page transitions (names must be unique per page). */
+  view-transition-name: site-nav;
   position: fixed;
   top: 0;
   left: 0;
@@ -13,10 +15,9 @@
 }
 
 .scrolled {
-  background-color: rgba(10, 15, 26, 0.78);
+  background-color: color-mix(in oklab, var(--color-bg) 78%, transparent);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-md);
 }
 
 .inner {
@@ -153,14 +154,24 @@
     flex-direction: column;
     gap: 0;
     padding: 1rem 1.5rem;
-    background: rgba(10, 15, 26, 0.96);
-    backdrop-filter: blur(14px);
+    /* Opaque: a blur nested inside the navbar's own backdrop-filter doesn't
+       composite, and page text showed through the open menu. */
+    background: var(--color-surface-solid);
     transform: translateY(-110%);
-    transition: transform var(--motion-base);
+    /* Hidden menus must not be reachable by keyboard: visibility flips
+       after the slide-out finishes, and back before the slide-in. */
+    visibility: hidden;
+    transition:
+      transform var(--motion-base) var(--ease-out),
+      visibility 0s linear var(--motion-base);
     border-bottom: 1px solid var(--color-surface-2);
   }
   .menuOpen {
     transform: translateY(0);
+    visibility: visible;
+    transition:
+      transform var(--motion-base) var(--ease-out),
+      visibility 0s;
   }
   .link,
   .fork {
@@ -170,5 +181,38 @@
   }
   .link::after {
     display: none;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  /* Menu items cascade in when the menu opens. */
+  .menuOpen > li {
+    animation: menuItem 360ms var(--ease-out) both;
+  }
+
+  .menuOpen > li:nth-child(2) {
+    animation-delay: 30ms;
+  }
+  .menuOpen > li:nth-child(3) {
+    animation-delay: 60ms;
+  }
+  .menuOpen > li:nth-child(4) {
+    animation-delay: 90ms;
+  }
+  .menuOpen > li:nth-child(5) {
+    animation-delay: 120ms;
+  }
+  .menuOpen > li:nth-child(6) {
+    animation-delay: 150ms;
+  }
+  .menuOpen > li:nth-child(n + 7) {
+    animation-delay: 180ms;
+  }
+}
+
+@keyframes menuItem {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
   }
 }

@@ -93,7 +93,11 @@
 
 .tabActive {
   border-color: var(--color-primary);
-  background: linear-gradient(135deg, rgba(71, 59, 240, 0.18), rgba(102, 101, 221, 0.1));
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-primary) 18%, transparent),
+    color-mix(in oklab, var(--color-mid) 10%, transparent)
+  );
 }
 
 .tabLabel {

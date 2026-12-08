@@ -74,7 +74,7 @@ export default function ResumeNew() {
           ))}
         </div>
 
-        <article className={styles.cv} aria-labelledby="cv-title">
+        <article key={lens.slug} className={`${styles.cv} enter`} aria-labelledby="cv-title">
           <h2 id="cv-title" className={styles.cvTitle}>
             {lens.title}
           </h2>
@@ -120,7 +120,7 @@ export default function ResumeNew() {
           <p className={styles.references}>References available on request.</p>
         </article>
 
-        <aside id="get-cv" className={styles.getPdf} aria-labelledby="get-pdf-heading">
+        <aside id="get-cv" className={`${styles.getPdf} reveal`} aria-labelledby="get-pdf-heading">
           <h2 id="get-pdf-heading" className={styles.cvTitle}>
             Get my CV as a PDF
           </h2>

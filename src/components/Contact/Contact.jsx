@@ -62,7 +62,7 @@ export default function Contact() {
             <ExternalLink
               key={label}
               href={href}
-              className={`${styles.channel} ${primary ? styles.channelPrimary : ''}`}
+              className={`${styles.channel} ${primary ? styles.channelPrimary : ''} reveal`}
             >
               <Icon className={styles.channelIcon} aria-hidden="true" />
               <div>

@@ -110,7 +110,7 @@ export default function StackTools() {
   return (
     <div className={styles.stackTiers}>
       {TECH_STACK.map(({ group, items }) => (
-        <section key={group} className={styles.stackTier} aria-label={group}>
+        <section key={group} className={`${styles.stackTier} reveal`} aria-label={group}>
           <h3 className={styles.stackTierLabel}>{group}</h3>
           <ul className={styles.iconGrid}>
             {items.map(({ label, icon }) => {

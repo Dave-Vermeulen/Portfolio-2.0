@@ -11,7 +11,7 @@ export default function Timeline() {
       </h2>
       <ol className={styles.timeline}>
         {TIMELINE.map((entry) => (
-          <li key={entry.title} className={styles.timelineItem}>
+          <li key={entry.title} className={`${styles.timelineItem} reveal`}>
             <div className={styles.timelineDot} aria-hidden="true" />
             <div className={styles.timelineBody}>
               {entry.year && <div className={styles.timelineYear}>{entry.year}</div>}

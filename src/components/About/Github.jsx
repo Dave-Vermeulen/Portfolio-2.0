@@ -8,7 +8,7 @@ const USERNAME = profile('github').handle.replace(/^@/, '');
 export default function Github() {
   const { theme } = useTheme();
   return (
-    <div className={styles.github}>
+    <div className={`${styles.github} reveal`}>
       <h2 className={styles.heading}>
         Days I <strong className={styles.accent}>Code</strong>
       </h2>

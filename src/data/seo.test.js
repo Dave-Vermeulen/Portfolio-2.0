@@ -1,15 +1,16 @@
 /** Keeps per-route SEO complete and in step with the routes and sitemap. */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { ROUTES } from '../routes.js';
 import { ROUTE_META, SITE_URL } from './seo.js';
 
-const app = readFileSync('src/App.jsx', 'utf8');
 const sitemap = readFileSync('public/sitemap.xml', 'utf8');
-const routes = [...app.matchAll(/<Route path="([^"*]+)"/g)].map((m) => m[1]);
+const routes = ROUTES.map((r) => r.path);
 
 describe('per-route SEO', () => {
-  it('every route in App.jsx has meta and a sitemap entry', () => {
+  it('every route in src/routes.js has meta and a sitemap entry', () => {
     expect(routes.length).toBeGreaterThan(4);
+    expect(Object.keys(ROUTE_META).sort()).toEqual([...routes].sort());
     for (const r of routes) {
       expect(ROUTE_META[r], `ROUTE_META missing ${r}`).toBeDefined();
       expect(sitemap, `sitemap missing ${r}`).toContain(`<loc>${SITE_URL}${r}</loc>`);

@@ -112,7 +112,7 @@
 
 .quoteFigure .cite cite {
   font-style: normal;
-  opacity: 0.85;
+  color: var(--color-text-muted); /* AA in both themes (was faded with opacity) */
 }
 
 .quoteShuffle {

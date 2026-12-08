@@ -15,7 +15,7 @@ function OfferCard({ item, added, onAdd }) {
   const from = formatStartingPrice(startingPrice(item));
   const headingId = `offer-${item.slug}`;
   return (
-    <article className={styles.card} aria-labelledby={headingId}>
+    <article className={`${styles.card} reveal`} aria-labelledby={headingId}>
       <h3 id={headingId} className={styles.cardTitle}>
         {item.name}
       </h3>
