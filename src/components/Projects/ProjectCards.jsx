@@ -1,5 +1,6 @@
 import { BsGithub } from 'react-icons/bs';
 import { CgWebsite } from 'react-icons/cg';
+import ExternalLink from '../ExternalLink.jsx';
 import styles from './Projects.module.css';
 
 /**
@@ -37,26 +38,22 @@ export default function ProjectCards({ img, title, description, tags = [], ghLin
         <p className={styles.cardText}>{description}</p>
         <div className={styles.actions}>
           {ghLink && (
-            <a
+            <ExternalLink
               href={ghLink}
-              target="_blank"
-              rel="noopener noreferrer"
               className={styles.btn}
               aria-label={`${title} source on GitHub`}
             >
               <BsGithub aria-hidden="true" /> GitHub
-            </a>
+            </ExternalLink>
           )}
           {demoLink && (
-            <a
+            <ExternalLink
               href={demoLink}
-              target="_blank"
-              rel="noopener noreferrer"
               className={`${styles.btn} ${styles.btnGhost}`}
               aria-label={`${title} live demo`}
             >
               <CgWebsite aria-hidden="true" /> Demo
-            </a>
+            </ExternalLink>
           )}
         </div>
       </div>

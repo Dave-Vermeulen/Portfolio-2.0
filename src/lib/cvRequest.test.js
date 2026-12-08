@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CV_REQUEST_INTENTS } from '../data/resume.js';
 import {
   EMPTY_CV_REQUEST,
-  cvRequestMailto,
+  cvRequestLinks,
   cvRequestPayload,
   isBot,
   validateCvRequest,
@@ -58,9 +58,10 @@ describe('payload, bot check and fallback', () => {
     expect(isBot(valid)).toBe(false);
   });
 
-  it('builds a prefilled mailto fallback', () => {
-    const m = decodeURIComponent(cvRequestMailto({ ...valid, message: 'Senior role' }, 'me@x.co'));
-    expect(m).toMatch(/^mailto:me@x\.co\?subject=CV request \(/);
-    expect(m).toContain('Senior role');
+  it('builds prefilled email and WhatsApp fallbacks', () => {
+    const { mailto, whatsapp } = cvRequestLinks({ ...valid, message: 'Senior role' });
+    expect(decodeURIComponent(mailto)).toMatch(/^mailto:[^?]+\?subject=CV request \(/);
+    expect(decodeURIComponent(mailto)).toContain('Senior role');
+    expect(whatsapp).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
   });
 });

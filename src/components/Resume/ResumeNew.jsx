@@ -1,23 +1,13 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { AiFillGithub, AiFillLinkedin } from 'react-icons/ai';
 import { HiOutlineCollection } from 'react-icons/hi';
-import {
-  DEFAULT_LENS,
-  RESUME_CERTIFICATIONS,
-  RESUME_IDENTITY,
-  RESUME_LENSES,
-} from '../../data/resume.js';
+import { IDENTITY, profiles } from '../../data/identity.js';
+import { DEFAULT_LENS, RESUME_CERTIFICATIONS, RESUME_LENSES } from '../../data/resume.js';
+import ExternalLink from '../ExternalLink.jsx';
+import { PROFILE_ICONS } from '../profileIcons.js';
 import CvRequestForm from './CvRequestForm.jsx';
 import styles from './Resume.module.css';
 
-const LINKS = [
-  { href: 'https://github.com/Dave-Vermeulen', label: 'GitHub', Icon: AiFillGithub },
-  {
-    href: 'https://www.linkedin.com/in/dawud-vermeulen-99a94170/',
-    label: 'LinkedIn',
-    Icon: AiFillLinkedin,
-  },
-];
+const LINKS = profiles(['github', 'linkedin']);
 
 /**
  * Web resume: one identity, three lenses (spec 2026-12-08-resume-page-design).
@@ -38,21 +28,24 @@ export default function ResumeNew() {
       <div className={styles.container}>
         <header className={styles.intro}>
           <h1 id="resume-heading" className={styles.heading}>
-            {RESUME_IDENTITY.name}
+            {IDENTITY.name}
           </h1>
-          <p className={styles.headline}>{RESUME_IDENTITY.headline}</p>
+          <p className={styles.headline}>{IDENTITY.headline}</p>
           <p className={styles.meta}>
-            {RESUME_IDENTITY.location} · {RESUME_IDENTITY.availability}
+            {IDENTITY.location} · {IDENTITY.availability}
           </p>
-          <p className={styles.meta}>{RESUME_IDENTITY.eligibility}</p>
+          <p className={styles.meta}>{IDENTITY.eligibility}</p>
           <ul className={styles.links} aria-label="Profiles and work">
-            {LINKS.map(({ href, label, Icon }) => (
-              <li key={label}>
-                <a href={href} target="_blank" rel="noopener noreferrer" className={styles.link}>
-                  <Icon aria-hidden="true" /> {label}
-                </a>
-              </li>
-            ))}
+            {LINKS.map(({ key, href, label }) => {
+              const Icon = PROFILE_ICONS[key];
+              return (
+                <li key={key}>
+                  <ExternalLink href={href} className={styles.link}>
+                    <Icon aria-hidden="true" /> {label}
+                  </ExternalLink>
+                </li>
+              );
+            })}
             <li>
               <Link to="/project" className={styles.link}>
                 <HiOutlineCollection aria-hidden="true" /> Projects

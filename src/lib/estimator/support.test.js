@@ -3,6 +3,7 @@ import { CATALOG, PRODUCTS, SERVICES } from '../../data/catalog.js';
 import { calculateEstimate } from './engine.js';
 import { EMPTY_CONTACT, isBot, parseBudget, validateContact } from './contact.js';
 import { formatStartingPrice, formatZar, groupThousands } from './format.js';
+import { CONTACT } from '../../data/identity.js';
 import { calNotes, fallbackLinks, makeQuoteRef, quoteText, validUntil } from './quote.js';
 import { normalizeScope } from './scope.js';
 
@@ -128,14 +129,14 @@ describe('catalog integrity', () => {
 });
 
 describe('fallbackLinks', () => {
-  const base = { ref: 'DV-1', name: 'Thandi', email: 'me@example.com', whatsapp: '27600000000' };
+  const base = { ref: 'DV-1', name: 'Thandi' };
 
   it('builds a prefilled mailto and wa.me link', () => {
     const { mailto, whatsapp } = fallbackLinks({ ...base, text: 'Setup: R1 000' });
-    expect(mailto.startsWith('mailto:me@example.com?subject=')).toBe(true);
+    expect(mailto.startsWith(`mailto:${CONTACT.email}?subject=`)).toBe(true);
     expect(decodeURIComponent(mailto)).toContain('Portfolio quote DV-1 — Thandi');
     expect(decodeURIComponent(mailto)).toContain('Setup: R1 000');
-    expect(whatsapp.startsWith('https://wa.me/27600000000?text=')).toBe(true);
+    expect(whatsapp.startsWith(`https://wa.me/${CONTACT.whatsapp}?text=`)).toBe(true);
     expect(decodeURIComponent(whatsapp)).toContain('Setup: R1 000');
   });
 

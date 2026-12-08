@@ -1,8 +1,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { renderSeoHtml } from './scripts/seo-html.js';
+
+/** Home meta + JSON-LD from src/data (one source of truth). */
+const seoHtml = () => ({
+  name: 'seo-html',
+  transformIndexHtml: { order: 'pre', handler: renderSeoHtml },
+});
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), seoHtml()],
   server: { port: 3000, open: true },
   build: {
     outDir: 'build',

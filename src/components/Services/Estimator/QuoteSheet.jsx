@@ -1,15 +1,10 @@
-import { FaWhatsapp } from 'react-icons/fa';
-import {
-  HiOutlineCalendar,
-  HiOutlineMail,
-  HiOutlinePencil,
-  HiOutlinePrinter,
-} from 'react-icons/hi';
+import { HiOutlineCalendar, HiOutlinePencil, HiOutlinePrinter } from 'react-icons/hi';
 import { getItem } from '../../../data/catalog.js';
 import { PRICING_STATUS, QUOTE_VALID_DAYS } from '../../../data/pricing.js';
-import { CAL_LINKS } from '../../Contact/Booking/constants.js';
+import { calLink } from '../../../data/identity.js';
 import { formatZar } from '../../../lib/estimator/format.js';
-import { CONTACT } from '../../../data/contact.js';
+import DirectContact from '../../DirectContact.jsx';
+import ExternalLink from '../../ExternalLink.jsx';
 import {
   calNotes,
   fallbackLinks,
@@ -44,17 +39,17 @@ export default function QuoteSheet({
   const { lineItems, totals, vat, needsCall, escalationReasons } = estimate;
   const setup = lineItems.filter((l) => l.kind === 'setup');
   const monthly = lineItems.filter((l) => l.kind === 'monthly');
-  const calUrl = `https://cal.com/${CAL_LINKS.coffee}?notes=${encodeURIComponent(
-    calNotes(quote.ref, totals)
-  )}&name=${encodeURIComponent(contact.name.trim())}&email=${encodeURIComponent(contact.email.trim())}`;
+  const calUrl = calLink('coffee', {
+    notes: calNotes(quote.ref, totals),
+    name: contact.name.trim(),
+    email: contact.email.trim(),
+  });
 
   const fallback = sendFailed
     ? fallbackLinks({
         ref: quote.ref,
         text: quoteText({ ref: quote.ref, scope, estimate }),
         name: contact.name.trim(),
-        email: CONTACT.email,
-        whatsapp: CONTACT.whatsapp,
       })
     : null;
 
@@ -100,19 +95,14 @@ export default function QuoteSheet({
             <strong>Your estimate is below, but it didn’t reach me automatically.</strong> Please
             send it with one tap so I can follow up:
           </p>
-          <div className={styles.actions}>
-            <a className={styles.primary} href={fallback.mailto}>
-              <HiOutlineMail aria-hidden="true" /> Email it to me
-            </a>
-            <a
-              className={styles.secondary}
-              href={fallback.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaWhatsapp aria-hidden="true" /> Send on WhatsApp
-            </a>
-          </div>
+          <DirectContact
+            links={fallback}
+            emailLabel="Email it to me"
+            whatsappLabel="Send on WhatsApp"
+            className={styles.actions}
+            primaryClass={styles.primary}
+            secondaryClass={styles.secondary}
+          />
         </div>
       )}
       <div className={styles.sheetHead}>
@@ -195,9 +185,9 @@ export default function QuoteSheet({
         <button type="button" className={styles.primary} onClick={() => window.print()}>
           <HiOutlinePrinter aria-hidden="true" /> Print / save as PDF
         </button>
-        <a className={styles.secondary} href={calUrl} target="_blank" rel="noopener noreferrer">
+        <ExternalLink className={styles.secondary} href={calUrl}>
           <HiOutlineCalendar aria-hidden="true" /> Book a call about this quote
-        </a>
+        </ExternalLink>
         <button type="button" className={styles.ghost} onClick={onEdit}>
           <HiOutlinePencil aria-hidden="true" /> Edit estimate
         </button>

@@ -13,7 +13,7 @@ test('booking form: bad email is rejected', async ({ page }) => {
   await page.goto('/contact');
   await page.locator('#bk-email').fill('not-an-email');
   await page.locator('#bk-email').blur();
-  await expect(page.getByText('Please enter a valid email address.')).toBeVisible();
+  await expect(page.getByText('Enter a valid email address.')).toBeVisible();
 });
 
 // Regression: a stale error vanishing on blur shifted the button mid-tap at 320px.

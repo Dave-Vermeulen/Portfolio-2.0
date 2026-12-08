@@ -1,20 +1,17 @@
 import { useRef, useState } from 'react';
-import { FaWhatsapp } from 'react-icons/fa';
 import { HiOutlineMail } from 'react-icons/hi';
-import { CONTACT } from '../../data/contact.js';
 import { CV_REQUEST_INTENTS } from '../../data/resume.js';
 import {
   EMPTY_CV_REQUEST,
   MESSAGE_MAX,
-  cvRequestMailto,
+  cvRequestLinks,
   cvRequestPayload,
   isBot,
   validateCvRequest,
 } from '../../lib/cvRequest.js';
-import { FORMSPREE_ENDPOINT } from '../Contact/Booking/constants.js';
+import { sendLead } from '../../lib/formspree.js';
+import DirectContact from '../DirectContact.jsx';
 import styles from './Resume.module.css';
-
-const isPlaceholderEndpoint = !FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes('REPLACE_ME');
 
 /**
  * "Get my CV" request. Errors are derived from current values so a stale
@@ -63,24 +60,9 @@ export default function CvRequestForm({ lensLabel }) {
       return;
     }
     if (isBot(values)) return setStatus('sent'); // pretend success, send nothing
-    if (isPlaceholderEndpoint) {
-      if (import.meta.env.DEV) {
-        console.info('[CvRequest] No Formspree endpoint in dev: skipping the POST.');
-        return setStatus('sent');
-      }
-      return setStatus('failed');
-    }
     setStatus('sending');
-    try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(cvRequestPayload(values, lensLabel)),
-      });
-      setStatus(res.ok ? 'sent' : 'failed');
-    } catch {
-      setStatus('failed');
-    }
+    const result = await sendLead(cvRequestPayload(values, lensLabel), 'CvRequest');
+    setStatus(result === 'failed' ? 'failed' : 'sent');
   };
 
   if (status === 'sent') {
@@ -211,21 +193,12 @@ export default function CvRequestForm({ lensLabel }) {
       {status === 'failed' && (
         <div role="alert" className={styles.sendFailed}>
           <p>My form didn’t send. Please reach me directly and I’ll send it right away:</p>
-          <div className={styles.actions}>
-            <a className={styles.downloadBtn} href={cvRequestMailto(values, CONTACT.email)}>
-              <HiOutlineMail aria-hidden="true" /> Email me
-            </a>
-            <a
-              className={styles.secondaryBtn}
-              href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(
-                `Hi Dawūd, please send me your CV (${values.intent || 'general'}).`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaWhatsapp aria-hidden="true" /> WhatsApp
-            </a>
-          </div>
+          <DirectContact
+            links={cvRequestLinks(values)}
+            className={styles.actions}
+            primaryClass={styles.downloadBtn}
+            secondaryClass={styles.secondaryBtn}
+          />
         </div>
       )}
 

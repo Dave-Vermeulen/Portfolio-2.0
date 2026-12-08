@@ -1,3 +1,4 @@
+import { directLinks } from '../directLinks.js';
 /**
  * Quote reference, dates and the plain-text summary sent with a lead.
  * Kept out of the engine so the engine stays pure (no Date, no randomness).
@@ -62,21 +63,13 @@ export const calNotes = (ref, totals) =>
     ' '
   );
 
-/** Keep prefilled message bodies under common mailto/URL length limits. */
-const MAX_BODY = 1500;
-
 /**
  * Links that let a visitor send their quote themselves when the automatic
  * send failed, so the lead is never lost.
- * @param {{ ref: string, text: string, name: string, email: string, whatsapp: string }} p
- * @returns {{ mailto: string, whatsapp: string }}
+ * @param {{ ref: string, text: string, name: string }} p
  */
-export function fallbackLinks({ ref, text, name, email, whatsapp }) {
-  const body = `Hi Dawūd, here is my estimate from your site.\n\n${text}`;
-  const clipped = body.length > MAX_BODY ? `${body.slice(0, MAX_BODY - 1)}…` : body;
-  const subject = `Portfolio quote ${ref}${name ? ` — ${name}` : ''}`;
-  return {
-    mailto: `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(clipped)}`,
-    whatsapp: `https://wa.me/${whatsapp}?text=${encodeURIComponent(clipped)}`,
-  };
-}
+export const fallbackLinks = ({ ref, text, name }) =>
+  directLinks({
+    subject: `Portfolio quote ${ref}${name ? ` — ${name}` : ''}`,
+    body: `Hi Dawūd, here is my estimate from your site.\n\n${text}`,
+  });

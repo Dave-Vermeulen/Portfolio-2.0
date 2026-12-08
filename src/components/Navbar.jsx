@@ -11,6 +11,8 @@ import {
 import { CgFileDocument, CgGitFork } from 'react-icons/cg';
 import logo from '../Assets/logo.webp';
 import ThemeToggle from './ThemeToggle.jsx';
+import { profile } from '../data/identity.js';
+import ExternalLink from './ExternalLink.jsx';
 import styles from './Navbar.module.css';
 
 const NAV_ITEMS = [
@@ -81,15 +83,13 @@ export default function Navbar() {
             <ThemeToggle />
           </li>
           <li>
-            <a
-              href="https://github.com/Dave-Vermeulen"
-              target="_blank"
-              rel="noopener noreferrer"
+            <ExternalLink
+              href={profile('github').href}
               className={styles.fork}
               aria-label="GitHub profile"
             >
               <CgGitFork aria-hidden="true" /> <AiFillStar aria-hidden="true" />
-            </a>
+            </ExternalLink>
           </li>
         </ul>
       </div>

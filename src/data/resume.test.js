@@ -1,6 +1,6 @@
 /** The web resume is public: complete per lens, no private or banned content. */
 import { describe, expect, it } from 'vitest';
-import { CONTACT } from './contact.js';
+import { CONTACT } from './identity.js';
 import * as resume from './resume.js';
 
 const text = JSON.stringify(resume);
