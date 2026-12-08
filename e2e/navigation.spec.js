@@ -36,4 +36,28 @@ test('theme toggle switches and remembers the theme', async ({ page, viewport })
   const after = await html.getAttribute('data-theme');
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', after);
+  // Toggling back works without a reload (one shared theme store).
+  if (viewport.width < 992) await page.getByRole('button', { name: 'Toggle menu' }).click();
+  await page.getByRole('button', { name: /theme/i }).first().click();
+  await expect(html).toHaveAttribute('data-theme', before);
+});
+
+test('WhatsApp is one tap away from the footer, home and contact', async ({ page }) => {
+  const wa = /^https:\/\/wa\.me\/27606169909/;
+  await page.goto('/');
+  await expect(page.locator('footer').getByRole('link', { name: 'WhatsApp' })).toHaveAttribute(
+    'href',
+    wa
+  );
+  await expect(page.locator('main').getByRole('link', { name: 'WhatsApp' })).toHaveAttribute(
+    'href',
+    wa
+  );
+  await page.goto('/contact');
+  await expect(
+    page
+      .locator('main')
+      .getByRole('link', { name: /WhatsApp/ })
+      .first()
+  ).toHaveAttribute('href', wa);
 });

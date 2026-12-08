@@ -1,18 +1,9 @@
 import { useTypewriter } from '../../hooks/useTypewriter.js';
+import { HERO_LINES } from '../../data/profile.js';
 import styles from './Home.module.css';
 
-const STRINGS = [
-  'Full-Stack Developer',
-  'TypeScript · React · Next.js',
-  'Contract-first, MVC-minded',
-  'Zod schemas · Drizzle · Postgres',
-  'QA turned developer',
-  'Co-founder at GO2TECH Africa',
-  'Single dad, Capetonian 🇿🇦',
-];
-
 export default function Type() {
-  const text = useTypewriter(STRINGS);
+  const text = useTypewriter(HERO_LINES);
   return (
     <span aria-live="polite" className={styles.typewriterLive}>
       {text}

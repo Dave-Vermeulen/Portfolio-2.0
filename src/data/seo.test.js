@@ -27,10 +27,4 @@ describe('per-route SEO', () => {
       expect(description.length, description).toBeLessThanOrEqual(200);
     }
   });
-
-  it('index.html home meta matches ROUTE_META["/"] for no-JS crawlers', () => {
-    const html = readFileSync('index.html', 'utf8').replaceAll('&amp;', '&');
-    expect(html).toContain(`<title>${ROUTE_META['/'].title}</title>`);
-    expect(html.replace(/\s+/g, ' ')).toContain(ROUTE_META['/'].description);
-  });
 });

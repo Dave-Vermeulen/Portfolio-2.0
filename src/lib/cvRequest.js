@@ -4,9 +4,10 @@
  * intent (spec: docs/superpowers/specs/2026-12-08-resume-page-design.md).
  */
 import { CV_REQUEST_INTENTS } from '../data/resume.js';
-import { EMAIL_RE, LINK_LIKE } from './estimator/contact.js';
+import { directLinks } from './directLinks.js';
+import { COMPANY_MAX, MESSAGE_MAX, compact, emailError, nameError, tooLong } from './validation.js';
 
-export const MESSAGE_MAX = 1000;
+export { MESSAGE_MAX, isBot } from './validation.js';
 
 /** @typedef {{ name: string, email: string, company: string, intent: string, message: string, consent: boolean, website: string }} CvRequestDraft */
 
@@ -26,28 +27,17 @@ export const EMPTY_CV_REQUEST = {
  * @param {CvRequestDraft} v
  */
 export function validateCvRequest(v) {
-  const errors = {};
-  const name = v.name.trim();
-  if (name.length < 2) errors.name = 'Name must be at least 2 characters.';
-  else if (name.length > 120) errors.name = 'Name is too long.';
-  else if (LINK_LIKE.test(name)) errors.name = 'Please enter your name only.';
-
-  const email = v.email.trim();
-  if (!email) errors.email = 'Email is required.';
-  else if (email.length > 254 || !EMAIL_RE.test(email))
-    errors.email = 'Enter a valid email address.';
-
-  if (v.company.trim().length > 160) errors.company = 'Company name is too long.';
-  if (!CV_REQUEST_INTENTS.includes(v.intent))
-    errors.intent = 'Please choose what you’re hiring for.';
-  if (v.message.trim().length > MESSAGE_MAX)
-    errors.message = `Please keep this under ${MESSAGE_MAX} characters.`;
-  if (v.consent !== true) errors.consent = 'Please consent so I can email you my CV.';
-  return errors;
+  return compact({
+    name: nameError(v.name),
+    email: emailError(v.email),
+    company: tooLong(v.company, COMPANY_MAX, 'Company name is too long.'),
+    intent: CV_REQUEST_INTENTS.includes(v.intent)
+      ? undefined
+      : 'Please choose what you’re hiring for.',
+    message: tooLong(v.message, MESSAGE_MAX, `Please keep this under ${MESSAGE_MAX} characters.`),
+    consent: v.consent === true ? undefined : 'Please consent so I can email you my CV.',
+  });
 }
-
-/** True when the hidden honeypot was filled (a bot). @param {CvRequestDraft} v */
-export const isBot = (v) => v.website.trim() !== '';
 
 /**
  * Formspree payload. `_subject` lets Dawūd triage requests at a glance.
@@ -66,18 +56,16 @@ export function cvRequestPayload(v, lensLabel) {
     viewing: lensLabel,
     message: v.message.trim(),
     consent: 'popia-v1',
-    _gotcha: '',
   };
 }
 
 /**
- * Prefilled email for when sending fails, so the request is never lost.
- * @param {CvRequestDraft} v @param {string} to
+ * Prefilled email/WhatsApp for when sending fails, so the request is never lost.
+ * @param {CvRequestDraft} v
  */
-export function cvRequestMailto(v, to) {
-  const subject = `CV request (${v.intent || 'general'}) — ${v.name.trim()}`;
+export function cvRequestLinks(v) {
   const body = [
-    `Hi Dawūd, please send me your CV.`,
+    'Hi Dawūd, please send me your CV.',
     '',
     `Hiring for: ${v.intent || '-'}`,
     v.company.trim() ? `Company: ${v.company.trim()}` : null,
@@ -85,5 +73,8 @@ export function cvRequestMailto(v, to) {
   ]
     .filter((l) => l !== null)
     .join('\n');
-  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return directLinks({
+    subject: `CV request (${v.intent || 'general'}) — ${v.name.trim()}`,
+    body,
+  });
 }

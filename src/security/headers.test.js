@@ -22,7 +22,22 @@ const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?
   .filter((m) => !m[1].includes('ld+json'))
   .map((m) => m[2]);
 
+/** Third-party origins the app talks to at runtime (keep in step with the code). */
+const RUNTIME_ORIGINS = {
+  'connect-src': [
+    'https://formspree.io', // lib/formspree.js
+    'https://github-contributions-api.jogruber.de', // About/Github.jsx (react-github-calendar)
+    'https://app.cal.com', // Contact booking embed
+  ],
+  'frame-src': ['https://app.cal.com'],
+};
+
 describe('security headers', () => {
+  it('allows every runtime origin the app uses', () => {
+    for (const [name, origins] of Object.entries(RUNTIME_ORIGINS))
+      for (const o of origins) expect(directive(name), `${name} needs ${o}`).toContain(o);
+  });
+
   it('script-src has no unsafe-inline or unsafe-eval', () => {
     expect(directive('script-src')).not.toMatch(/unsafe-inline|unsafe-eval/);
   });

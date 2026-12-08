@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import PhoneInput, { isPossiblePhoneNumber } from 'react-phone-number-input';
 import flags from 'react-phone-number-input/flags';
 import 'react-phone-number-input/style.css';
-import { EMAIL_RE, FORMSPREE_ENDPOINT, OCCUPATIONS } from './constants.js';
-import { CONTACT } from '../../../data/contact.js';
+import { CONTACT } from '../../../data/identity.js';
+import { sendLead } from '../../../lib/formspree.js';
+import { MESSAGE_MAX, compact, emailError, nameError, tooLong } from '../../../lib/validation.js';
+import { OCCUPATIONS } from './constants.js';
 import styles from './BookingForm.module.css';
-
-const isPlaceholderEndpoint = !FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes('REPLACE_ME');
 
 const EMPTY = {
   name: '',
@@ -17,23 +17,25 @@ const EMPTY = {
   reason: '',
 };
 
+/** Errors in DOM order (the first key is focused on submit). */
 function validate(values) {
-  const errors = {};
-  if (!values.name.trim()) errors.name = 'Please enter your first name.';
-  if (!values.surname.trim()) errors.surname = 'Please enter your surname.';
-  if (!values.email.trim() || !EMAIL_RE.test(values.email)) {
-    errors.email = 'Please enter a valid email address.';
-  }
-  if (!values.phone || !isPossiblePhoneNumber(values.phone)) {
-    errors.phone = 'Please enter a valid phone number including country code.';
-  }
-  if (!OCCUPATIONS.some((o) => o.value === values.occupation)) {
-    errors.occupation = 'Please tell me your current situation.';
-  }
-  if (values.reason.length > 1000) {
-    errors.reason = 'Please keep this under 1000 characters.';
-  }
-  return errors;
+  return compact({
+    name: nameError(values.name, 'First name'),
+    surname: nameError(values.surname, 'Surname'),
+    email: emailError(values.email),
+    phone:
+      values.phone && isPossiblePhoneNumber(values.phone)
+        ? undefined
+        : 'Please enter a valid phone number including country code.',
+    occupation: OCCUPATIONS.some((o) => o.value === values.occupation)
+      ? undefined
+      : 'Please tell me your current situation.',
+    reason: tooLong(
+      values.reason,
+      MESSAGE_MAX,
+      `Please keep this under ${MESSAGE_MAX} characters.`
+    ),
+  });
 }
 
 /**
@@ -55,18 +57,6 @@ export default function BookingForm({ initialValues, onSubmit }) {
   const [submitState, setSubmitState] = useState('idle');
   const [submitError, setSubmitError] = useState(null);
   const refs = useRef({});
-
-  useEffect(() => {
-    if (!FORMSPREE_ENDPOINT) {
-      console.warn(
-        '[Booking] VITE_FORMSPREE_ENDPOINT is not set. In dev, submissions skip the POST and advance straight to the calendar; in production they will surface an error.'
-      );
-    } else if (FORMSPREE_ENDPOINT.includes('REPLACE_ME')) {
-      console.info(
-        '[Booking] VITE_FORMSPREE_ENDPOINT is the REPLACE_ME placeholder. In dev, submissions skip the POST and advance straight to the calendar. Replace with a real Formspree URL to capture real leads.'
-      );
-    }
-  }, []);
 
   const setField = (name, value) => {
     setValues((prev) => ({ ...prev, [name]: value }));
@@ -97,46 +87,23 @@ export default function BookingForm({ initialValues, onSubmit }) {
       reason: values.reason.trim(),
     };
 
-    if (isPlaceholderEndpoint) {
-      if (import.meta.env.DEV) {
-        console.info(
-          '[Booking] Skipping Formspree POST (placeholder endpoint) and advancing to the calendar for local testing.'
-        );
-        onSubmit(trimmed);
-        return;
-      }
-      setSubmitState('error');
-      setSubmitError(`The booking form is not configured. Please email ${CONTACT.email} directly.`);
-      return;
-    }
-
     setSubmitState('submitting');
     setSubmitError(null);
-
-    try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          ...trimmed,
-          _subject: `Portfolio booking enquiry — ${trimmed.name} ${trimmed.surname}`,
-          _gotcha: '',
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Submission failed (${response.status}). Please try again.`);
-      }
-
-      onSubmit(trimmed);
-      setSubmitState('idle');
-    } catch (err) {
+    const result = await sendLead(
+      {
+        ...trimmed,
+        _subject: `Portfolio booking enquiry — ${trimmed.name} ${trimmed.surname}`,
+        source: 'booking',
+      },
+      'Booking'
+    );
+    if (result === 'failed') {
       setSubmitState('error');
-      setSubmitError(err.message || 'Something went wrong. Please try again.');
+      setSubmitError(`That didn’t send. Please try again, or email me at ${CONTACT.email}.`);
+      return;
     }
+    setSubmitState('idle');
+    onSubmit(trimmed);
   };
 
   const showError = (name) => touched[name] && errors[name];

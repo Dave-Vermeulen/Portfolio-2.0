@@ -89,3 +89,10 @@ test.describe('CV request', () => {
     );
   });
 });
+
+test('GO2TECH Africa links to its site', async ({ page }) => {
+  await page.goto('/resume');
+  const link = page.getByRole('link', { name: 'GO2TECH Africa' }).first();
+  await expect(link).toHaveAttribute('href', 'https://go2tech.africa/');
+  await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+});

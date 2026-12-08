@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { PRODUCTS, SERVICES, getItem } from '../../../data/catalog.js';
 import { BASE_RATE, NEW_CLIENT_RATE, PRICING_STATUS, RATES } from '../../../data/pricing.js';
-import { FORMSPREE_ENDPOINT } from '../../Contact/Booking/constants.js';
+import { sendLead } from '../../../lib/formspree.js';
 import { BUSINESS_TYPES, PROBLEM_MAX } from '../../../lib/estimator/constants.js';
 import { EMPTY_CONTACT, isBot, parseBudget } from '../../../lib/estimator/contact.js';
 import { calculateEstimate } from '../../../lib/estimator/engine.js';
@@ -27,7 +27,6 @@ const STEPS = [
   { title: 'Your estimate', intro: 'Print it, save it as a PDF, or book a call about it.' },
 ];
 const PROBLEM_MIN = 10;
-const isPlaceholderEndpoint = !FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes('REPLACE_ME');
 
 /**
  * The ZAR estimator: problem → pick → size → details → estimate.
@@ -96,46 +95,27 @@ export default function Estimator({ selected, onToggle }) {
     // Honeypot: pretend success, send nothing (go2tech submit-quote rule).
     if (isBot(contact)) return finish();
 
-    if (isPlaceholderEndpoint) {
-      if (import.meta.env.DEV) {
-        console.info('[Estimator] No Formspree endpoint in dev: skipping the POST.');
-        return finish();
-      }
-      // Never lose the lead: show the quote and let them send it themselves.
-      setSendFailed(true);
-      return finish();
-    }
-
     setSubmitting(true);
-    try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `Portfolio quote ${ref} — ${contact.name.trim()}`,
-          source: 'services-estimator',
-          name: contact.name.trim(),
-          email: contact.email.trim(),
-          phone: contact.phone || '',
-          company: contact.company.trim(),
-          budget: parseBudget(contact.budget) ?? '',
-          businessType: scope.businessType,
-          problem: scope.problem,
-          quote: quoteText({ ref, scope, estimate }),
-          consent: 'popia-v1',
-          _gotcha: '',
-        }),
-      });
-      if (!response.ok) throw new Error(`Sending failed (${response.status}).`);
-      setSendFailed(false);
-      finish();
-    } catch {
-      // Network or Formspree failure: still show the quote, with send-it-yourself links.
-      setSendFailed(true);
-      finish();
-    } finally {
-      setSubmitting(false);
-    }
+    const result = await sendLead(
+      {
+        _subject: `Portfolio quote ${ref} — ${contact.name.trim()}`,
+        source: 'services-estimator',
+        name: contact.name.trim(),
+        email: contact.email.trim(),
+        phone: contact.phone || '',
+        company: contact.company.trim(),
+        budget: parseBudget(contact.budget) ?? '',
+        businessType: scope.businessType,
+        problem: scope.problem,
+        quote: quoteText({ ref, scope, estimate }),
+        consent: 'popia-v1',
+      },
+      'Estimator'
+    );
+    setSubmitting(false);
+    // On failure still show the quote, with send-it-yourself links.
+    setSendFailed(result === 'failed');
+    finish();
   };
 
   const current = STEPS[step];

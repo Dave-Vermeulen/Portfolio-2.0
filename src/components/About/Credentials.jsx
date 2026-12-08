@@ -1,4 +1,5 @@
 import { HiOutlineExternalLink } from 'react-icons/hi';
+import ExternalLink from '../ExternalLink.jsx';
 import { CREDENTIALS } from './credentials.config.js';
 import styles from './Credentials.module.css';
 
@@ -16,10 +17,8 @@ export default function Credentials() {
       <ul className={styles.grid}>
         {CREDENTIALS.map(({ id, platform, url, logo, blurb, cta }) => (
           <li key={id}>
-            <a
+            <ExternalLink
               href={url}
-              target="_blank"
-              rel="noreferrer noopener"
               aria-label={`${platform} wallet — opens in a new tab`}
               className={styles.card}
             >
@@ -34,7 +33,7 @@ export default function Credentials() {
                 {cta}
                 <HiOutlineExternalLink aria-hidden="true" />
               </span>
-            </a>
+            </ExternalLink>
           </li>
         ))}
       </ul>

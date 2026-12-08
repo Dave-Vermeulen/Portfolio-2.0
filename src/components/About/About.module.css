@@ -350,3 +350,14 @@
     font-size: 2.6rem;
   }
 }
+
+.orgLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-mid);
+  text-underline-offset: 0.15em;
+}
+
+.orgLink:hover {
+  color: var(--color-mid);
+}

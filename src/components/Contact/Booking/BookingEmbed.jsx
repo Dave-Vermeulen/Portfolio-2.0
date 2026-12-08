@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Cal, { getCalApi } from '@calcom/embed-react';
 import { useTheme } from '../../../hooks/useTheme.js';
-import { CAL_LINKS } from './constants.js';
+import { CAL_EVENTS } from '../../../data/identity.js';
 import styles from './BookingEmbed.module.css';
 
 const MODES = [
@@ -109,7 +109,7 @@ export default function BookingEmbed({ formData, onBack }) {
         <Cal
           key={mode}
           namespace={CAL_NAMESPACE}
-          calLink={CAL_LINKS[mode]}
+          calLink={CAL_EVENTS[mode]}
           style={{ width: '100%', height: '100%', overflow: 'auto' }}
           config={{
             name: fullName,

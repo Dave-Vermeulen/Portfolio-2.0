@@ -1,20 +1,12 @@
-import { AiFillGithub, AiFillInstagram, AiOutlineTwitter } from 'react-icons/ai';
-import { FaLinkedinIn } from 'react-icons/fa';
+import { profiles } from '../../data/identity.js';
 import { HOME_INTRO } from '../../data/profile.js';
+import ExternalLink from '../ExternalLink.jsx';
+import { PROFILE_ICONS } from '../profileIcons.js';
 import RichText from '../RichText.jsx';
 import Avatar from './Avatar.jsx';
 import styles from './Home.module.css';
 
-const SOCIALS = [
-  { href: 'https://github.com/Dave-Vermeulen', label: 'GitHub', Icon: AiFillGithub },
-  { href: 'https://x.com/davevermeul9', label: 'X (Twitter)', Icon: AiOutlineTwitter },
-  {
-    href: 'https://www.linkedin.com/in/dawud-vermeulen-99a94170/',
-    label: 'LinkedIn',
-    Icon: FaLinkedinIn,
-  },
-  { href: 'https://www.instagram.com/dave_his_slave/', label: 'Instagram', Icon: AiFillInstagram },
-];
+const SOCIALS = profiles(['whatsapp', 'linkedin', 'github', 'x', 'instagram']);
 
 export default function Home2() {
   return (
@@ -43,19 +35,16 @@ export default function Home2() {
           Feel free to <span className={styles.accent}>connect</span> with me
         </p>
         <ul className={styles.socials}>
-          {SOCIALS.map(({ href, label, Icon }) => (
-            <li key={href}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className={styles.socialIcon}
-              >
-                <Icon aria-hidden="true" />
-              </a>
-            </li>
-          ))}
+          {SOCIALS.map(({ key, href, label }) => {
+            const Icon = PROFILE_ICONS[key];
+            return (
+              <li key={key}>
+                <ExternalLink href={href} aria-label={label} className={styles.socialIcon}>
+                  <Icon aria-hidden="true" />
+                </ExternalLink>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

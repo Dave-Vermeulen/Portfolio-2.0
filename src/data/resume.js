@@ -1,19 +1,24 @@
 /**
- * Web resume (/resume): one identity, three lenses. Text comes from Dawūd's
- * supplied CVs (Technical Program Manager, Technical Product Owner, Solutions
- * Architect, Full-Stack, QA), harmonised to
- * one set of facts (spec: docs/superpowers/specs/2026-12-08-resume-page-design.md).
+ * Web resume (/resume): one identity, three lenses. Wording comes from
+ * Dawūd's supplied CVs (TPM, TPO, Solutions Architect, Full-Stack, QA);
+ * facts (orgs, dates, places, certifications) come from experience.js so
+ * they can't drift from the About page.
+ * Spec: docs/superpowers/specs/2026-12-08-resume-page-design.md
  *
  * ⚠️ Public page: no referees' details, only Dawūd's own contact details.
- * Numbers that differ between the source CVs are left out until confirmed.
  */
+import {
+  CERTIFICATIONS,
+  EMPLOYERS,
+  FOUNDER_TITLE,
+  certificationLine,
+  whereOf,
+} from './experience.js';
 
-export const RESUME_IDENTITY = {
-  name: 'Dawūd Vermeulen',
-  headline: 'Technical Builder & Delivery Lead',
-  location: 'Cape Town, South Africa',
-  availability: 'Client on-site, hybrid & remote (SAST / UTC+2)',
-  eligibility: "South African citizen (work-eligible) · Valid SA driver's licence & own transport",
+/** @param {keyof typeof EMPLOYERS} key */
+const job = (key) => {
+  const e = EMPLOYERS[key];
+  return { org: e.org, period: e.period, where: whereOf(e) };
 };
 
 /**
@@ -35,18 +40,6 @@ export const CV_REQUEST_INTENTS = [
  * @typedef {{ slug: string, label: string, title: string, summary: string,
  *   capabilities: { group: string, items: string }[], experience: ResumeRole[] }} ResumeLens
  */
-
-const CONSULTING_PERIOD = 'April 2023 – May 2025';
-const TECH_GENIUS = {
-  org: 'Tech Genius',
-  period: 'June 2025 – Present',
-  where: 'Brackenfell, Cape Town · Hybrid / Remote',
-};
-const GO2TECH = {
-  org: 'GO2TECH Africa (2025 – Present) & MYinc (2026 – Present)',
-  period: '2025 – Present',
-  where: 'Cape Town · Client-facing / on-site, hybrid & remote',
-};
 
 /** @type {ResumeLens[]} First entry is the default lens. */
 export const RESUME_LENSES = [
@@ -90,8 +83,8 @@ export const RESUME_LENSES = [
     ],
     experience: [
       {
-        role: 'Technical Program Manager & Lead Delivery Engineer',
-        ...GO2TECH,
+        role: `${FOUNDER_TITLE} · Technical Program Manager & Lead Delivery Engineer`,
+        ...job('go2tech'),
         bullets: [
           'Owned scope, deadlines, quality, and executive client communication across multiple commercial and compliance engagements, flagging risks and trade-offs early and steadily.',
           'BhaiOnline Platform (bhaionline.co.za): Led client discovery, payment and logistics API integrations, and cross-platform rollout, supporting R1,000,000+ in GMV within 3 days of launch at a 100% order fulfillment rate.',
@@ -101,18 +94,16 @@ export const RESUME_LENSES = [
       },
       {
         role: 'Software Developer & QA Automation Lead',
-        ...TECH_GENIUS,
+        ...job('techGenius'),
         bullets: [
           'Earned promotion within 7 months by establishing practical QA playbooks and shipping production modules in a TypeScript/Next.js Turborepo monorepo using PostgreSQL, Drizzle ORM, Docker, CI/CD, and granular RBAC.',
-          'Built repeatable automated release verification (60+ Playwright E2E suites and TestRail templates) that teammates can follow with ease, reducing bug leakage and deployment cycle times.',
-          'Authored Python database cleanup scripts that save developers hours during active sprints, and diagnosed production and CI issues cleanly so fixes land without rework.',
+          'Built repeatable automated release verification (60+ Playwright E2E suites and TestRail templates) that teammates can follow with ease, reducing bug leakage and deployment cycle times by 40%.',
+          'Replaced manual Azure database cleanup (about 8 minutes per user, 70–100 users per run) with batch Python scripts that clear stale profiles, growing caches, past users and duplicate profiles in about 20 minutes, cutting 9–13 hours of work per run by over 95%, and diagnosed production and CI issues cleanly so fixes land without rework.',
         ],
       },
       {
         role: 'Technical Consultant & Automation Engineer',
-        org: 'Selected Clients & Ventures',
-        period: CONSULTING_PERIOD,
-        where: 'Cape Town · Client-facing / on-site & remote',
+        ...job('consulting'),
         bullets: [
           'Medici Energy: Automated multi-entity financial consolidation and bookkeeping pipelines across 33 international entities using Python, NumPy, and Excel VBA, reducing manual data entry friction by 70% while providing clear executive reporting.',
           "g0g0's X Roads: Owned launch readiness, QA playbooks, and handover documentation for QuranBook.com, and delivered the production web platform for Sureco Trading (Runner-Up, 2024 Astron Energy Startup Pitch).",
@@ -152,17 +143,17 @@ export const RESUME_LENSES = [
     experience: [
       {
         role: 'Full-Stack Engineer & QA Automation Lead',
-        ...TECH_GENIUS,
+        ...job('techGenius'),
         bullets: [
           'Promoted from QA to full-stack engineering within 7 months after building automated test coverage and shipping production features.',
           'Architect and deliver production modules inside a Turborepo monorepo using Next.js, TypeScript, Drizzle ORM, PostgreSQL, Zod, and TanStack with role-based access control.',
-          'Built the QA testing strategy from scratch, configured TestRail, and wrote 60+ automated Playwright E2E test suites, reducing bug leakage and deployment cycle times.',
-          'Built automated Python database cleanup scripts that save developers hours during active sprint cycles.',
+          'Built the QA testing strategy from scratch, configured TestRail, and wrote 60+ automated Playwright E2E test suites, reducing bug leakage and deployment cycle times by 40%.',
+          'Built batch Python cleanup scripts for the Azure database that clear stale profiles, growing caches, past users and duplicate profiles for 70–100 users in about 20 minutes, replacing 9–13 hours of manual cleanup per run (over 95% faster).',
         ],
       },
       {
-        role: 'Lead Full-Stack Engineer & Technical Product Owner',
-        ...GO2TECH,
+        role: `${FOUNDER_TITLE} · Lead Full-Stack Engineer & Technical Product Owner`,
+        ...job('go2tech'),
         bullets: [
           'BhaiOnline Platform (bhaionline.co.za): Engineered e-commerce and logistics workflows, payment integrations, and cross-platform mobile rollouts supporting R1,000,000+ in GMV within 3 days of launch at a 100% order fulfillment rate.',
           'Dispensary ERP & Compliance Platform: Built POS, restricted inventory tracking, CRM, shift bookkeeping, and digitized member verification to prevent non-member revenue leakage and support audit trails.',
@@ -172,9 +163,7 @@ export const RESUME_LENSES = [
       },
       {
         role: 'Software Developer & Automation Consultant',
-        org: 'Selected Clients & Ventures',
-        period: CONSULTING_PERIOD,
-        where: 'Cape Town · Hybrid / Remote',
+        ...job('consulting'),
         bullets: [
           'Medici Energy: Automated multi-entity bookkeeping and financial reporting across 33 international entities using Python, NumPy, and Excel VBA, cutting manual data entry friction by 70%.',
           "g0g0's X Roads: Led QA workflows and launch readiness for QuranBook.com and delivered the web build for Sureco Trading (Runner-Up, 2024 Astron Energy Startup Pitch).",
@@ -209,17 +198,17 @@ export const RESUME_LENSES = [
     experience: [
       {
         role: 'QA Automation Lead & Full-Stack Engineer',
-        ...TECH_GENIUS,
+        ...job('techGenius'),
         bullets: [
-          'Designed the QA testing strategy, configured TestRail, and wrote 60+ automated Playwright E2E test suites, reducing bug leakage and deployment cycle times.',
+          'Designed the QA testing strategy, configured TestRail, and wrote 60+ automated Playwright E2E test suites, reducing bug leakage and deployment cycle times by 40%.',
           'Partnered with engineering and product teams to clarify requirements, spot edge cases, verify fixes, and support release confidence across sprints.',
-          'Wrote automated Python database cleanup scripts that save developers hours during active sprint cycles.',
+          'Wrote batch Python cleanup scripts for the Azure database that clear stale profiles, growing caches, past users and duplicate profiles for 70–100 users in about 20 minutes, replacing 9–13 hours of manual cleanup per run (over 95% faster).',
           'Expanded into contributing full-stack features in a Turborepo monorepo using Next.js, TypeScript, Drizzle ORM, PostgreSQL, Zod, and TanStack with role-based access control.',
         ],
       },
       {
-        role: 'Technical Product Owner & Full-Stack Engineer',
-        ...GO2TECH,
+        role: `${FOUNDER_TITLE} · Technical Product Owner & Full-Stack Engineer`,
+        ...job('go2tech'),
         bullets: [
           'BhaiOnline Platform (bhaionline.co.za): Verified payment, order fulfillment, and cross-platform mobile flows supporting R1,000,000+ in GMV within 3 days of launch at a 100% order fulfillment rate.',
           'Dispensary ERP & Compliance Platform: Tested and verified POS, restricted inventory, CRM, shift-bookkeeping, and member-verification workflows along with audit trails to prevent compliance and revenue leakage.',
@@ -229,9 +218,7 @@ export const RESUME_LENSES = [
       },
       {
         role: 'Technical Consultant & Software Developer',
-        org: 'Selected Clients & Ventures',
-        period: CONSULTING_PERIOD,
-        where: 'Cape Town · Hybrid / Remote',
+        ...job('consulting'),
         bullets: [
           'Medici Energy: Validated and automated multi-entity bookkeeping and financial reporting across 33 international entities using Python, NumPy, and Excel VBA, cutting manual data entry friction by 70%.',
           "g0g0's X Roads: Led QA workflows and launch documentation for QuranBook.com and delivered a web build for Sureco Trading (Runner-Up, 2024 Astron Energy Startup Pitch).",
@@ -243,11 +230,6 @@ export const RESUME_LENSES = [
 ];
 
 /** Shared by every lens. */
-export const RESUME_CERTIFICATIONS = [
-  'AWS Certified Cloud Practitioner — Amazon Web Services (pursuing Google Cloud Professional certification)',
-  'Introduction to Programming in Web Development — Code Your Future, London, UK (2024 – 2025)',
-  'Oracle Certified Associate (OCA), Java SE 8 Training — FreeThink Software Development / Manpower Group ZA (2022 – 2023)',
-  'N6 National Diploma in Mechanical Engineering — College of Cape Town (2015 – 2017)',
-];
+export const RESUME_CERTIFICATIONS = CERTIFICATIONS.map(certificationLine);
 
 export const DEFAULT_LENS = RESUME_LENSES[0].slug;

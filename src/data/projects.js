@@ -4,6 +4,7 @@ import justForToday from '../Assets/Projects/justForToday.webp';
 import QA_testing from '../Assets/Projects/QA_testing.webp';
 import gmail_inbox_cleaner from '../Assets/Projects/gmail_inbox_cleaner.webp';
 import prayerTimes from '../Assets/Projects/prayerTimes.webp';
+import { githubRepo } from './identity.js';
 
 /**
  * @typedef {Object} Project
@@ -26,7 +27,7 @@ export const PROJECTS = [
     description:
       'A sunset-coloured dashboard delivering accurate Islamic prayer times for Cape Town — updated daily via the Aladhan API. Auto-refreshing times, Prophet ﷺ dua with Arabic/English display, pure ClojureScript, no build steps, no drama.',
     tags: ['Clojure', 'ClojureScript', 'API'],
-    ghLink: 'https://github.com/Dave-Vermeulen/Prayer-Times',
+    ghLink: githubRepo('Prayer-Times'),
     demoLink: 'https://solaahtimes.vercel.app/',
     featured: true,
   },
@@ -37,7 +38,7 @@ export const PROJECTS = [
     description:
       'A 12-Step inspired app for individuals from the rooms. Tracks step work progress bit by bit — designed around the real cadence of recovery and a healthy routine.',
     tags: ['Clojure', 'Recovery', 'Productivity'],
-    ghLink: 'https://github.com/Dave-Vermeulen/Just_For_Today',
+    ghLink: githubRepo('Just_For_Today'),
     featured: true,
   },
   {
@@ -47,7 +48,7 @@ export const PROJECTS = [
     description:
       'My blog — "accounts of a human being\'s spiritual experience." Demystifying ADHD, Islam, and the joy of functional programming. Built in Clojure because it is the most enjoyable language 🫶🏾.',
     tags: ['Clojure', 'Blog', 'Writing'],
-    ghLink: 'https://github.com/Dave-Vermeulen/Lemonade',
+    ghLink: githubRepo('Lemonade'),
     featured: true,
   },
   {
@@ -57,7 +58,7 @@ export const PROJECTS = [
     description:
       'A dopamine wellness journal — a Clojure side-project for tracking the small habits that move the needle on ADHD-adjacent focus. Built for an audience of one, maybe two.',
     tags: ['Clojure', 'Wellness', 'ADHD'],
-    ghLink: 'https://github.com/Dave-Vermeulen/go-dope',
+    ghLink: githubRepo('go-dope'),
   },
   {
     slug: 'brag-diary',
@@ -66,7 +67,7 @@ export const PROJECTS = [
     description:
       'A Python CLI for developers to log wins, shipped features, and notable PRs. Performance-review fuel — so you never stare at a blank doc in October.',
     tags: ['Python', 'CLI', 'Productivity'],
-    ghLink: 'https://github.com/Dave-Vermeulen/Brag-Diary',
+    ghLink: githubRepo('Brag-Diary'),
   },
   {
     slug: 'qa-testing',
@@ -75,7 +76,7 @@ export const PROJECTS = [
     description:
       'A practical guide to quality assurance — manual testing with TestRail and automation with Jest, against a small Express.js API. Written for folks coming into QA cold.',
     tags: ['Jest', 'Express', 'QA', 'Teaching'],
-    ghLink: 'https://github.com/Dave-Vermeulen/QA-Testing',
+    ghLink: githubRepo('QA-Testing'),
   },
   {
     slug: 'notes-app',
@@ -84,7 +85,7 @@ export const PROJECTS = [
     description:
       'iOS-style notes with CRUD operations, persisted in local storage. Built to nail React state + Tailwind fundamentals before moving on.',
     tags: ['React', 'Tailwind', 'localStorage'],
-    ghLink: 'https://github.com/Dave-Vermeulen/Notes-App',
+    ghLink: githubRepo('Notes-App'),
   },
   {
     slug: 'gmail-cleaner',
