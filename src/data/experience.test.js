@@ -3,10 +3,11 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ALLOWED_PERCENTAGES, EMPLOYERS, METRICS } from './experience.js';
 import * as profile from './profile.js';
+import * as projects from './projects.js';
 import * as resume from './resume.js';
 import { ROUTE_META } from './seo.js';
 
-const COPY = JSON.stringify({ profile, resume, ROUTE_META });
+const COPY = JSON.stringify({ profile, resume, ROUTE_META, projects });
 const SERVICES = readFileSync('src/data/catalog.js', 'utf8');
 
 describe('facts', () => {

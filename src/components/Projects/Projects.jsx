@@ -18,7 +18,7 @@ export default function Projects() {
           My Recent <strong className={styles.accent}>Works</strong>
         </h1>
         <p className={styles.intro}>
-          A mix of client work, learning exercises and tools I built for humans I know.
+          Production systems and client work first, then the learning projects that got me here.
         </p>
 
         <div className={styles.filters} role="tablist" aria-label="Filter projects by tag">
