@@ -105,7 +105,7 @@ export const RESUME_LENSES = [
         bullets: [
           'Earned promotion within 7 months by establishing practical QA playbooks and shipping production modules in a TypeScript/Next.js Turborepo monorepo using PostgreSQL, Drizzle ORM, Docker, CI/CD, and granular RBAC.',
           'Built repeatable automated release verification (60+ Playwright E2E suites and TestRail templates) that teammates can follow with ease, reducing bug leakage and deployment cycle times by 40%.',
-          'Replaced manual Azure database cleanup (about 8 minutes per user) with batch Python scripts that clear stale profiles, growing caches, past users and duplicate profiles in about 20 minutes per run, and diagnosed production and CI issues cleanly so fixes land without rework.',
+          'Replaced manual Azure database cleanup (about 8 minutes per user, 70–100 users per run) with batch Python scripts that clear stale profiles, growing caches, past users and duplicate profiles in about 20 minutes, cutting 9–13 hours of work per run by over 95%, and diagnosed production and CI issues cleanly so fixes land without rework.',
         ],
       },
       {
@@ -157,7 +157,7 @@ export const RESUME_LENSES = [
           'Promoted from QA to full-stack engineering within 7 months after building automated test coverage and shipping production features.',
           'Architect and deliver production modules inside a Turborepo monorepo using Next.js, TypeScript, Drizzle ORM, PostgreSQL, Zod, and TanStack with role-based access control.',
           'Built the QA testing strategy from scratch, configured TestRail, and wrote 60+ automated Playwright E2E test suites, reducing bug leakage and deployment cycle times by 40%.',
-          'Built batch Python cleanup scripts for the Azure database that clear stale profiles, growing caches, past users and duplicate profiles in about 20 minutes per run, replacing manual cleanup that took about 8 minutes per user.',
+          'Built batch Python cleanup scripts for the Azure database that clear stale profiles, growing caches, past users and duplicate profiles for 70–100 users in about 20 minutes, replacing 9–13 hours of manual cleanup per run (over 95% faster).',
         ],
       },
       {
@@ -213,7 +213,7 @@ export const RESUME_LENSES = [
         bullets: [
           'Designed the QA testing strategy, configured TestRail, and wrote 60+ automated Playwright E2E test suites, reducing bug leakage and deployment cycle times by 40%.',
           'Partnered with engineering and product teams to clarify requirements, spot edge cases, verify fixes, and support release confidence across sprints.',
-          'Wrote batch Python cleanup scripts for the Azure database that clear stale profiles, growing caches, past users and duplicate profiles in about 20 minutes per run, replacing manual cleanup that took about 8 minutes per user.',
+          'Wrote batch Python cleanup scripts for the Azure database that clear stale profiles, growing caches, past users and duplicate profiles for 70–100 users in about 20 minutes, replacing 9–13 hours of manual cleanup per run (over 95% faster).',
           'Expanded into contributing full-stack features in a Turborepo monorepo using Next.js, TypeScript, Drizzle ORM, PostgreSQL, Zod, and TanStack with role-based access control.',
         ],
       },

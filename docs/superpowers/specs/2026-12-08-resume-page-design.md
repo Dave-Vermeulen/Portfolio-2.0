@@ -15,7 +15,7 @@ One cohesive brand on /resume: **Dawūd Vermeulen — Technical Builder & Delive
 
 ## Content rules
 
-- Only text from Dawūd's supplied CVs/copy. Confirmed 2026-12-08: cycle-time/bug-leakage reduction is 40%; cleanup scripts replace ~8 min/user manual work with ~20 min batch runs (Azure DB).
+- Only text from Dawūd's supplied CVs/copy. Confirmed 2026-12-08: cycle-time/bug-leakage reduction is 40%; cleanup scripts replace ~8 min/user manual work with ~20 min batch runs of 70–100 users (Azure DB): 9h20–13h20 → 20 min, >95%.
 - No referees' details on the site ("References available on request"), no banned references, only Dawūd's own email/phone.
 
 ## Page structure
